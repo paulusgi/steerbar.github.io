@@ -21,16 +21,32 @@ const ALSO = {
   dangerouslyDisableSandbox: 'Se ejecuta sin aislamiento (sandbox)',
 }
 
-/* Lo que se va a aprobar se enseña entero, no un resumen */
-function commandBox({ tool, input: i, kind }) {
-  const box = el('div', 'cmd' + (kind === 'plan' ? ' words plan' : ''))
-  const lines = (text, cls) => { for (const line of String(text ?? '').split('\n')) box.append(el('div', cls, (cls === 'out' ? '− ' : '+ ') + line)) }
-  if (kind === 'plan') box.append(rich(i.plan ?? ''))
-  else if (i.command != null) box.textContent = i.command
-  else if (tool === 'Edit') { box.append(el('b', '', i.file_path)); lines(i.old_string, 'out'); lines(i.new_string, 'in') }
-  else if (tool === 'Write') { box.append(el('b', '', i.file_path)); lines(i.content, 'in') }
-  else if (tool === 'WebFetch') box.textContent = i.url
-  else box.textContent = Object.entries(i).map(([k, v]) => k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v, null, 1))).join('\n')
+/* Un carácter puede no verse, o dar la vuelta a lo que se lee: con ellos, un comando parece otro.
+   Se marcan por su número. Los saltos de línea y los emojis que van unidos son lo de siempre. */
+const UNSEEN = /\r\n|\p{Extended_Pictographic}[\ufe0f\p{Emoji_Modifier}]?\u200d|[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu
+const usual = c => c === '\n' || c === '\t' || c === '\r\n' || /.\u200d/u.test(c)
+const plainly = text => String(text ?? '').replace(UNSEEN, c => usual(c) ? c : '‹U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0') + '›')
+
+/* Lo que en un permiso ya se dice encima, y lo que en cada herramienta no cambia qué hace */
+const TOLD = ['description', ...Object.keys(ALSO)], SHELL = [...TOLD, 'timeout']
+const EXTRA = { Bash: SHELL, PowerShell: SHELL, WebFetch: ['prompt'], Edit: ['replace_all'] }
+const about = i => typeof i.description === 'string' ? i.description : ''
+
+/* Lo que se va a aprobar se enseña entero, no un resumen. Si una herramienta lleva algo más que lo
+   que aquí se conoce, también sale: en qué ordenador se ejecuta importa tanto como el comando.
+   Con `above` va en un permiso, debajo de su explicación. */
+function commandBox({ tool, input: i, kind }, above = false) {
+  const box = el('div', 'cmd' + (kind === 'plan' ? ' words plan' : '')), told = new Set([...(above ? TOLD : []), ...(EXTRA[tool] ?? [])])
+  if (i.description && !about(i)) told.delete('description')
+  const say = name => { told.add(name); return plainly(i[name]) }
+  const lines = (name, cls) => { for (const line of say(name).split('\n')) box.append(el('div', cls, (cls === 'out' ? '− ' : '+ ') + line)) }
+  if (kind === 'plan') { box.append(rich(say('plan'))); return box }
+  if (tool === 'Edit') { box.append(el('b', '', say('file_path'))); lines('old_string', 'out'); lines('new_string', 'in') }
+  else if (tool === 'Write') { box.append(el('b', '', say('file_path'))); lines('content', 'in') }
+  else if (tool === 'WebFetch') box.append(say('url'))
+  else if (i.command != null) box.append(say('command'))
+  const rest = Object.entries(i).filter(([k]) => !told.has(k)).map(([k, v]) => plainly(k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v, null, 1))))
+  if (rest.length) box.append((box.firstChild ? '\n\n' : '') + rest.join('\n'))
   return box
 }
 
@@ -45,10 +61,17 @@ function permissionBox(n) {
   const r = n.request, plan = r.kind === 'plan', box = el('div'), buttons = el('div', 'acts')
   // «Siempre» guarda una regla: se ve cuál desde el principio y hay que mantenerlo pulsado
   const rules = plan ? [] : (r.rules ?? []).map(x => x.toolName + (x.ruleContent ? '(' + x.ruleContent + ')' : ''))
-  box.append(...heading(n, plan ? 'Te propone un plan' : ASKS[r.tool] ?? 'Quiere usar «' + brief(r.tool, r.input) + '»'))
-  if (!plan && r.input.description) box.append(el('p', 'about', r.input.description))
+  const what = plan ? 'Te propone un plan' : ASKS[r.tool] ?? 'Quiere usar «' + brief(r.tool, r.input) + '»', from = mcp(r.tool)?.[1].replaceAll('_', ' ')
+  box.append(...heading(n, plainly(what)))
+  if (from && !what.endsWith('(' + from + ')»')) box.append(el('p', 'about', 'Es una herramienta de «' + plainly(from) + '»'))
+  if (!plan && about(r.input)) box.append(el('p', 'about', plainly(about(r.input))))
   for (const k in ALSO) if (r.input[k]) box.append(el('p', 'about', ALSO[k]))
-  box.append(commandBox(r), buttons)
+  // Con un plan, Claude puede pedir de paso que luego no le haga falta preguntar por algunas cosas
+  const later = plan && Array.isArray(r.input.allowedPrompts) ? r.input.allowedPrompts.map(x => plainly(x?.prompt)).filter(Boolean) : []
+  if (later.length) box.append(el('p', 'about', 'Si lo apruebas, después podrá sin preguntar: ' + later.join(', ')))
+  const command = commandBox(r, true)
+  if (command.textContent.includes('‹U+')) box.append(el('p', 'about', 'Lleva caracteres que no se ven. Son los que van entre ‹ y ›.'))
+  box.append(command, buttons)
   buttons.append(button(plan ? 'Aprobar' : actions.once.label, 'yes', e => decide(n, 'once', e)))
   if (rules.length) {
     const always = button(actions.always.label, 'always', () => {}), fill = el('span', 'fill')
@@ -58,7 +81,7 @@ function permissionBox(n) {
     Move.hold(always, fill, () => ready() && !n.sending && (n.separate ? panel === 'approvals' && selectedRequest() === n && box.isConnected && !box.inert : n === topNotice(app)), e => decide(n, 'always', e))
     buttons.append(always)
     const hint = el('p', 'hint', 'Mantén pulsado «Siempre» y no volverá a preguntar en este proyecto por: ')
-    rules.forEach((rule, i) => hint.append(i ? ', ' : '', el('code', '', rule)))
+    rules.forEach((rule, i) => hint.append(i ? ', ' : '', el('code', '', plainly(rule))))
     box.append(hint)
   }
   buttons.append(button(plan ? 'Seguir planeando' : actions.deny.label, 'deny', e => decide(n, 'deny', e)))

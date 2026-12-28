@@ -7,7 +7,7 @@ De dónde sale lo que ves, qué se guarda y quién puede aprobar.
 - **Los chats normales** de ChatGPT y de Claude no guardan nada en el ordenador. Steerbar lee su ventana como lo haría un lector de pantalla, y por la misma vía escribe en su cuadro y pulsa enviar. No la pone delante ni te quita el foco. Los proyectos y las sesiones en la nube de Claude, igual.
 - **Codex:** lee los archivos donde él apunta cada conversación, en `.codex`. Tus mensajes los deja en su cola, la misma que usa su programa de terminal. Si una versión nueva la cambia, Steerbar no escribe nada y te lo dice.
 - **Los plugins** son programas aparte, atados a Steerbar: si se cierra, se cierran. Hablan con ella por su entrada y su salida, sin puertos ni claves.
-- **Solo la ventana de Steerbar aprueba permisos.** Su clave vive en la memoria. La del plugin de Claude, que está en el disco, no sirve para eso.
+- **Solo la ventana de Steerbar aprueba permisos.** Su clave vive en la memoria. La del plugin de Claude, que está en el disco, no sirve para eso. Tampoco para cambiar un permiso que ya estás viendo.
 - No hace fotos de la pantalla ni cambia nada en las aplicaciones. Mientras un agente mira tu pantalla o mueve el ratón, no sale en su captura y sus clics la atraviesan.
 - El dictado pasa la voz a texto en tu ordenador, sin internet. Ocupa casi 1 GB de memoria mientras lo usas y la suelta a los tres minutos.
 - En `.minihud`, en tu carpeta de usuario, guarda la posición de la ventana, tus ajustes, los plugins y `registro.txt`, un registro técnico sin mensajes, comandos ni títulos.
