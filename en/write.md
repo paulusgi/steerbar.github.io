@@ -8,7 +8,7 @@ Hover over the card, click the text box, write and press Enter. When you send it
 
 ## A new conversation
 
-Click **＋**, choose **New Claude session** or **New ChatGPT chat** and write the first message. It opens in the app’s window, which has to be open, and stays in the background. Claude uses the folder selected there.
+Click **＋**, choose **New Claude session** or **New ChatGPT chat** and write the first message. It opens in the app’s window, which has to be open, and stays in the background. Claude uses the folder selected there. If its app isn’t open and you have Claude Code, it starts in a new terminal, in the folder of the last open session you wrote in or, if there isn’t one, in your user folder.
 
 ## Dictation
 

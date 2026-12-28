@@ -103,7 +103,7 @@ await app.ask('1', { kind: 'question', input: { questions: [{ question: 'What do
 await app.ask('1', { kind: 'plan', input: { plan: '## The plan\n1. Read the map\n2. Move the icon' } })
 ```
 
-If it gets settled somewhere else, say so with `app.closed(id)`. The `id` is the third argument of `ask`.
+If it gets settled somewhere else, say so with `app.closed(id)`. The `id` is the third argument of `ask`. If you set it yourself, don’t reuse one you’ve already used.
 
 ## Screenshots and account usage
 

@@ -11,3 +11,5 @@ What it doesn’t do yet, and what to be careful with.
 - With a game running as administrator, Windows may not notice that you’ve released the dictation key. Tap it instead: once to start, once to finish and once to send.
 - With a game in exclusive fullscreen, nothing shows on top. Use borderless window mode.
 - If a company manages your Claude account, permission requests may only be answerable in Claude. Steerbar tells you so.
+- If Claude Code goes online through a proxy (`HTTP_PROXY`), also set `NO_PROXY=127.0.0.1`. Otherwise, what it sends arrives through another program and Steerbar won’t accept it.
+- With several terminal windows open, it may not know which one a session is in if that session doesn’t have a name yet.

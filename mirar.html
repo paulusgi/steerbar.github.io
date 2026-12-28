@@ -41,9 +41,9 @@
 <h2 id="cuando-termina"><a class="ancla" href="#cuando-termina" aria-hidden="true" tabindex="-1">#</a>Cuando termina</h2>
 <p>El resultado se abre en un panel de lectura. Puedes copiarlo, responder o dejar que se recoja solo. Si tienes un borrador o un permiso pendiente, el resultado espera. Si acaban varias, salen de una en una.</p>
 <h2 id="los-iconos-de-la-barra"><a class="ancla" href="#los-iconos-de-la-barra" aria-hidden="true" tabindex="-1">#</a>Los iconos de la barra</h2>
-<p>Son los agentes: Claude, ChatGPT y los que añadan tus plugins. Pulsa uno para ver sus conversaciones; vuelve a pulsarlo para abrir la lista. Con doble clic se intenta traer delante su aplicación. Cada uno tiene su color, y se ve antes de entrar.</p>
+<p>Son los agentes: Claude, ChatGPT y los que añadan tus plugins. Pulsa uno para ver sus conversaciones; vuelve a pulsarlo para abrir la lista. Con doble clic se intenta traer delante su aplicación, o la terminal donde esté. Cada uno tiene su color, y se ve antes de entrar.</p>
 <h2 id="las-pestanas"><a class="ancla" href="#las-pestanas" aria-hidden="true" tabindex="-1">#</a>Las pestañas</h2>
-<p>Son las conversaciones abiertas. Mientras no elijas ninguna, la tarjeta va sola a la que esté trabajando. Si otra te necesita, pasa a ella; si te vuelves a la tuya, la deja para luego. Cada una guarda lo que estabas escribiendo, y la del chat normal de ChatGPT lleva un rayo.</p>
+<p>Son las conversaciones abiertas. Mientras no elijas ninguna, la tarjeta va sola a la que esté trabajando. Si otra te necesita, pasa a ella; si te vuelves a la tuya, la deja para luego. Cada una guarda lo que estabas escribiendo, y la del chat normal de ChatGPT lleva un rayo. Se llaman como en Claude y, mientras no tengan nombre, como tu primer mensaje. Las que lanza un programa con <code>claude -p</code> no tienen pestaña: están en la lista, y salen si te piden algo.</p>
 <h2 id="las-marcas"><a class="ancla" href="#las-marcas" aria-hidden="true" tabindex="-1">#</a>Las marcas</h2>
 <p>Dicen qué pasa donde no miras: coral si trabaja, amarilla si te espera y verde si ha terminado y no lo has visto. La cara y su punto de color dicen lo mismo de un vistazo.</p>
 <h2 id="todas-las-conversaciones"><a class="ancla" href="#todas-las-conversaciones" aria-hidden="true" tabindex="-1">#</a>Todas las conversaciones</h2>
@@ -52,7 +52,7 @@
 <p>Abre <strong>Rendimiento</strong>: el ritmo, el contexto, los límites y la <strong>Partida</strong>, el marcador de toda la conversación (tiempo trabajado, acciones, tokens, mejor racha sin fallos, archivos, permisos y subagentes). Pasa el ratón por encima para ver <strong>Subagentes</strong> y <strong>Respuesta completa</strong>.</p>
 </article>
 <nav class="juntos" aria-label="Página anterior y siguiente"><a class="antes" href="instalar.html"><span>Anterior</span><strong>Ponerlo en marcha</strong></a><a class="despues" href="contestar.html"><span>Siguiente</span><strong>Contestar</strong></a></nav>
-<footer><span>Steerbar 1.0.1 · Sin cookies ni rastreadores: esta web no carga nada de fuera.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
+<footer><span>Steerbar 1.0.2 · Sin cookies ni rastreadores: esta web no carga nada de fuera.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
 </main>
 <aside class="indice" aria-label="En esta página"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>En esta página</p><ul><li class="n2"><a href="#siempre-a-la-vista">Siempre a la vista</a></li><li class="n2"><a href="#los-mensajes-en-curso-y-las-capturas">Los mensajes en curso y las capturas</a></li><li class="n2"><a href="#cuando-termina">Cuando termina</a></li><li class="n2"><a href="#los-iconos-de-la-barra">Los iconos de la barra</a></li><li class="n2"><a href="#las-pestanas">Las pestañas</a></li><li class="n2"><a href="#las-marcas">Las marcas</a></li><li class="n2"><a href="#todas-las-conversaciones">Todas las conversaciones</a></li><li class="n2"><a href="#el-anillo-de-contexto">El anillo de contexto</a></li></ul>
 <div class="tema" role="group" aria-label="Colores de la página"><button type="button" data-tema="claro" aria-label="Claro" title="Claro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button><button type="button" data-tema="" aria-label="Como el sistema" title="Como el sistema"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg></button><button type="button" data-tema="oscuro" aria-label="Oscuro" title="Oscuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.3 8.3 0 0 1 9.7 4a8.3 8.3 0 1 0 10.3 10.3Z"/></svg></button></div></aside>
@@ -76,11 +76,11 @@ El resultado se abre en un panel de lectura. Puedes copiarlo, responder o dejar 
 
 ## Los iconos de la barra
 
-Son los agentes: Claude, ChatGPT y los que añadan tus plugins. Pulsa uno para ver sus conversaciones; vuelve a pulsarlo para abrir la lista. Con doble clic se intenta traer delante su aplicación. Cada uno tiene su color, y se ve antes de entrar.
+Son los agentes: Claude, ChatGPT y los que añadan tus plugins. Pulsa uno para ver sus conversaciones; vuelve a pulsarlo para abrir la lista. Con doble clic se intenta traer delante su aplicación, o la terminal donde esté. Cada uno tiene su color, y se ve antes de entrar.
 
 ## Las pestañas
 
-Son las conversaciones abiertas. Mientras no elijas ninguna, la tarjeta va sola a la que esté trabajando. Si otra te necesita, pasa a ella; si te vuelves a la tuya, la deja para luego. Cada una guarda lo que estabas escribiendo, y la del chat normal de ChatGPT lleva un rayo.
+Son las conversaciones abiertas. Mientras no elijas ninguna, la tarjeta va sola a la que esté trabajando. Si otra te necesita, pasa a ella; si te vuelves a la tuya, la deja para luego. Cada una guarda lo que estabas escribiendo, y la del chat normal de ChatGPT lleva un rayo. Se llaman como en Claude y, mientras no tengan nombre, como tu primer mensaje. Las que lanza un programa con `claude -p` no tienen pestaña: están en la lista, y salen si te piden algo.
 
 ## Las marcas
 

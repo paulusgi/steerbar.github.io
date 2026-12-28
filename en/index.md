@@ -4,7 +4,7 @@
 
 ## Start here
 
-- [Get it running](https://steer.bar/en/install.md): An installer and four steps. No accounts, no keys.
+- [Get it running](https://steer.bar/en/install.md): An installer and five steps. No accounts, no keys.
 
 ## Using it
 

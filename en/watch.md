@@ -16,11 +16,11 @@ The result opens in a reading panel. You can copy it, reply or let it close on i
 
 ## The icons on the bar
 
-These are the agents: Claude, ChatGPT and the ones your plugins add. Click one to see its conversations; click it again to open the list. Double-clicking tries to bring its app to the front. Each one has its own color, which you can see before you open it.
+These are the agents: Claude, ChatGPT and the ones your plugins add. Click one to see its conversations; click it again to open the list. Double-clicking tries to bring its app to the front, or the terminal it’s in. Each one has its own color, which you can see before you open it.
 
 ## Tabs
 
-These are the open conversations. Until you choose one, the card goes to whichever is working. If another one needs you, the card switches to it; if you go back to yours, it leaves the other for later. Each tab keeps what you were writing, and the one for regular ChatGPT chats has a lightning bolt.
+These are the open conversations. Until you choose one, the card goes to whichever is working. If another one needs you, the card switches to it; if you go back to yours, it leaves the other for later. Each tab keeps what you were writing, and the one for regular ChatGPT chats has a lightning bolt. Tabs have the same names as in Claude and, until a conversation has a name, they show your first message. The ones a program starts with `claude -p` don’t have a tab: they’re in the list, and they appear if they ask you for something.
 
 ## Marks
 

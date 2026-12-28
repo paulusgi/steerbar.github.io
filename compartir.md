@@ -8,7 +8,25 @@ Lo que hay que mirar para que no moleste a nadie.
 - **Termina cuando se cierre la entrada.** Las piezas ya lo hacen. A los tres segundos, Steerbar lo cierra.
 - **No gastes si no pasa nada.** Mira los archivos que cambian, no todos cada segundo.
 - **No escribas en la salida normal**: es por donde habláis. `console.log` y `print` ya van a tu registro.
-- Hay topes para que un plugin no pueda estropear la tarjeta: 64 conversaciones, 120 líneas por segundo y 8 MB por línea.
+- Hay topes para que un plugin no pueda estropear la tarjeta: 64 conversaciones, 120 líneas por segundo y 8 MB por línea. Su carpeta puede tener hasta 4000 archivos y 512 MB, su `steerbar.json` puede ocupar 128 KB, y ningún enlace puede llevar fuera de ella.
+
+## En el idioma de la tarjeta
+
+Lo que cuenta tu plugin se lee en la tarjeta, al lado de todo lo demás. `app.language` dice en qué idioma está: el que la persona ha elegido en **Opciones** o, si lo tiene en automático, el de Windows. El nombre y la descripción del plugin se traducen aparte, en `translations`, dentro de `steerbar.json`.
+
+```js
+const texts = { es: 'Nada pendiente', en: 'Nothing to do' }
+const show = () => app.session('1', { name: texts[app.language] ?? texts.en })
+
+show()
+app.on('language', show)     // lo han cambiado: se cuenta otra vez
+```
+
+Es un código, como `es`, `en` o `pt-BR`. Hoy la tarjeta está en español y en inglés, pero llegarán más: decide en cuál hablas cuando no tengas el suyo.
+
+**Cambiar de idioma no cierra tu plugin ni lo empieza de nuevo**: sigue con lo que estuviera haciendo. Te llega el aviso `language`, y `app.language` ya dice el nuevo. Lo que habías contado se queda como estaba hasta que lo cuentes otra vez.
+
+En Python se llaman igual. En Rust es `app.language()`, y el cambio llega con las demás noticias, en `News::Heard`. Hasta la 1.0.1, Steerbar dice siempre `es`.
 
 ## Cuando algo no va
 

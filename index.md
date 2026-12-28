@@ -4,7 +4,7 @@
 
 ## Empezar
 
-- [Ponerlo en marcha](https://steer.bar/instalar.md): Un instalador y cuatro pasos. Sin cuentas ni claves.
+- [Ponerlo en marcha](https://steer.bar/instalar.md): Un instalador y cinco pasos. Sin cuentas ni claves.
 
 ## Usarlo
 

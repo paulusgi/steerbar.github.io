@@ -58,7 +58,7 @@ if (!key) {
 
   /* Los de casa salen de demo-datos.js, con lo que cuenta el núcleo de verdad. Este es de otra persona. */
   const LAMP = { id: 'lampara', name: 'Lámpara', version: '0.3.0', author: 'Ana', description: 'Enciende la luz de tu mesa cuando un agente te necesita.', homepage: '', run: 'node lampara.mjs', agent: null, listens: true, can: null, skins: [], state: 'off', problem: '', on: false, changed: false }
-  const BAD = { id: '.mi-plugin', name: 'mi-plugin', state: 'wrong', problem: 'Su steerbar.json tiene un error en la línea 5: falta una coma', on: false, skins: [] }
+  const BAD = { id: '.mi-plugin', name: 'mi-plugin', state: 'wrong', problem: 'Su steerbar.json tiene un error en la línea 5: expected `,` or `}` at line 5 column 3', on: false, skins: [] }
   let extras = [LAMP], twist = {}, dressed = ''
   function addonsNow() {
     const all = [...SAMPLE.all, ...extras].map(x => ({ ...x, ...twist[x.id] })).sort((x, y) => x.id < y.id ? -1 : 1)

@@ -103,7 +103,7 @@ await app.ask('1', { kind: 'question', input: { questions: [{ question: '¿Qué 
 await app.ask('1', { kind: 'plan', input: { plan: '## El plan\n1. Leer el mapa\n2. Mover el icono' } })
 ```
 
-Si se resuelve en otra parte, dilo con `app.closed(id)`. El `id` es lo tercero que le pasas a `ask`.
+Si se resuelve en otra parte, dilo con `app.closed(id)`. El `id` es lo tercero que le pasas a `ask`. Si lo pones tú, no repitas uno que ya hayas usado.
 
 ## Capturas y uso de la cuenta
 

@@ -82,14 +82,14 @@ app.<i class="l">on</i>(<i class="t">'new'</i>, ({ text }) =&gt; {
 <i class="n">// → { action: 'answer', answers: { 'What do I do with the map?': 'Redo it' } }</i>
 
 <i class="p">await</i> app.<i class="l">ask</i>(<i class="t">'1'</i>, { kind: <i class="t">'plan'</i>, input: { plan: <i class="t">'## The plan\n1. Read the map\n2. Move the icon'</i> } })</code></pre></div>
-<p>If it gets settled somewhere else, say so with <code>app.closed(id)</code>. The <code>id</code> is the third argument of <code>ask</code>.</p>
+<p>If it gets settled somewhere else, say so with <code>app.closed(id)</code>. The <code>id</code> is the third argument of <code>ask</code>. If you set it yourself, don’t reuse one you’ve already used.</p>
 <h2 id="screenshots-and-account-usage"><a class="ancla" href="#screenshots-and-account-usage" aria-hidden="true" tabindex="-1">#</a>Screenshots and account usage</h2>
 <div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code>app.<i class="l">image</i>(<i class="t">'1'</i>, fs.<i class="l">readFileSync</i>(<i class="t">'screenshot.png'</i>), { tool: <i class="t">'Screenshot'</i> })
 app.<i class="l">usage</i>([{ kind: <i class="t">'five_hour'</i>, percentUsed: <i class="c">40</i>, resetsAt: <i class="t">'2027-01-01T10:00:00Z'</i> }])</code></pre></div>
 <p>Screenshots can be png, jpg, gif or webp. <code>kind</code> can be <code>five_hour</code> or <code>seven_day</code>.</p>
 </article>
 <nav class="juntos" aria-label="Previous and next page"><a class="antes" href="make-a-plugin.html"><span>Previous</span><strong>Make a plugin</strong></a><a class="despues" href="listen.html"><span>Next</span><strong>Something that listens</strong></a></nav>
-<footer><span>Steerbar 1.0.1 · No cookies, no trackers, and nothing loaded from other sites.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
+<footer><span>Steerbar 1.0.2 · No cookies, no trackers, and nothing loaded from other sites.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
 </main>
 <aside class="indice" aria-label="On this page"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</p><ul><li class="n2"><a href="#report-a-conversation">Report a conversation</a></li><li class="n2"><a href="#receive-messages">Receive messages</a></li><li class="n2"><a href="#ask-for-permission-and-ask-questions">Ask for permission and ask questions</a></li><li class="n2"><a href="#screenshots-and-account-usage">Screenshots and account usage</a></li></ul>
 <div class="tema" role="group" aria-label="Page colors"><button type="button" data-tema="claro" aria-label="Light" title="Light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button><button type="button" data-tema="" aria-label="Same as the system" title="Same as the system"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg></button><button type="button" data-tema="oscuro" aria-label="Dark" title="Dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.3 8.3 0 0 1 9.7 4a8.3 8.3 0 1 0 10.3 10.3Z"/></svg></button></div></aside>
@@ -200,7 +200,7 @@ await app.ask('1', { kind: 'question', input: { questions: [{ question: 'What do
 await app.ask('1', { kind: 'plan', input: { plan: '## The plan\n1. Read the map\n2. Move the icon' } })
 ```
 
-If it gets settled somewhere else, say so with `app.closed(id)`. The `id` is the third argument of `ask`.
+If it gets settled somewhere else, say so with `app.closed(id)`. The `id` is the third argument of `ask`. If you set it yourself, don’t reuse one you’ve already used.
 
 ## Screenshots and account usage
 

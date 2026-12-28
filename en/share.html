@@ -32,18 +32,28 @@
 <p class="grupo">Plugins</p>
 <div class="titulo"><h1>Before you share it</h1><button type="button" class="copia" id="copia-pagina" title="Copies the text of this page, to give to your agent"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>Copy for your agent</span></button></div>
 <p class="lead">What to check so that it doesn’t bother anyone.</p>
-<details class="indice-movil"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</summary><ul><li><a href="#good-manners">Good manners</a></li><li><a href="#when-something-doesnt-work">When something doesn’t work</a></li><li><a href="#security">Security</a></li></ul></details>
+<details class="indice-movil"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</summary><ul><li><a href="#good-manners">Good manners</a></li><li><a href="#in-the-cards-language">In the card’s language</a></li><li><a href="#when-something-doesnt-work">When something doesn’t work</a></li><li><a href="#security">Security</a></li></ul></details>
 <h2 id="good-manners"><a class="ancla" href="#good-manners" aria-hidden="true" tabindex="-1">#</a>Good manners</h2>
-<ul><li><strong>Keep your own things in <code>app.data</code></strong>, never in the plugin’s folder. If that folder changes, Steerbar asks the person to approve it again.</li><li><strong>Finish when the input closes.</strong> The kit files already do. After three seconds, Steerbar closes your program.</li><li><strong>Don’t keep the computer busy when nothing is happening.</strong> Look at the files that change, not at all of them every second.</li><li><strong>Don’t write to standard output</strong>: that’s where you talk to each other. <code>console.log</code> and <code>print</code> already go to your log.</li><li>There are limits so that a plugin can’t ruin the card: 64 conversations, 120 lines per second and 8 MB per line.</li></ul>
+<ul><li><strong>Keep your own things in <code>app.data</code></strong>, never in the plugin’s folder. If that folder changes, Steerbar asks the person to approve it again.</li><li><strong>Finish when the input closes.</strong> The kit files already do. After three seconds, Steerbar closes your program.</li><li><strong>Don’t keep the computer busy when nothing is happening.</strong> Look at the files that change, not at all of them every second.</li><li><strong>Don’t write to standard output</strong>: that’s where you talk to each other. <code>console.log</code> and <code>print</code> already go to your log.</li><li>There are limits so that a plugin can’t ruin the card: 64 conversations, 120 lines per second and 8 MB per line. Its folder can have up to 4000 files and 512 MB, its <code>steerbar.json</code> can take up 128 KB, and no link can lead outside the folder.</li></ul>
+<h2 id="in-the-cards-language"><a class="ancla" href="#in-the-cards-language" aria-hidden="true" tabindex="-1">#</a>In the card’s language</h2>
+<p>What your plugin reports is read on the card, next to everything else. <code>app.language</code> tells you which language the card is in: the one the person has chosen in <strong>Options</strong> or, if it’s set to automatic, the one Windows uses. The plugin’s own name and description are translated separately, in <code>translations</code>, inside <code>steerbar.json</code>.</p>
+<div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code><i class="p">const</i> texts = { en: <i class="t">'Nothing to do'</i>, es: <i class="t">'Nada pendiente'</i> }
+<i class="p">const</i> show = () =&gt; app.<i class="l">session</i>(<i class="t">'1'</i>, { name: texts[app.language] ?? texts.en })
+
+<i class="l">show</i>()
+app.<i class="l">on</i>(<i class="t">'language'</i>, show)     <i class="n">// it has changed: report it again</i></code></pre></div>
+<p>It’s a code, such as <code>es</code>, <code>en</code> or <code>pt-BR</code>. Today the card comes in Spanish and English, but more will come: decide which one you use when you don’t have theirs.</p>
+<p><strong>Changing the language doesn’t close your plugin or start it over</strong>: it carries on with whatever it was doing. You get the <code>language</code> event, and <code>app.language</code> already has the new one. What you had reported stays as it was until you report it again.</p>
+<p>In Python they have the same names. In Rust it’s <code>app.language()</code>, and the change arrives with the rest of the news, in <code>News::Heard</code>. Up to version 1.0.1, Steerbar always says <code>es</code>.</p>
 <h2 id="when-something-doesnt-work"><a class="ancla" href="#when-something-doesnt-work" aria-hidden="true" tabindex="-1">#</a>When something doesn’t work</h2>
 <ul><li><strong>The plugins panel</strong> says what’s wrong: what fails in its <code>steerbar.json</code>, or the error it closed with.</li><li><strong><code>~/.steerbar/plugins-datos/&lt;id&gt;/registro.txt</code></strong> keeps what your program prints and its errors.</li><li>If it closes on its own, Steerbar opens it again after 1, 5, 15 and 30 seconds. After that it stops trying, and it can be reopened by hand.</li></ul>
 <h2 id="security"><a class="ancla" href="#security" aria-hidden="true" tabindex="-1">#</a>Security</h2>
 <ul><li>A new plugin starts <strong>off</strong>. Before you turn it on, you see which program it runs and what it’ll be able to do.</li><li>A plugin’s program can do anything on the computer that the person who turns it on can do. <strong>Steerbar doesn’t sandbox it</strong>: that’s why you need to trust whoever made it.</li><li>What a plugin reports is checked, and never treated as code. It can’t pass itself off as another agent, approve permission requests or see the key they’re approved with.</li><li>A theme is only values: it doesn’t run anything, and it can’t cover a button or hide a command.</li></ul>
 </article>
 <nav class="juntos" aria-label="Previous and next page"><a class="antes" href="listen.html"><span>Previous</span><strong>Something that listens</strong></a><a class="despues" href="protocol.html"><span>Next</span><strong>Without the kit</strong></a></nav>
-<footer><span>Steerbar 1.0.1 · No cookies, no trackers, and nothing loaded from other sites.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
+<footer><span>Steerbar 1.0.2 · No cookies, no trackers, and nothing loaded from other sites.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
 </main>
-<aside class="indice" aria-label="On this page"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</p><ul><li class="n2"><a href="#good-manners">Good manners</a></li><li class="n2"><a href="#when-something-doesnt-work">When something doesn’t work</a></li><li class="n2"><a href="#security">Security</a></li></ul>
+<aside class="indice" aria-label="On this page"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</p><ul><li class="n2"><a href="#good-manners">Good manners</a></li><li class="n2"><a href="#in-the-cards-language">In the card’s language</a></li><li class="n2"><a href="#when-something-doesnt-work">When something doesn’t work</a></li><li class="n2"><a href="#security">Security</a></li></ul>
 <div class="tema" role="group" aria-label="Page colors"><button type="button" data-tema="claro" aria-label="Light" title="Light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button><button type="button" data-tema="" aria-label="Same as the system" title="Same as the system"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg></button><button type="button" data-tema="oscuro" aria-label="Dark" title="Dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.3 8.3 0 0 1 9.7 4a8.3 8.3 0 1 0 10.3 10.3Z"/></svg></button></div></aside>
 </div>
 <dialog id="buscador" aria-label="Search the documentation"><form method="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="que" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="hallado"><button aria-label="Close">Esc</button></form><ul id="hallado"></ul></dialog>
@@ -57,7 +67,25 @@ What to check so that it doesn’t bother anyone.
 - **Finish when the input closes.** The kit files already do. After three seconds, Steerbar closes your program.
 - **Don’t keep the computer busy when nothing is happening.** Look at the files that change, not at all of them every second.
 - **Don’t write to standard output**: that’s where you talk to each other. `console.log` and `print` already go to your log.
-- There are limits so that a plugin can’t ruin the card: 64 conversations, 120 lines per second and 8 MB per line.
+- There are limits so that a plugin can’t ruin the card: 64 conversations, 120 lines per second and 8 MB per line. Its folder can have up to 4000 files and 512 MB, its `steerbar.json` can take up 128 KB, and no link can lead outside the folder.
+
+## In the card’s language
+
+What your plugin reports is read on the card, next to everything else. `app.language` tells you which language the card is in: the one the person has chosen in **Options** or, if it’s set to automatic, the one Windows uses. The plugin’s own name and description are translated separately, in `translations`, inside `steerbar.json`.
+
+```js
+const texts = { en: 'Nothing to do', es: 'Nada pendiente' }
+const show = () => app.session('1', { name: texts[app.language] ?? texts.en })
+
+show()
+app.on('language', show)     // it has changed: report it again
+```
+
+It’s a code, such as `es`, `en` or `pt-BR`. Today the card comes in Spanish and English, but more will come: decide which one you use when you don’t have theirs.
+
+**Changing the language doesn’t close your plugin or start it over**: it carries on with whatever it was doing. You get the `language` event, and `app.language` already has the new one. What you had reported stays as it was until you report it again.
+
+In Python they have the same names. In Rust it’s `app.language()`, and the change arrives with the rest of the news, in `News::Heard`. Up to version 1.0.1, Steerbar always says `es`.
 
 ## When something doesn’t work
 

@@ -8,7 +8,7 @@ Contesta con los botones, o escribe para denegar y decir qué hacer. También pu
 
 ## Antes de permitir lo ves entero
 
-El comando o el archivo, y también los caracteres que no se ven, marcados con su número, como `‹U+202E›`. Lo que es demasiado largo para enseñarlo entero solo se contesta en su aplicación.
+El comando o el archivo, y también los caracteres que no se ven, marcados con su número, como `‹U+202E›`. En un plan se ven también las marcas del texto, como los asteriscos, y adónde lleva cada enlace. Lo que es demasiado largo para enseñarlo entero solo se contesta en su aplicación.
 
 ## Si pregunta un subagente
 

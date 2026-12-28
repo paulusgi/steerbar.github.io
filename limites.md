@@ -11,3 +11,5 @@ Lo que todavía no hace, y con qué hay que tener cuidado.
 - Con un juego abierto como administrador, Windows puede no avisar de que has soltado la tecla del dictado. Úsala a toques: uno para empezar, otro para terminar y otro para mandar.
 - Con un juego en pantalla completa exclusiva no se ve nada encima. Usa el modo ventana sin bordes.
 - Si tu cuenta de Claude la gestiona una empresa, puede que los permisos solo se puedan contestar en Claude. Steerbar te lo dice.
+- Si Claude Code sale a internet por un proxy (`HTTP_PROXY`), pon también `NO_PROXY=127.0.0.1`. Si no, lo que cuenta llega a través de otro programa y Steerbar no lo acepta.
+- Con varias ventanas de terminal abiertas, de una sesión que aún no tiene nombre puede no saber en cuál está.

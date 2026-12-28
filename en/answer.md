@@ -8,7 +8,7 @@ Answer with the buttons, or write to deny a request and say what to do instead. 
 
 ## You see everything before you allow it
 
-The whole command or file, including any invisible characters, marked with their code, like `‹U+202E›`. Anything too long to show in full can only be answered in its own app.
+The whole command or file, including any invisible characters, marked with their code, like `‹U+202E›`. In a plan, you also see the text’s formatting marks, such as asterisks, and where each link goes. Anything too long to show in full can only be answered in its own app.
 
 ## If a subagent asks
 

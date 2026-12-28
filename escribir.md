@@ -8,7 +8,7 @@ Pasa el ratón por encima, pulsa en el cuadro de texto, escribe y pulsa Enter. A
 
 ## Una conversación nueva
 
-Pulsa **＋**, elige **Sesión nueva de Claude** o **Chat nuevo de ChatGPT** y escribe el primer mensaje. Se abre en la ventana de la aplicación, que tiene que estar abierta, sin ponerse delante. La de Claude usa la carpeta que tenga puesta allí.
+Pulsa **＋**, elige **Sesión nueva de Claude** o **Chat nuevo de ChatGPT** y escribe el primer mensaje. Se abre en la ventana de la aplicación, que tiene que estar abierta, sin ponerse delante. La de Claude usa la carpeta que tenga puesta allí. Si su aplicación no está abierta y tienes Claude Code, empieza en una terminal nueva, en la carpeta de la última sesión abierta en la que hayas escrito o, si no hay ninguna, en tu carpeta de usuario.
 
 ## Dictado
 
