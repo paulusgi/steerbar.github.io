@@ -121,19 +121,25 @@ function swatch(colors) {
   for (const color of colors) { const part = el('i'); part.style.background = color; box.append(part) }
   return box
 }
-const skinName = () => addons.skin ? pluginOf(addons.skin.plugin)?.skins.find(s => s.id === addons.skin.id)?.name ?? '' : 'La de siempre'
+/* Las dos que vienen con Steerbar. Una muestra son cuatro colores: papel, botones, detalles y letra */
+const HOUSE = [
+  ['', 'Oscura', 'Negra, con el color de cada agente', ['#090909', '#1c1c1c', '#ffad83', '#ececec']],
+  ['steerbar/clara', 'Clara', 'Blanca, con el color de cada agente', ['#ffffff', '#e6e6ea', '#b4532a', '#1d1d21']],
+]
+const skinNow = () => addons.skin ? addons.chosen : ''
+const skinName = () => HOUSE.find(([id]) => id === skinNow())?.[1] ?? pluginOf(addons.skin.plugin)?.skins.find(s => s.id === addons.skin.id)?.name ?? ''
+/* Las de casa y, después, las de los plugins */
+const skinChoices = () => [...HOUSE, ...addons.all.flatMap(x => x.skins.map(s => [x.id + '/' + s.id, s.name, s.description, s.sample]))]
+  .map(([id, name, note, sample]) => entry(swatch(sample), name, skinNow() === id && icon('check'), note, () => askAddons('skin', id), 'full'))
 
 panels.skins = {
   title: () => 'Apariencia',
   open: lookForPlugins,
   data: () => [addons.all.map(x => [x.id, x.skins]), addons.chosen, !!addons.skin, addonError],
   draw() {
-    const now = addons.skin ? addons.chosen : ''
-    const one = (id, name, note, sample) => entry(swatch(sample), name, now === id && icon('check'), note, () => askAddons('skin', id), 'full')
     return [
-      one('', 'La de siempre', 'Negra, con el color de cada agente', ['#090909', '#1c1c1c', '#ffad83', '#ececec']),
-      ...addons.all.flatMap(x => x.skins.map(s => one(x.id + '/' + s.id, s.name, s.description, s.sample))),
-      el('p', 'hint', 'Las apariencias llegan con los plugins. Solo cambian colores, letra y tamaños.'),
+      ...skinChoices(),
+      el('p', 'hint', 'Llegan más con los plugins. Solo cambian colores, letra y tamaños.'),
       ...(addonError ? [el('p', 'hint error', addonError)] : []),
     ]
   },

@@ -26,6 +26,10 @@ La **×** de la barra la deja en la cara. La de un panel cierra el panel. La de 
 
 Clic derecho en una para cambiarle el nombre, fijarla o incluirla en tu selección. Clic derecho en el icono de un agente para filtrar; en Claude puedes quedarte con un proyecto. **Todas** recupera la vista de antes.
 
+## Clara u oscura
+
+En **＋ › Apariencia**. Los plugins pueden traer más.
+
 ## Opciones
 
 Clic derecho en la cara, o en **＋**. Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.

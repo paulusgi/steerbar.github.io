@@ -4,7 +4,7 @@
    así que se manda, se corrige o contesta a un aviso igual que si lo hubieras escrito. */
 
 /* Palabras que hablando con un agente salen mucho y que, sin avisar, el modelo no reconocería */
-const WORDS = ['Claude', 'ChatGPT', 'Steerbar', 'MiniHUD', 'GitHub', 'commit', 'pull request', 'widget', 'plugin', 'Python', 'Rust', 'JavaScript', 'TypeScript', 'frontend', 'backend', 'prompt', 'token', 'Ollama']
+const WORDS = ['Claude', 'ChatGPT', 'Steerbar', 'GitHub', 'commit', 'pull request', 'widget', 'plugin', 'Python', 'Rust', 'JavaScript', 'TypeScript', 'frontend', 'backend', 'prompt', 'token', 'Ollama']
 const TAP = 350              // ms: por debajo es un toque; por encima, hablar con la tecla pulsada
 const QUIET = 5000           // ms sin decir nada, con las manos libres, para darlo por terminado
 const KEEP = 20000           // ms que sigue a la vista lo dictado mientras no lo mandes

@@ -2,6 +2,7 @@
 
 Lo que todavía no hace, y con qué hay que tener cuidado.
 
+- Solo habla español. Las ventanas de Claude y de ChatGPT las entiende en español y en inglés.
 - De Claude no ve Cowork. De los proyectos y la nube, solo lo que haya abierto en su ventana.
 - Del chat normal de ChatGPT no ve las imágenes, y sus tokens son una estimación.
 - A Hermes y a Pi todavía no se les escribe desde aquí.

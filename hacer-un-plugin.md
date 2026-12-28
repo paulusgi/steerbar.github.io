@@ -44,7 +44,7 @@ Ahora abre `eco.mjs` y cambia lo que hace. Cada vez que cambies algo, Steerbar t
 | Campo | Qué es |
 | --- | --- |
 | `api` | Siempre `1`. Obligatorio |
-| `id` | Su nombre por dentro: de 2 a 32 letras minúsculas, números o guiones, y empieza por una letra. No valen `claude`, `chatgpt`, `codex`, `nueva`, `ventana`, `steerbar` ni `minihud`. Obligatorio |
+| `id` | Su nombre por dentro: de 2 a 32 letras minúsculas, números o guiones, y empieza por una letra. No valen `claude`, `chatgpt`, `codex`, `nueva`, `ventana`, `steerbar` ni `steerbar`. Obligatorio |
 | `name` | Cómo se llama. Obligatorio |
 | `version`, `author`, `description`, `homepage` | Lo que se enseña antes de encenderlo. La página tiene que empezar por `https://` |
 | `run` | El programa y lo que se le pasa. Se busca primero en la carpeta del plugin y luego en el ordenador: `["node", "eco.mjs"]`, `["py", "-3", "diario.py"]` o `["mi-programa"]` |

@@ -6,19 +6,17 @@ Las piezas para hacer un plugin: https://steer.bar/kit/steerbar.mjs y https://st
 
 # Ponerlo en marcha
 
-Una carpeta, dos archivos y un clic para conectar Claude. Sin cuentas ni claves.
+Un instalador y cuatro pasos. Sin cuentas ni claves.
 
-1. Descomprime la carpeta `MiniHUD` donde quieras. `MiniHUD.exe` y `WebView2Loader.dll` tienen que estar juntos.
-2. Abre `MiniHUD.exe`. Aparece una cara flotante. Pasa el ratón por ella para abrir la barra. Si Windows avisa de que no reconoce el programa, es porque no está firmado: pulsa **Más información** y **Ejecutar de todas formas**.
-3. Elige Claude y pulsa **Conectar Claude**. Esto copia un plugin en `.claude\skills\minihud`, dentro de tu carpeta de usuario. No cambia nada más.
+1. Descarga [Steerbar-instalador.exe](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-instalador.exe) y ábrelo. Se instala solo para ti y no pide permisos de administrador. Windows avisará de que no reconoce el programa, porque su firma es de pago y todavía no la tiene: pulsa **Más información** y **Ejecutar de todas formas**.
+2. Al abrirla salen los **Primeros pasos**: conectar Claude, ChatGPT, cómo se ve y cómo la usas. Puedes saltarlos y repetirlos cuando quieras desde **Opciones**. Después, Steerbar se recoge en una cara flotante: pasa el ratón por ella para abrirla.
+3. Pulsa **Conectar Claude**. Esto copia un plugin en `.claude\skills\steerbar`, dentro de tu carpeta de usuario. No cambia nada más.
 4. Abre una conversación nueva en la pestaña **Code** de Claude. Aparecerá sola en Steerbar. Las que ya estaban abiertas no se conectan hasta que las cierres y las vuelvas a abrir. Solo pasa esta primera vez: cuando Steerbar se actualiza, siguen como si nada.
-5. El chat normal de **ChatGPT**, como Instant, y el de **Claude** salen en su pestaña cuando abres su ventana. Las conversaciones de Codex que corren en tu ordenador salen solas. Para contestar aquí los permisos de Codex, pulsa **＋** y **Contestar aquí sus permisos**. Después, en los ajustes de ChatGPT, entra en **Hooks** y da por bueno el de MiniHUD: hasta entonces, ChatGPT te los pide él.
-
-> Antes se llamaba MiniHUD. El programa, `MiniHUD.exe`, y su carpeta de ajustes, `.minihud`, conservan de momento ese nombre.
+5. El chat normal de **ChatGPT**, como Instant, y el de **Claude** salen en su pestaña cuando abres su ventana. Las conversaciones de Codex que corren en tu ordenador salen solas. Para contestar aquí los permisos de Codex, pulsa **＋** y **Contestar aquí sus permisos**. Después, en los ajustes de ChatGPT, entra en **Hooks** y da por bueno el de Steerbar: hasta entonces, ChatGPT te los pide él.
 
 ## Quitarlo
 
-En **＋**, pulsa **Desconectar Claude** y, si los pusiste, **Contestarlos solo en ChatGPT** y **Dejar de apuntar su plan**. Luego sal de Steerbar y borra su carpeta y `.minihud`.
+En Windows, entra en **Configuración › Aplicaciones › Aplicaciones instaladas**, busca **Steerbar** y pulsa **Desinstalar**. Antes de irse se desconecta de Claude y de ChatGPT. Para borrar también tus ajustes, tus plugins y el dictado, marca la casilla que sale al desinstalar.
 
 ---
 
@@ -132,6 +130,10 @@ La **×** de la barra la deja en la cara. La de un panel cierra el panel. La de 
 
 Clic derecho en una para cambiarle el nombre, fijarla o incluirla en tu selección. Clic derecho en el icono de un agente para filtrar; en Claude puedes quedarte con un proyecto. **Todas** recupera la vista de antes.
 
+## Clara u oscura
+
+En **＋ › Apariencia**. Los plugins pueden traer más.
+
 ## Opciones
 
 Clic derecho en la cara, o en **＋**. Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.
@@ -174,6 +176,7 @@ Los proyectos y las sesiones que no corren en tu ordenador.
 
 Lo que todavía no hace, y con qué hay que tener cuidado.
 
+- Solo habla español. Las ventanas de Claude y de ChatGPT las entiende en español y en inglés.
 - De Claude no ve Cowork. De los proyectos y la nube, solo lo que haya abierto en su ventana.
 - Del chat normal de ChatGPT no ve las imágenes, y sus tokens son una estimación.
 - A Hermes y a Pi todavía no se les escribe desde aquí.
@@ -196,7 +199,7 @@ En **＋ › Plugins** se ven los que hay, se encienden y se apagan. Para poner 
 - **Un plugin no aprueba permisos ni manda mensajes** a Claude ni a ChatGPT. Si trae un agente, tú le escribes y le contestas a él desde la tarjeta, si él lo admite. Si escucha a los demás, se dice claramente antes de encenderlo.
 - **Las apariencias** se eligen en **＋ › Apariencia**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
 
-Con Steerbar vienen tres:
+Hay tres hechos por Steerbar. Van aparte, en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip): descomprímelo y copia las que quieras en la carpeta de los plugins.
 
 | Plugin | Qué hace |
 | --- | --- |
@@ -254,7 +257,7 @@ Ahora abre `eco.mjs` y cambia lo que hace. Cada vez que cambies algo, Steerbar t
 | Campo | Qué es |
 | --- | --- |
 | `api` | Siempre `1`. Obligatorio |
-| `id` | Su nombre por dentro: de 2 a 32 letras minúsculas, números o guiones, y empieza por una letra. No valen `claude`, `chatgpt`, `codex`, `nueva`, `ventana`, `steerbar` ni `minihud`. Obligatorio |
+| `id` | Su nombre por dentro: de 2 a 32 letras minúsculas, números o guiones, y empieza por una letra. No valen `claude`, `chatgpt`, `codex`, `nueva`, `ventana`, `steerbar` ni `steerbar`. Obligatorio |
 | `name` | Cómo se llama. Obligatorio |
 | `version`, `author`, `description`, `homepage` | Lo que se enseña antes de encenderlo. La página tiene que empezar por `https://` |
 | `run` | El programa y lo que se le pasa. Se busca primero en la carpeta del plugin y luego en el ordenador: `["node", "eco.mjs"]`, `["py", "-3", "diario.py"]` o `["mi-programa"]` |
@@ -417,7 +420,7 @@ app.on('request', request => console.log('Pide permiso para', request.tool))
 | `change` | La conversación entera y solo lo que ha cambiado |
 | `gone` | Una conversación que ya no está |
 | `request` | Un permiso o una pregunta que espera respuesta |
-| `closed` | El mismo, ya resuelto, y dónde: `minihud` (en la tarjeta) o `app` |
+| `closed` | El mismo, ya resuelto, y dónde: `steerbar` (en la tarjeta) o `app` |
 
 Una conversación trae lo mismo que cuenta un agente, y además `id`, `app` (de quién es), `online` y `text`. En `app.sessions` y `app.requests` tienes siempre cómo está todo.
 
@@ -440,7 +443,7 @@ Lo que hay que mirar para que no moleste a nadie.
 ## Cuando algo no va
 
 - **El panel de plugins** dice qué le pasa: qué falla en su ficha o con qué error se ha cerrado.
-- **`~/.minihud/plugins-datos/<id>/registro.txt`** guarda lo que imprime tu programa y sus errores.
+- **`~/.steerbar/plugins-datos/<id>/registro.txt`** guarda lo que imprime tu programa y sus errores.
 - Si se cierra solo, Steerbar lo vuelve a abrir al cabo de 1, 5, 15 y 30 segundos. Después lo deja, y se puede abrir a mano.
 
 ## Seguridad
@@ -517,6 +520,8 @@ Una carpeta con dos archivos:
 Copia la carpeta en la de los plugins (**＋ › Plugins › Abrir la carpeta de los plugins**) y elígela en **＋ › Apariencia**. No hay que encender nada, porque no abre ningún programa. Para ver un cambio, guarda el archivo y vuelve a elegirla.
 
 Un plugin puede traer varias apariencias: una por archivo.
+
+Steerbar trae dos sin instalar nada: la oscura, que es la de siempre, y una clara. La clara está hecha con estos mismos valores, en `app/nucleo/src/addons/clara.json`, y sirve de punto de partida.
 
 ## Cada agente, con la suya
 
@@ -654,7 +659,7 @@ Hay colores que no cambian con ninguna apariencia, para que signifiquen siempre 
 - Empieza por `surface`, `raised`, `primary`, `secondary` y `quiet`. Con eso ya tienes nueve décimas partes.
 - `brand` sin decir deja a cada agente con su color. Es lo más cómodo si no quieres hacer una para cada uno.
 - Mírala con un permiso esperando, con el plan a medias y con la isla abierta: son las pantallas que más se usan. `interfaz/index.html`, abierto en el navegador, trae un botón por cada estado.
-- `ejemplos/papel-claro` es una clara sencilla. `apariencias/proveedores.json`, una con un estilo para cada agente, con degradados y otra letra.
+- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) es una clara sencilla. [`apariencias/proveedores.json`](https://github.com/steerbar/steerbar/tree/main/plugins/apariencias/proveedores.json), una con un estilo para cada agente, con degradados y otra letra.
 
 ---
 
@@ -670,9 +675,9 @@ De dónde sale lo que ves, qué se guarda y quién puede aprobar.
 - **Solo la ventana de Steerbar aprueba permisos.** Su clave vive en la memoria. La del plugin de Claude, que está en el disco, no sirve para eso. Tampoco para cambiar un permiso que ya estás viendo.
 - No hace fotos de la pantalla ni cambia nada en las aplicaciones. Mientras un agente mira tu pantalla o mueve el ratón, no sale en su captura y sus clics la atraviesan.
 - El dictado pasa la voz a texto en tu ordenador, sin internet. Ocupa casi 1 GB de memoria mientras lo usas y la suelta a los tres minutos.
-- En `.minihud`, en tu carpeta de usuario, guarda la posición de la ventana, tus ajustes, los plugins y `registro.txt`, un registro técnico sin mensajes, comandos ni títulos.
-- Si una ventana enseña algo que Steerbar no entiende, apunta en `.minihud`, en un archivo que empieza por `ventana-`, qué cajas y botones tiene y cuánto miden los textos, nunca lo que dicen. Sirve para arreglarlo si la aplicación cambia. Con un archivo `mirar.txt` en esa carpeta, lo apunta siempre.
-- Una versión nueva se instala sola cuando llega a `.minihud\version-nueva`, si está firmada por quien hace Steerbar. La anterior se guarda en la carpeta `version-anterior`, por si quieres volver.
+- En `.steerbar`, en tu carpeta de usuario, guarda la posición de la ventana, tus ajustes, los plugins y `registro.txt`, un registro técnico sin mensajes, comandos ni títulos.
+- Si una ventana enseña algo que Steerbar no entiende, apunta en `.steerbar`, en un archivo que empieza por `ventana-`, qué cajas y botones tiene y cuánto miden los textos, nunca lo que dicen. Sirve para arreglarlo si la aplicación cambia. Con un archivo `mirar.txt` en esa carpeta, lo apunta siempre.
+- **Las versiones nuevas** las busca en GitHub cada seis horas, sin mandar nada tuyo. Si hay una, la descarga, comprueba que la ha firmado quien hace Steerbar y se cambia sola cuando no hay nada esperándote. La anterior se guarda en la carpeta `version-anterior`, al lado del programa, por si quieres volver. Para que no las busque, desmarca **Buscar versiones nuevas** en **Opciones**.
 
 ---
 
@@ -681,13 +686,13 @@ De dónde sale lo que ves, qué se guarda y quién puede aprobar.
 Cómo está repartido, cómo se compila y qué piezas son de otros.
 
 - `plugin/`: el plugin que va dentro de Claude Code (JavaScript).
-- `app/nucleo/`: recibe los datos, abre los plugins y lo sirve todo a la interfaz (Rust). `cargo run -p minihud-nucleo` lo abre sin ventana, para verlo en un navegador.
+- `app/nucleo/`: recibe los datos, abre los plugins y lo sirve todo a la interfaz (Rust). `cargo run -p steerbar-nucleo` lo abre sin ventana, para verlo en un navegador.
 - `app/ventana/`: la ventana de Windows (Rust y Tauri).
 - `interfaz/`: la tarjeta. `index.html` abierto suelto trae un botón por cada estado, con datos de mentira. Cómo se ve está en `tarjeta.css` y en `skins.css`, y cómo se mueve, en `movimiento.js`.
 - `plugins/`: los que vienen con Steerbar, los de ejemplo y las piezas para hacer otros.
-- `pruebas/`: usan Claude Code y Codex de verdad con modelos simulados, así que no gastan tokens. Se pasan con `npm test`. La del dictado necesita el motor y el modelo: su carpeta se dice con `MINIHUD_VOZ`.
+- `pruebas/`: usan Claude Code y Codex de verdad con modelos simulados, así que no gastan tokens. Se pasan con `npm test`. La del dictado necesita el motor y el modelo: su carpeta se dice con `STEERBAR_VOZ`.
 
-Para compilar en Windows hace falta Rust: dentro de `app`, `cargo build --release --locked -p minihud`. `app/firmar.mjs` firma una versión para que se instale sola.
+Para compilar en Windows hace falta Rust: dentro de `app`, `cargo build --release --locked -p steerbar`. `app/firmar.mjs` firma una versión para que se instale sola.
 
 ## Los plugins que vienen con Steerbar
 
@@ -701,3 +706,13 @@ Las pruebas: `cargo test` en esta carpeta y, en `pruebas`, `node repartir.mjs pl
 ## Piezas de otros
 
 El dictado usa el modelo Parakeet TDT 0.6B v3, de NVIDIA (licencia CC BY 4.0), y el motor sherpa-onnx (Apache 2.0) con ONNX Runtime (MIT).
+
+Claude es de Anthropic, y ChatGPT y Codex, de OpenAI. Steerbar no es de ninguna de las dos ni tiene relación con ellas.
+
+## Licencia
+
+Steerbar es software libre, con la licencia [GPL 3.0](https://github.com/steerbar/steerbar/blob/main/LICENSE): puedes usarla, mirar cómo está hecha, cambiarla y compartirla. Si repartes una versión tuya, tiene que llevar la misma licencia y su código. Se ofrece tal cual, sin garantía.
+
+Lo de la carpeta `plugins/` lleva la [MIT](https://github.com/steerbar/steerbar/blob/main/plugins/LICENSE): lo que hagas con esas piezas es tuyo y puede llevar la licencia que quieras.
+
+El nombre Steerbar, la cara y el logo no van en ninguna de las dos: una versión tuya tiene que llamarse de otra manera.

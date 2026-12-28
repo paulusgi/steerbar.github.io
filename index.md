@@ -4,7 +4,7 @@
 
 ## Empezar
 
-- [Ponerlo en marcha](https://steer.bar/instalar.md): Una carpeta, dos archivos y un clic para conectar Claude. Sin cuentas ni claves.
+- [Ponerlo en marcha](https://steer.bar/instalar.md): Un instalador y cuatro pasos. Sin cuentas ni claves.
 
 ## Usarlo
 

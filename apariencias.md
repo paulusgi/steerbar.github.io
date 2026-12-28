@@ -34,6 +34,8 @@ Copia la carpeta en la de los plugins (**＋ › Plugins › Abrir la carpeta de
 
 Un plugin puede traer varias apariencias: una por archivo.
 
+Steerbar trae dos sin instalar nada: la oscura, que es la de siempre, y una clara. La clara está hecha con estos mismos valores, en `app/nucleo/src/addons/clara.json`, y sirve de punto de partida.
+
 ## Cada agente, con la suya
 
 En `values` va lo que vale para todos. En `apps`, lo que cambia en cada uno. Si solo hay `apps`, los demás se quedan como siempre.
@@ -170,4 +172,4 @@ Hay colores que no cambian con ninguna apariencia, para que signifiquen siempre 
 - Empieza por `surface`, `raised`, `primary`, `secondary` y `quiet`. Con eso ya tienes nueve décimas partes.
 - `brand` sin decir deja a cada agente con su color. Es lo más cómodo si no quieres hacer una para cada uno.
 - Mírala con un permiso esperando, con el plan a medias y con la isla abierta: son las pantallas que más se usan. `interfaz/index.html`, abierto en el navegador, trae un botón por cada estado.
-- `ejemplos/papel-claro` es una clara sencilla. `apariencias/proveedores.json`, una con un estilo para cada agente, con degradados y otra letra.
+- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) es una clara sencilla. [`apariencias/proveedores.json`](https://github.com/steerbar/steerbar/tree/main/plugins/apariencias/proveedores.json), una con un estilo para cada agente, con degradados y otra letra.

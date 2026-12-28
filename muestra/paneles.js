@@ -276,12 +276,12 @@ function chatgptChoices() {
   const { hooks, plan } = gpt, asks = hooks === 'ok' || hooks === 'review'
   const permits = {
     ok: 'Los permisos de Codex se contestan aquí o en ChatGPT, donde prefieras.',
-    review: 'Para contestar aquí los permisos de Codex falta un clic tuyo: en ChatGPT, entra en Ajustes › Hooks y da por bueno el de MiniHUD.',
+    review: 'Para contestar aquí los permisos de Codex falta un clic tuyo: en ChatGPT, entra en Ajustes › Hooks y da por bueno el de Steerbar.',
     old: 'El aviso que tiene ChatGPT es de antes y no llega hasta aquí. Ponlo otra vez para contestar sus permisos desde la tarjeta.',
   }[hooks] ?? 'Los permisos de Codex se contestan en ChatGPT. Su chat normal no los pide.'
   return [
     el('div', 'muted', permits),
-    button(!asks ? 'Contestar aquí sus permisos' : hooks === 'ok' ? 'Contestarlos solo en ChatGPT' : 'Mejor no: quitar el de MiniHUD', asks ? 'wide quiet' : 'wide', () => connect(!asks, 'chatgpt')),
+    button(!asks ? 'Contestar aquí sus permisos' : hooks === 'ok' ? 'Contestarlos solo en ChatGPT' : 'Mejor no: quitar el de Steerbar', asks ? 'wide quiet' : 'wide', () => connect(!asks, 'chatgpt')),
     el('div', 'muted', plan ? 'Cuando haga un plan, saldrá aquí. Vale para las conversaciones que empieces desde ahora.' : 'ChatGPT no apunta su plan si no se lo activas en sus ajustes.'),
     button(plan ? 'Dejar de apuntar su plan' : 'Activar su plan', 'wide quiet', () => connect(!plan, 'chatgpt-plan')),
   ]

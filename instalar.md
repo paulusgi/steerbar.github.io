@@ -1,15 +1,13 @@
 # Ponerlo en marcha
 
-Una carpeta, dos archivos y un clic para conectar Claude. Sin cuentas ni claves.
+Un instalador y cuatro pasos. Sin cuentas ni claves.
 
-1. Descomprime la carpeta `MiniHUD` donde quieras. `MiniHUD.exe` y `WebView2Loader.dll` tienen que estar juntos.
-2. Abre `MiniHUD.exe`. Aparece una cara flotante. Pasa el ratón por ella para abrir la barra. Si Windows avisa de que no reconoce el programa, es porque no está firmado: pulsa **Más información** y **Ejecutar de todas formas**.
-3. Elige Claude y pulsa **Conectar Claude**. Esto copia un plugin en `.claude\skills\minihud`, dentro de tu carpeta de usuario. No cambia nada más.
+1. Descarga [Steerbar-instalador.exe](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-instalador.exe) y ábrelo. Se instala solo para ti y no pide permisos de administrador. Windows avisará de que no reconoce el programa, porque su firma es de pago y todavía no la tiene: pulsa **Más información** y **Ejecutar de todas formas**.
+2. Al abrirla salen los **Primeros pasos**: conectar Claude, ChatGPT, cómo se ve y cómo la usas. Puedes saltarlos y repetirlos cuando quieras desde **Opciones**. Después, Steerbar se recoge en una cara flotante: pasa el ratón por ella para abrirla.
+3. Pulsa **Conectar Claude**. Esto copia un plugin en `.claude\skills\steerbar`, dentro de tu carpeta de usuario. No cambia nada más.
 4. Abre una conversación nueva en la pestaña **Code** de Claude. Aparecerá sola en Steerbar. Las que ya estaban abiertas no se conectan hasta que las cierres y las vuelvas a abrir. Solo pasa esta primera vez: cuando Steerbar se actualiza, siguen como si nada.
-5. El chat normal de **ChatGPT**, como Instant, y el de **Claude** salen en su pestaña cuando abres su ventana. Las conversaciones de Codex que corren en tu ordenador salen solas. Para contestar aquí los permisos de Codex, pulsa **＋** y **Contestar aquí sus permisos**. Después, en los ajustes de ChatGPT, entra en **Hooks** y da por bueno el de MiniHUD: hasta entonces, ChatGPT te los pide él.
-
-> Antes se llamaba MiniHUD. El programa, `MiniHUD.exe`, y su carpeta de ajustes, `.minihud`, conservan de momento ese nombre.
+5. El chat normal de **ChatGPT**, como Instant, y el de **Claude** salen en su pestaña cuando abres su ventana. Las conversaciones de Codex que corren en tu ordenador salen solas. Para contestar aquí los permisos de Codex, pulsa **＋** y **Contestar aquí sus permisos**. Después, en los ajustes de ChatGPT, entra en **Hooks** y da por bueno el de Steerbar: hasta entonces, ChatGPT te los pide él.
 
 ## Quitarlo
 
-En **＋**, pulsa **Desconectar Claude** y, si los pusiste, **Contestarlos solo en ChatGPT** y **Dejar de apuntar su plan**. Luego sal de Steerbar y borra su carpeta y `.minihud`.
+En Windows, entra en **Configuración › Aplicaciones › Aplicaciones instaladas**, busca **Steerbar** y pulsa **Desinstalar**. Antes de irse se desconecta de Claude y de ChatGPT. Para borrar también tus ajustes, tus plugins y el dictado, marca la casilla que sale al desinstalar.

@@ -16,7 +16,7 @@ app.on('request', request => console.log('Pide permiso para', request.tool))
 | `change` | La conversación entera y solo lo que ha cambiado |
 | `gone` | Una conversación que ya no está |
 | `request` | Un permiso o una pregunta que espera respuesta |
-| `closed` | El mismo, ya resuelto, y dónde: `minihud` (en la tarjeta) o `app` |
+| `closed` | El mismo, ya resuelto, y dónde: `steerbar` (en la tarjeta) o `app` |
 
 Una conversación trae lo mismo que cuenta un agente, y además `id`, `app` (de quién es), `online` y `text`. En `app.sessions` y `app.requests` tienes siempre cómo está todo.
 

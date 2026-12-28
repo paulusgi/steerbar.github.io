@@ -159,7 +159,8 @@ function nothing(s) {
   if (offline) return ['Sin conexión con Steerbar', offline]
   if ((awaitingSnapshot || s?.stale) && !topNotice(app)) return ['Empezando…', '', 'loading']
   if (s) return null
-  if (devices && !connected().length) return ['Bienvenido a Steerbar', 'Abre Claude o ChatGPT para detectar tus sesiones.', 'Configurar', 'add']
+  if (panel === 'setup') return ['Esto es Steerbar', 'Aquí ves en directo lo que hacen tus agentes, y les contestas sin salir de lo que estés haciendo.']
+  if (devices && !connected().length) return ['Bienvenido a Steerbar', 'Abre Claude o ChatGPT para detectar tus sesiones.', 'Configurar', preferences.welcomed ? 'add' : 'setup']
   if ((viewOf(app).mode || viewOf(app).project) && state[app].pinned !== NEW) return ['No hay sesiones en esta vista', 'Cambia el filtro o elige una conversación para fijarla.', 'Ver conversaciones', 'sessions']
   if (state[app].pinned === NEW && expected?.app === app) return ['Empezando la conversación', 'Tu mensaje va camino de ' + name + '. En unos segundos saldrá aquí.']
   if (state[app].pinned === NEW) return ['Conversación nueva', !own ? 'Escribe abajo el primer mensaje.' : id === 'chatgpt' ? 'Escribe abajo el primer mensaje. Se abre en la ventana de ChatGPT, sin ponerse delante.' : 'Escribe abajo qué quieres que haga. Se abre en la ventana de Claude, sin ponerse delante, y con la carpeta que tenga puesta allí.']

@@ -9,7 +9,7 @@ En **＋ › Plugins** se ven los que hay, se encienden y se apagan. Para poner 
 - **Un plugin no aprueba permisos ni manda mensajes** a Claude ni a ChatGPT. Si trae un agente, tú le escribes y le contestas a él desde la tarjeta, si él lo admite. Si escucha a los demás, se dice claramente antes de encenderlo.
 - **Las apariencias** se eligen en **＋ › Apariencia**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
 
-Con Steerbar vienen tres:
+Hay tres hechos por Steerbar. Van aparte, en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip): descomprímelo y copia las que quieras en la carpeta de los plugins.
 
 | Plugin | Qué hace |
 | --- | --- |

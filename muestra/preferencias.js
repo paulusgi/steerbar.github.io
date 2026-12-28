@@ -4,7 +4,8 @@
 const views = ['Todas','Solo fijadas','Fijadas y activas','Selección manual']
 const defaultView = () => ({ mode: 0, project: '', favorites: [], selected: [] })
 /* `views` va por el nombre del agente, para que cada uno conserve la suya aunque cambie de puesto */
-const preferences = { aliases: new Map(), views: {}, width: 330, idle: 5 }
+/* `welcomed` es falso mientras no se terminen los primeros pasos */
+const preferences = { aliases: new Map(), views: {}, width: 330, idle: 5, welcomed: true }
 let devices = null, settingsLoaded = false, writingSettings = Promise.resolve(), settingError = ''
 const sessionRef = s => JSON.stringify([APPS[appOf(s)].id, s.id])
 const viewOf = a => preferences.views[APPS[a].id] ??= defaultView()
@@ -55,7 +56,10 @@ async function restoreView() {
     if ([0,1,5,10,15].includes(v.idle)) preferences.idle = v.idle
     if (Number.isFinite(v.width)) resizeCard(v.width)
   }
+  // Quien ya la usaba antes de que los hubiera no los necesita
+  preferences.welcomed = !!v && v.welcomed !== false
   settingsLoaded = true
+  if (!preferences.welcomed) startSetup()
   refresh()
 }
 
@@ -163,13 +167,33 @@ async function syncOptions(change = {}) {
   refresh()
 }
 
-function optionsPanel() {
+function optionToggles() {
+  if (!shell) return []
+  const toggle = (name, label) => {
+    const b = button(label, 'pref-row', () => syncOptions({ [name]: !desktopOptions[name] }))
+    b.ariaPressed = String(!!desktopOptions[name])
+    b.disabled = typeof desktopOptions[name] !== 'boolean'
+    return b
+  }
+  return [
+    toggle('captured', 'Salir en mis capturas de pantalla'),
+    toggle('gesture', 'Mover con Mayús + botón derecho'),
+    toggle('updates', 'Buscar versiones nuevas' + (desktopOptions.version ? ' · tienes la ' + desktopOptions.version : '')),
+  ]
+}
+
+function sizeChoices() {
   const size = el('div', 'session-tools')
   for (const [label, width] of [['Compacto',294], ['Normal',330], ['Amplio',400]]) {
     const b = button(label, 'link', () => { resizeCard(width, true); saveView() })
     b.ariaPressed = String(preferences.width === width)
     size.append(b)
   }
+  return size
+}
+
+/* Tras cuántos minutos sin nada en marcha sale «Ready to Create» */
+function restChoices() {
   const clock = el('div', 'session-tools')
   for (const minutes of [0,1,5,10,15]) {
     const b = button(minutes ? minutes + ' min' : 'Nunca', 'link', () => {
@@ -180,19 +204,18 @@ function optionsPanel() {
     b.ariaPressed = String(preferences.idle === minutes)
     clock.append(b)
   }
-  const toggle = (name, label) => {
-    const b = button(label, 'pref-row', () => syncOptions({ [name]: !desktopOptions[name] }))
-    b.ariaPressed = String(!!desktopOptions[name])
-    b.disabled = typeof desktopOptions[name] !== 'boolean'
-    return b
-  }
+  return clock
+}
+
+function optionsPanel() {
   return [
-    ...(shell ? [toggle('captured', 'Salir en mis capturas de pantalla'), toggle('gesture', 'Mover con Mayús + botón derecho')] : []),
-    el('h3', '', 'Ancho · ' + preferences.width + ' px'), size,
+    ...optionToggles(),
+    el('h3', '', 'Ancho · ' + preferences.width + ' px'), sizeChoices(),
     el('div', 'muted', fixedPosition ? 'Libera la chincheta para mover la tarjeta o arrastrar sus esquinas.' : 'También puedes arrastrar las esquinas de la tarjeta.'),
-    el('h3', '', 'Ready to Create'), clock,
+    el('h3', '', 'Ready to Create'), restChoices(),
     el('div', 'muted', 'Muestra un acceso rápido para crear cuando las sesiones estén en reposo.'),
     item('Apariencia', skinName(), false, () => openPanel('skins')),
+    item('Primeros pasos', 'Conexiones y ajustes, uno a uno', false, startSetup),
     ...(settingError ? [el('p', 'error', settingError)] : [])
   ]
 }

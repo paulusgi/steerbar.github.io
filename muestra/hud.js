@@ -48,7 +48,7 @@ $('face').onclick = () => {
   if (!kept && devices && connected().length <= 1) {
     kept = opened = true
     if (connected().length) visit(connected()[0])
-    else openPanel('add')
+    else openPanel(preferences.welcomed ? 'add' : 'setup')
     return
   }
   // La cara es el interruptor del icono: si la barra está abierta, se recoge a la cara;

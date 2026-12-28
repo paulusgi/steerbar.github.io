@@ -13,7 +13,7 @@ Lo que hay que mirar para que no moleste a nadie.
 ## Cuando algo no va
 
 - **El panel de plugins** dice qué le pasa: qué falla en su ficha o con qué error se ha cerrado.
-- **`~/.minihud/plugins-datos/<id>/registro.txt`** guarda lo que imprime tu programa y sus errores.
+- **`~/.steerbar/plugins-datos/<id>/registro.txt`** guarda lo que imprime tu programa y sus errores.
 - Si se cierra solo, Steerbar lo vuelve a abrir al cabo de 1, 5, 15 y 30 segundos. Después lo deja, y se puede abrir a mano.
 
 ## Seguridad

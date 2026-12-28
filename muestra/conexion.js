@@ -5,10 +5,10 @@
 /* ---------- Conexión con el núcleo ---------- */
 
 /* La clave llega detrás de # y se quita de la barra de direcciones nada más leerla */
-const key = location.hash.slice(1) || (location.protocol === 'http:' && sessionStorage.getItem('minihud')) || ''
+const key = location.hash.slice(1) || (location.protocol === 'http:' && sessionStorage.getItem('steerbar')) || ''
 let awaitingSnapshot = !!key
 if (location.hash) {
-  sessionStorage.setItem('minihud', key)
+  sessionStorage.setItem('steerbar', key)
   history.replaceState(null, '', location.pathname)
 }
 const headers = { authorization: 'Bearer ' + key }

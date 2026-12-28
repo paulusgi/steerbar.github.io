@@ -237,13 +237,13 @@ function closeRequest(m) {
     const n = st.notices.find(x => x.id === request)
     if (!n) return
     // Que dé tiempo a ver qué has contestado
-    const left = by === 'minihud' && n.pressed ? n.pressed + SETTLE - performance.now() : 0
+    const left = by === 'steerbar' && n.pressed ? n.pressed + SETTLE - performance.now() : 0
     if (left > 0) return void setTimeout(() => { closeRequest(m); refresh() }, left)
     if (n.approved && n === topNotice(app)) landing = { id: request, from: msg.querySelector('.cmd')?.getBoundingClientRect() }
     dropNotices(a, x => x === n)
     const writing = st.draftFor === request && st.draft
     if (st.draftFor === request) { st.draftFor = ''; st.draftSession = n.session }
-    if (by === 'minihud' && !n.pressed) ack(a, 'Respondido.')
+    if (by === 'steerbar' && !n.pressed) ack(a, 'Respondido.')
     else if (by === 'failed') ack(a, 'La respuesta no ha llegado a tiempo. Mira en ' + APPS[a].name + '.', true)
     else if (by === 'app') ack(a, 'Ya respondido en ' + APPS[a].name + '.' + (writing ? ' Lo que has escrito sigue abajo.' : ''))
   })
