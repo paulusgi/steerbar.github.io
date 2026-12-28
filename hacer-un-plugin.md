@@ -67,4 +67,4 @@ Si algo está mal, Steerbar no lo abre y dice qué es en el panel de plugins.
 | `ejemplos/papel-claro` | Una apariencia clara |
 | `kit` | Las piezas para hablar con Steerbar: `steerbar.mjs`, `steerbar.py` y `rust` |
 
-Para hacer una apariencia, ve directamente a [APARIENCIAS.md](https://steerbar.github.io/apariencias.md).
+Para hacer una apariencia, ve directamente a [APARIENCIAS.md](https://steer.bar/apariencias.md).

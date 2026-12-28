@@ -17,4 +17,4 @@ Con Steerbar vienen tres:
 | **Pi** | Lo mismo con las de Pi. Solo mira |
 | **Apariencias de Mati** | Papel cálido para Claude, grafito para ChatGPT y negro con espectro para Hermes |
 
-¿Quieres hacer uno? La [guía](https://steerbar.github.io/hacer-un-plugin.md) empieza con un agente entero en 40 líneas, y la de [apariencias](https://steerbar.github.io/apariencias.md), con dos archivos.
+¿Quieres hacer uno? La [guía](https://steer.bar/hacer-un-plugin.md) empieza con un agente entero en 40 líneas, y la de [apariencias](https://steer.bar/apariencias.md), con dos archivos.

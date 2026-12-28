@@ -2,7 +2,7 @@
 
 Una barra flotante para Windows 11 que enseña en directo lo que hacen Claude y ChatGPT, y desde la que les contestas sin salir de lo que estés haciendo.
 
-Las piezas para hacer un plugin: https://steerbar.github.io/kit/steerbar.mjs y https://steerbar.github.io/kit/steerbar.py
+Las piezas para hacer un plugin: https://steer.bar/kit/steerbar.mjs y https://steer.bar/kit/steerbar.py
 
 # Ponerlo en marcha
 
@@ -200,7 +200,7 @@ Con Steerbar vienen tres:
 | **Pi** | Lo mismo con las de Pi. Solo mira |
 | **Apariencias de Mati** | Papel cálido para Claude, grafito para ChatGPT y negro con espectro para Hermes |
 
-¿Quieres hacer uno? La [guía](https://steerbar.github.io/hacer-un-plugin.md) empieza con un agente entero en 40 líneas, y la de [apariencias](https://steerbar.github.io/apariencias.md), con dos archivos.
+¿Quieres hacer uno? La [guía](https://steer.bar/hacer-un-plugin.md) empieza con un agente entero en 40 líneas, y la de [apariencias](https://steer.bar/apariencias.md), con dos archivos.
 
 ---
 
@@ -273,7 +273,7 @@ Si algo está mal, Steerbar no lo abre y dice qué es en el panel de plugins.
 | `ejemplos/papel-claro` | Una apariencia clara |
 | `kit` | Las piezas para hablar con Steerbar: `steerbar.mjs`, `steerbar.py` y `rust` |
 
-Para hacer una apariencia, ve directamente a [APARIENCIAS.md](https://steerbar.github.io/apariencias.md).
+Para hacer una apariencia, ve directamente a [APARIENCIAS.md](https://steer.bar/apariencias.md).
 
 ---
 
