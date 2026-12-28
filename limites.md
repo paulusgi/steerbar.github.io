@@ -1,0 +1,12 @@
+# Límites conocidos
+
+Lo que todavía no hace, y con qué hay que tener cuidado.
+
+- De Claude no ve Cowork. De los proyectos y la nube, solo lo que haya abierto en su ventana.
+- Del chat normal de ChatGPT no ve las imágenes, y sus tokens son una estimación.
+- A Hermes y a Pi todavía no se les escribe desde aquí.
+- El plan sale cuando el agente hace uno. Si no lo hay, en su lugar salen las últimas acciones.
+- Algunos juegos con antitrampas (Vanguard, EasyAntiCheat…) pueden sospechar de cualquier ventana puesta encima. Con esos, cierra Steerbar antes de jugar.
+- Con un juego abierto como administrador, Windows puede no avisar de que has soltado la tecla del dictado. Úsala a toques: uno para empezar, otro para terminar y otro para mandar.
+- Con un juego en pantalla completa exclusiva no se ve nada encima. Usa el modo ventana sin bordes.
+- Si tu cuenta de Claude la gestiona una empresa, puede que los permisos solo se puedan contestar en Claude. Steerbar te lo dice.

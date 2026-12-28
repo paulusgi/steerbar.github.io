@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://steerbar.github.io/sitemap.xml
