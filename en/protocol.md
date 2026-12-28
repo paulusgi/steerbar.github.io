@@ -1,0 +1,27 @@
+# Without the kit
+
+What Steerbar and your program say to each other, so you can use any language.
+
+Steerbar opens the program in the plugin’s folder, with no window and with lower priority than whatever you have on screen. They talk through standard input and output, with **one line of JSON for each thing**. That way you can make a plugin in any language.
+
+What your program says:
+
+| Line | What it means |
+| --- | --- |
+| `{"type":"session","id":"1","set":{…},"said":"…"}` | How a conversation is going. In `set`, only what has changed |
+| `{"type":"bye","id":"1"}` | It has closed |
+| `{"type":"ask","session":"1","id":"p1","request":{…}}` | It asks for permission or asks a question |
+| `{"type":"closed","id":"p1","by":"app"}` | That’s already settled. `by` is `steerbar` if you’ve acted on the answer from the card |
+| `{"type":"result","session":"1","id":"m1","status":"delivered"}` | What happened to a message: `queued`, `delivered` or `refused`, with a `reason` |
+| `{"type":"image","session":"1","id":"i1","mime":"image/png","tool":"…","data":"…"}` | A screenshot, in base64 |
+| `{"type":"usage","limits":[…]}` | How much of the account has been used |
+
+What Steerbar says to it:
+
+| Line | What it means |
+| --- | --- |
+| `{"type":"hello","api":1,"version":"…","language":"es","data":"…"}` | The first line. `data` is the folder where it can keep its own things |
+| `{"type":"message","session":"1","id":"m1","text":"…"}` | Someone has written to it. It answers with `result` |
+| `{"type":"new","id":"m2","text":"…"}` | Someone wants to start a conversation. It answers with `result` and the `session` you’ve given it |
+| `{"type":"answer","session":"1","request":"p1","answer":{…}}` | The answer to what it asked for. It confirms with `closed` |
+| `now`, `session`, `text`, `gone`, `request`, `closed` | What the others are doing, if it listens. `now` brings the current state; the others, each change |

@@ -1,0 +1,35 @@
+# The code
+
+How it’s laid out, how to build it and which parts are made by others.
+
+- `plugin/`: the plugin that goes inside Claude Code (JavaScript).
+- `app/nucleo/`: receives the data, opens the plugins and serves it all to the interface (Rust). `cargo run -p steerbar-nucleo` opens it without a window, so you can see it in a browser.
+- `app/ventana/`: the Windows window (Rust and Tauri).
+- `app/idiomas/`: the translations. To add a language, start from `en.json` and follow the guide in that folder.
+- `interfaz/`: the card. How it looks is in `tarjeta.css` and `skins.css`, and how it moves, in `movimiento.js`.
+- `plugins/`: the ones that come with Steerbar, the example ones and the pieces for making more.
+
+To build it on Windows, you need Rust and Microsoft’s C++ build tools. Then, inside `app`, run `cargo build --release --locked -p steerbar`. The comments and the folder names are in Spanish.
+
+## The plugins that come with Steerbar
+
+```
+node plugins/montar.mjs              builds them and leaves them in plugins/listos
+node plugins/montar.mjs --instalar   and also puts them in the Steerbar on this computer
+```
+
+The tests: `cargo test` in this folder.
+
+## Parts made by others
+
+Dictation uses the Parakeet TDT 0.6B v3 model, by NVIDIA (CC BY 4.0 license), and the sherpa-onnx engine (Apache 2.0) with ONNX Runtime (MIT).
+
+Claude belongs to Anthropic, and ChatGPT and Codex belong to OpenAI. Steerbar doesn’t belong to either company and isn’t affiliated with them.
+
+## License
+
+Steerbar is free software, under the [GPL 3.0](https://github.com/steerbar/steerbar/blob/main/LICENSE) license: you can use it, see how it’s made, change it and share it. If you distribute a version of your own, it has to carry the same license and its source code. It’s provided as is, with no warranty.
+
+What’s in the `plugins/` folder is under the [MIT](https://github.com/steerbar/steerbar/blob/main/plugins/LICENSE) license: what you make with those pieces is yours and can carry any license you like.
+
+The Steerbar name, the face and the logo aren’t covered by either one: a version of your own has to be called something else.

@@ -35,3 +35,5 @@
 - [El código](https://steer.bar/codigo.md): Cómo está repartido, cómo se compila y qué piezas son de otros.
 
 Todo junto: https://steer.bar/llms-full.txt
+
+In English: https://steer.bar/en/llms.txt

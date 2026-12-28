@@ -1,18 +1,24 @@
 'use strict'
-/* La web de Steerbar: colores, menú, índice, copiar, buscador y el juego de la portada */
+/* La web de Steerbar: idioma, colores, menú, índice, copiar, buscador y el juego de la portada */
 
 const $ = id => document.getElementById(id), todos = (que, donde = document) => [...donde.querySelectorAll(que)]
 const quieto = matchMedia('(prefers-reduced-motion:reduce)')
+const raiz = document.documentElement, t = (es, en) => raiz.lang === 'en' ? en : es
+const guarda = (que, valor) => { try { valor ? localStorage[que] = valor : localStorage.removeItem(que) } catch { /* sin permiso para guardar, dura lo que la página */ } }
+
+/* ---------- Idioma ---------- */
+
+/* El botón es un enlace a la misma página en el otro. Se guarda para abrir steer.bar en el que se ha elegido */
+$('idioma').onclick = e => guarda('idioma', e.currentTarget.hreflang)
 
 /* ---------- Colores ---------- */
 
-const raiz = document.documentElement, guarda = tema => { try { tema ? localStorage.tema = tema : localStorage.removeItem('tema') } catch { /* sin permiso para guardar, dura lo que la página */ } }
 const botonesDeTema = todos('.tema button')
 function tine(tema) {
   raiz.dataset.tema = tema
   for (const b of botonesDeTema) b.setAttribute('aria-pressed', b.dataset.tema === tema)
 }
-for (const b of botonesDeTema) b.onclick = () => { tine(b.dataset.tema); guarda(b.dataset.tema) }
+for (const b of botonesDeTema) b.onclick = () => { tine(b.dataset.tema); guarda('tema', b.dataset.tema) }
 tine(raiz.dataset.tema || '')
 
 /* ---------- Menú del móvil ---------- */
@@ -48,7 +54,7 @@ for (const b of todos('.copia')) b.onclick = async () => {
   await copia(b.dataset.texto ?? (b.id === 'copia-pagina' ? $('md').textContent : b.closest('.codigo').querySelector('code').textContent))
   const letrero = b.querySelector('span') ?? b, antes = letrero.textContent
   if (b.classList.contains('hecho')) return
-  letrero.textContent = 'Copiado'
+  letrero.textContent = t('Copiado', 'Copied')
   b.classList.add('hecho')
   setTimeout(() => { letrero.textContent = antes; b.classList.remove('hecho') }, 1600)
 }
@@ -79,7 +85,7 @@ for (const lista of todos('[role=tablist]')) {
 /* ---------- Buscador ---------- */
 
 const buscador = $('buscador'), que = $('que'), hallado = $('hallado')
-const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase()
 const pon = (tag, texto, dentro) => { const e = document.createElement(tag); e.append(texto); dentro?.append(e); return e }
 
 /* Los textos se cargan la primera vez que se busca. Con un <script>, también funciona abierta desde una carpeta */
@@ -116,7 +122,7 @@ async function busca() {
     senala((desde ? '…' : '') + (desde + 150 < x.texto.length ? trozo.replace(/\s+\S*$/, '…') : trozo), pon('span', '', a))
     return li
   }))
-  if (!mejores.length) { const li = document.createElement('li'); pon('p', `Nada con «${que.value.trim()}». Prueba con otra palabra.`, li); hallado.append(li) }
+  if (!mejores.length) { const li = document.createElement('li'); pon('p', t(`Nada con «${que.value.trim()}». Prueba con otra palabra.`, `Nothing for “${que.value.trim()}”. Try another word.`), li); hallado.append(li) }
 }
 function abre() { despliega(false); buscador.showModal(); que.select(); carga().catch(() => {}) }
 $('abre-buscador').onclick = abre
@@ -143,13 +149,13 @@ buscador.onclick = e => { if (e.target === buscador) buscador.close() }
 const juego = $('juego')
 if (juego) {
   const tarjeta = $('tarjeta'), jugador = $('jugador'), cuenta = $('cuenta'), casos = todos('#casos button')
-  const JUGANDO = 'Claude está subiendo el salto. Tú sigue jugando: pulsa en el muñeco.'
+  const JUGANDO = t('Claude está subiendo el salto. Tú sigue jugando: pulsa en el muñeco.', 'Claude is raising the jump. Keep playing: click the character.')
   const DICE = {
-    encargo: { working: JUGANDO, thinking: JUGANDO, permission: 'Te necesita un momento. Contéstale en la tarjeta.', done: 'Ya está. Ahora saltas un 20 % más.' },
-    pregunta: { question: 'Quiere saber algo. Elige tú el salto.', working: 'Claude sigue trabajando.' },
-    varias: { working: 'Tres conversaciones, una pestaña para cada una.', permission: 'La que te necesita pasa delante.' },
-    agente: { working: 'Hermes llega con un plugin, y sale como los demás.' },
-    apariencia: { working: 'La misma tarjeta, con una apariencia clara.' },
+    encargo: { working: JUGANDO, thinking: JUGANDO, permission: t('Te necesita un momento. Contéstale en la tarjeta.', 'It needs you for a moment. Answer on the card.'), done: t('Ya está. Ahora saltas un 20 % más.', 'Done. Now you jump 20% higher.') },
+    pregunta: { question: t('Quiere saber algo. Elige tú el salto.', 'It wants to know something. You choose the jump.'), working: t('Claude sigue trabajando.', 'Claude keeps working.') },
+    varias: { working: t('Tres conversaciones, una pestaña para cada una.', 'Three conversations, one tab for each.'), permission: t('La que te necesita pasa delante.', 'The one that needs you comes to the front.') },
+    agente: { working: t('Hermes llega con un plugin, y sale como los demás.', 'Hermes comes with a plugin, and looks just like the others.') },
+    apariencia: { working: t('La misma tarjeta, con una apariencia clara.', 'The same card, with a light theme.') },
   }
   let caso = 'encargo', alto = 180, solo = true, saltando = null, empezado = false, aLaVista = false
 

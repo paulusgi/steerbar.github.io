@@ -4,10 +4,11 @@
    dice qué enseñar, y ella le cuenta cómo está la cara y qué se le ha contestado. */
 {
   const { STATES, open, set, ask, say, finish, tool, later } = DEMO
+  const t = (es, en) => locale === 'en' ? en : es      // muestra-en.js ya la ha puesto en inglés
   const tell = more => parent.postMessage({ steerbar: true, ...more }, '*')
-  const GAME = 'D:\\juego\\', POINTS = ['Leer cómo salta ahora', 'Subir la fuerza del salto', 'Pasar las pruebas', 'Contar el cambio']
+  const PLAYER = t('D:\\juego\\jugador.js', 'D:\\game\\player.js'), POINTS = t(['Leer cómo salta ahora', 'Subir la fuerza del salto', 'Pasar las pruebas', 'Contar el cambio'], ['Read how it jumps now', 'Raise the jump force', 'Run the tests', 'Explain the change'])
   const plan = done => POINTS.map((subject, i) => ({ id: String(i), subject, status: i < done ? 'completed' : i === done ? 'in_progress' : 'pending' }))
-  const JUMP = { question: '¿Qué salto prefieres?', header: 'Salto', options: [{ label: 'Más alto', description: 'Sube un 20 % y tarda lo mismo en caer' }, { label: 'Más largo', description: 'La misma altura, pero llega más lejos' }] }
+  const JUMP = { question: t('¿Qué salto prefieres?', 'Which jump do you prefer?'), header: t('Salto', 'Jump'), options: [{ label: t('Más alto', 'Higher'), description: t('Sube un 20 % y tarda lo mismo en caer', 'Goes up 20% and takes just as long to land') }, { label: t('Más largo', 'Longer'), description: t('La misma altura, pero llega más lejos', 'The same height, but it goes farther') }] }
   const BARE = { dressed: '' }      // sin apariencia: la muestra recuerda la última que se le puso
   let story = 0, steps = 0, answered = () => {}
 
@@ -20,21 +21,22 @@
   async function errand() {
     const mine = ++story
     const then = async (ms, fn) => { await new Promise(r => setTimeout(r, ms)); if (mine !== story) throw 0; return fn() }
-    open({ juego: { name: 'Subir el salto del jugador', tasks: plan(0), tools: [], agents: [], images: [], context: { percent: 12 }, turn: { id: 'a', at: Date.now(), end: 0, reason: '' } } }, 'ok', BARE)
+    open({ juego: { tasks: plan(0), tools: [], agents: [], images: [], context: { percent: 12 }, turn: { id: 'a', at: Date.now(), end: 0, reason: '' } } }, 'ok', BARE)
     stay()
     try {
-      await then(1100, () => step('Read', { file_path: GAME + 'jugador.js' }))
-      await then(1700, () => step('Grep', { pattern: 'gravedad' }))
-      await then(1500, () => say('juego', 'El salto depende de dos números: la fuerza y la gravedad. Subo solo la fuerza.'))
-      await then(3200, () => step('Edit', { file_path: GAME + 'jugador.js' }, { tasks: plan(1) }))
+      await then(1100, () => step('Read', { file_path: PLAYER }))
+      await then(1700, () => step('Grep', { pattern: t('gravedad', 'gravity') }))
+      await then(1500, () => say('juego', t('El salto depende de dos números: la fuerza y la gravedad. Subo solo la fuerza.', 'The jump depends on two numbers: force and gravity. I’ll raise only the force.')))
+      await then(3200, () => step('Edit', { file_path: PLAYER }, { tasks: plan(1) }))
       // Aquí espera a quien esté mirando. Es lo mismo que hace la app: nada se aprueba porque pase el tiempo
       const reply = new Promise(r => { answered = r })
-      await then(2400, () => { set('juego', { tasks: plan(2) }); ask('juego', 'permission', 'Bash', { command: 'npm test', description: 'Pasa las pruebas' }, [{ toolName: 'Bash', ruleContent: 'npm test' }]) })
+      await then(2400, () => { set('juego', { tasks: plan(2) }); ask('juego', 'permission', 'Bash', { command: 'npm test', description: t('Pasa las pruebas', 'Run the tests') }, [{ toolName: 'Bash', ruleContent: 'npm test' }]) })
       const { action } = await reply, yes = action !== 'deny'
       await then(yes ? 3400 : 900, () => set('juego', { tasks: plan(3) }))
       await then(1300, () => {
         set('juego', { tasks: plan(4) })
-        finish('juego', 'answer', 'El salto ya sube **un 20 % más**' + (yes ? ' y las pruebas pasan.' : '. Las pruebas no las he pasado, como me has dicho.') + '\n\nHe tocado un archivo:\n\n- `jugador.js`: la fuerza del salto pasa de 9 a 10,8.')
+        finish('juego', 'answer', t('El salto ya sube **un 20 % más**' + (yes ? ' y las pruebas pasan.' : '. Las pruebas no las he pasado, como me has dicho.') + '\n\nHe tocado un archivo:\n\n- `jugador.js`: la fuerza del salto pasa de 9 a 10,8.',
+          'The jump now goes **20% higher**' + (yes ? ' and the tests pass.' : '. I haven’t run the tests, as you told me.') + '\n\nI changed one file:\n\n- `player.js`: the jump force goes from 9 to 10.8.'))
         tell({ jump: 'alto' })
       })
     } catch { /* se ha elegido otra cosa */ }
@@ -59,7 +61,7 @@
     if (path === '/ui/answer') {
       answered(body.answer)
       const pick = Object.values(body.answer.answers ?? {})[0]
-      if (pick) later(() => tell({ jump: /largo/.test(pick) ? 'largo' : 'alto' }), 900)
+      if (pick) later(() => tell({ jump: /largo|long/i.test(pick) ? 'largo' : 'alto' }), 900)
     }
     return send(path, body)
   }

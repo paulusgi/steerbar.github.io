@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An agent · Steerbar</title>
+<meta name="description" content="Give yours an icon on the bar, with its plan, its messages and its permission requests.">
+<link rel="canonical" href="https://steer.bar/en/agent.html">
+<link rel="alternate" hreflang="es" href="https://steer.bar/agente.html"><link rel="alternate" hreflang="en" href="https://steer.bar/en/agent.html"><link rel="alternate" hreflang="x-default" href="https://steer.bar/en/agent.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Steerbar"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="An agent · Steerbar"><meta property="og:description" content="Give yours an icon on the bar, with its plan, its messages and its permission requests.">
+<meta property="og:url" content="https://steer.bar/en/agent.html"><meta property="og:image" content="https://steer.bar/en/social.png"><meta property="og:image:alt" content="The Steerbar card asking for permission, next to the slogan Less noise. More control.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme:light)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="agent.md">
+<script>try{document.documentElement.dataset.tema=localStorage.tema||''}catch{}</script>
+<link rel="stylesheet" href="../web.css">
+</head>
+<body class="guia">
+<a class="salto" href="#texto">Skip to the text</a>
+<header class="arriba"><div>
+  <button type="button" class="solo-movil" id="abre-menu" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="marca" href="index.html"><svg class="cara" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6"/><g transform="translate(2.4 6) scale(.192)"><rect x="4" y="10" width="34" height="17" rx="8.5"/><rect x="62" y="10" width="34" height="17" rx="8.5"/><rect x="46" y="34" width="34" height="17" rx="8.5"/></g></svg>steerbar</a>
+  <button type="button" class="busca" id="abre-buscador"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search…</span><kbd>Ctrl K</kbd></button>
+  <nav aria-label="Links"><a href="make-a-plugin.html">Plugins</a><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a><a class="idioma" id="idioma" href="../agente.html" lang="es" hreflang="es" title="Leer esta página en español"><span>Español</span><b aria-hidden="true">ES</b></a><a class="boton" href="install.html">Install</a></nav>
+</div></header>
+<div class="columnas">
+<nav class="menu" id="menu" aria-label="Documentation"><ul><li><a href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1Z"/></svg>Home</a></li></ul><p>Start here</p><ul><li><a href="install.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.2 10.5 12 15.3l4.8-4.8M5 20h14"/></svg>Get it running</a></li></ul><p>Using it</p><ul><li><a href="watch.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.7 12 5.7 21.5 12 21.5 12 18 18.3 12 18.3 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>Watch</a></li><li><a href="answer.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v5c0 5-3.1 8.3-8 10.4C7.1 19.3 4 16 4 11V6Z"/><path d="m8.7 11.8 2.4 2.4 4.3-4.8"/></svg>Answer</a></li><li><a href="write.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>Write and dictate</a></li><li><a href="arrange.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9.2 5.8 12 3l2.8 2.8M9.2 18.2 12 21l2.8-2.8M5.8 9.2 3 12l2.8 2.8M18.2 9.2 21 12l-2.8 2.8"/></svg>Arrange it your way</a></li></ul><p>What it works with</p><ul><li><a href="chatgpt.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 13.9L8.2 7.4A3.9 3.9 0 0 1 15.1 4.9M8.45 9.66L14.08 6.41A3.9 3.9 0 0 1 19.7 11.13M12.25 7.76L17.88 11.01A3.9 3.9 0 0 1 16.6 18.23M15.8 10.1L15.8 16.6A3.9 3.9 0 0 1 8.9 19.1M15.55 14.34L9.92 17.59A3.9 3.9 0 0 1 4.3 12.87M11.75 16.24L6.12 12.99A3.9 3.9 0 0 1 7.4 5.77"/></svg>ChatGPT and Codex</a></li><li><a href="cloud.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.7a4.95 4.95 0 0 1-.6 9.8Z"/></svg>Claude in the cloud</a></li><li><a href="limits.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.1"/></svg>Known limits</a></li></ul><p>Plugins</p><ul><li><a href="plugins.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5V6a2.5 2.5 0 0 1 5 0v.5h3.5a1 1 0 0 1 1 1V11H19a2.5 2.5 0 0 1 0 5h-.5v3.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V16H4a2.5 2.5 0 0 0 0-5h-.5V7.5a1 1 0 0 1 1-1Z"/></svg>Plugins and themes</a></li><li><a href="make-a-plugin.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 7.5 3.8 12l4.5 4.5M15.7 7.5l4.5 4.5-4.5 4.5M13.7 5l-3.4 14"/></svg>Make a plugin</a></li><li><a href="agent.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 3.5V7M9 12v2M15 12v2"/></svg>An agent</a></li><li><a href="listen.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>Something that listens</a></li><li><a href="share.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19.5 7"/></svg>Before you share it</a></li><li><a href="protocol.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15l-3.5-3.5M20 15.5H5L8.5 19"/></svg>Without the kit</a></li><li><a href="make-a-theme.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.5 0 2-1 1.6-2.1-.6-1.6.3-2.9 2-2.9h2.2a3 3 0 0 0 3-3C20.8 7.400 17 3.200 12 3.200ZM7.400 12.200v.01M9.200 8.200v.01M13.600 7.300v.01M17 10v.01"/></svg>Make a theme</a></li></ul><p>Under the hood</p><ul><li><a href="how-it-works.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5"/></svg>How it works</a></li><li><a href="code.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7.5 9.5 2.7 2.5-2.7 2.5M12.5 14.8h4"/></svg>The code</a></li></ul></nav>
+<main id="texto" tabindex="-1">
+<article>
+<p class="grupo">Plugins</p>
+<div class="titulo"><h1>An agent</h1><button type="button" class="copia" id="copia-pagina" title="Copies the text of this page, to give to your agent"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>Copy for your agent</span></button></div>
+<p class="lead">Give yours an icon on the bar, with its plan, its messages and its permission requests.</p>
+<details class="indice-movil"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</summary><ul><li><a href="#report-a-conversation">Report a conversation</a></li><li><a href="#receive-messages">Receive messages</a></li><li><a href="#ask-for-permission-and-ask-questions">Ask for permission and ask questions</a></li><li><a href="#screenshots-and-account-usage">Screenshots and account usage</a></li></ul></details>
+<figure class="lamina e3"><svg class="paisaje" viewBox="0 0 64 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--cielo)" d="M-40-80H104V80H-40z"/><circle cx="48" cy="9" r="4.6" fill="var(--sol)"/><path fill="var(--lejos)" d="M-40 28Q14 13 33 26T104 21V120H-40z"/><path fill="var(--cerca)" d="M-40 34Q22 25 104 33V120H-40z"/></svg><div><img src="imagenes/hermes.webp" width="442" height="331" alt="Hermes, which comes with a plugin" loading="lazy" decoding="async"></div><figcaption><span>Hermes, which comes with a plugin.</span></figcaption></figure>
+<h2 id="report-a-conversation"><a class="ancla" href="#report-a-conversation" aria-hidden="true" tabindex="-1">#</a>Report a conversation</h2>
+<p>Say how it’s going whenever it changes, or every so often. Repeating the same thing costs nothing: only what has changed gets sent.</p>
+<div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code><i class="p">import</i> { open } <i class="p">from</i> <i class="t">'./steerbar.mjs'</i>
+
+<i class="p">const</i> app = <i class="p">await</i> <i class="l">open</i>()
+app.<i class="l">session</i>(<i class="t">'1'</i>, { name: <i class="t">'Fix the home page'</i>, project: <i class="t">'my-game'</i>, status: <i class="t">'busy'</i> }, <i class="t">'Let me take a look.'</i>)
+app.<i class="l">session</i>(<i class="t">'1'</i>, { status: <i class="t">'idle'</i> }, <i class="t">'Done: a comma was missing.'</i>)
+app.<i class="l">bye</i>(<i class="t">'1'</i>)                 <i class="n">// it has closed</i></code></pre></div>
+<div class="codigo"><div class="barra"><span>Python</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code><i class="p">from</i> steerbar <i class="p">import</i> Steerbar
+
+app = <i class="l">Steerbar</i>()
+app.<i class="l">session</i>(<i class="t">'1'</i>, {<i class="t">'name'</i>: <i class="t">'Fix the home page'</i>, <i class="t">'project'</i>: <i class="t">'my-game'</i>, <i class="t">'status'</i>: <i class="t">'busy'</i>}, <i class="t">'Let me take a look.'</i>)
+app.<i class="l">session</i>(<i class="t">'1'</i>, {<i class="t">'status'</i>: <i class="t">'idle'</i>}, <i class="t">'Done: a comma was missing.'</i>)
+app.<i class="l">run</i>()                    <i class="n"># keeps listening</i></code></pre></div>
+<div class="codigo"><div class="barra"><span>Rust</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code><i class="p">use</i> serde_json::json;
+<i class="p">use</i> steerbar_kit::Steerbar;
+
+<i class="p">let</i> (<i class="p">mut</i> app, news) = Steerbar::<i class="l">open</i>();
+app.<i class="l">session</i>(<i class="t">&quot;1&quot;</i>, <i class="l">json</i>!({ <i class="t">&quot;name&quot;</i>: <i class="t">&quot;Fix the home page&quot;</i>, <i class="t">&quot;status&quot;</i>: <i class="t">&quot;busy&quot;</i> }), <i class="t">&quot;Let me take a look.&quot;</i>);</code></pre></div>
+<p>The first argument is the ID you give the conversation. The last one is <strong>everything your agent has written</strong>: if it grows, it grows on the card; if it’s a different text, it’s added below. Markdown works.</p>
+<p><strong>Everything is optional, and what you don’t say is worked out.</strong> Say that it’s working, what it writes and that it has finished, and the card already shows the time, the speed, the final reply and the notice that it’s done.</p>
+<div class="tabla" tabindex="0"><table class="c2"><thead><tr><th scope="col">Field</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>name</code></td><td>The title</td></tr><tr><td><code>project</code>, <code>cwd</code></td><td>What it’s working on, and in which folder</td></tr><tr><td><code>model</code></td><td>The model</td></tr><tr><td><code>status</code></td><td><code>idle</code>, not doing anything; <code>busy</code>, working; <code>waiting</code>, waiting for you</td></tr><tr><td><code>tasks</code></td><td>The plan: <code>[{ id, subject, active, status }]</code>. <code>status</code> is <code>pending</code>, <code>in_progress</code> or <code>completed</code>. <code>active</code> is how you say it while it’s happening (“Reading the map”)</td></tr><tr><td><code>tools</code></td><td>What it’s doing: <code>[{ id, name, input, status }]</code>. <code>status</code> is <code>running</code>, <code>ok</code>, <code>error</code>, <code>denied</code> or <code>stopped</code>. The time is recorded for you</td></tr><tr><td><code>agents</code></td><td>Its helpers: <code>[{ id, name, type, status }]</code>. <code>status</code> is <code>running</code>, <code>completed</code>, <code>failed</code> or <code>stopped</code></td></tr><tr><td><code>context</code></td><td>How full its memory is: <code>{ percent, tokens, window }</code></td></tr><tr><td><code>pace</code></td><td>The tokens it has written so far: <code>{ tokens }</code></td></tr><tr><td><code>asking</code></td><td>What it has asked in its own window, so it can be read here: <code>[{ question, options: [{ label }] }]</code></td></tr><tr><td><code>turn</code></td><td>Only if you know when the task started and ended: <code>{ id, at, end, reason }</code>, with the times in milliseconds. <code>reason</code> is <code>answer</code>, <code>aborted</code>, <code>error</code> or <code>refusal</code></td></tr><tr><td><code>final</code></td><td>Only if the final reply isn’t the last thing it wrote: <code>{ text, at }</code></td></tr></tbody></table></div>
+<p>The card can describe these tools in a few words. The others appear under their own name.</p>
+<div class="tabla" tabindex="0"><table class="c3"><thead><tr><th scope="col">Tool</th><th scope="col"><code>input</code></th><th scope="col">It reads</th></tr></thead><tbody><tr><td><code>Bash</code>, <code>PowerShell</code></td><td><code>command</code>, <code>description</code></td><td>The description or, if there isn’t one, the command</td></tr><tr><td><code>Read</code>, <code>Write</code>, <code>Edit</code></td><td><code>file_path</code></td><td>Read map.png</td></tr><tr><td><code>Grep</code>, <code>Glob</code></td><td><code>pattern</code></td><td>Search for setIcon</td></tr><tr><td><code>WebSearch</code>, <code>WebFetch</code></td><td><code>query</code>, <code>url</code></td><td>Search the web for …</td></tr><tr><td><code>Agent</code></td><td><code>description</code></td><td>Subagent · …</td></tr><tr><td><code>Paso</code></td><td><code>description</code></td><td>Whatever you say, word for word</td></tr></tbody></table></div>
+<h2 id="receive-messages"><a class="ancla" href="#receive-messages" aria-hidden="true" tabindex="-1">#</a>Receive messages</h2>
+<p>With <code>&quot;can&quot;: [&quot;write&quot;]</code> people can write to it, and with <code>&quot;new&quot;</code>, start conversations.</p>
+<div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code>app.<i class="l">on</i>(<i class="t">'message'</i>, <i class="p">async</i> ({ session, text }) =&gt; {
+  app.<i class="l">session</i>(session, { status: <i class="t">'busy'</i> })
+  <i class="p">const</i> answer = <i class="p">await</i> <i class="l">myAgent</i>(text)
+  app.<i class="l">session</i>(session, { status: <i class="t">'idle'</i> }, answer)
+})
+
+app.<i class="l">on</i>(<i class="t">'new'</i>, ({ text }) =&gt; {
+  <i class="p">const</i> session = <i class="l">start</i>(text)
+  <i class="p">return</i> session             <i class="n">// so the card knows which one it is</i>
+})</code></pre></div>
+<p>The message counts as delivered when your function finishes, or after a second and a half. If it fails before that, the card says it didn’t arrive and why: <code>throw new Error('No connection right now')</code>.</p>
+<h2 id="ask-for-permission-and-ask-questions"><a class="ancla" href="#ask-for-permission-and-ask-questions" aria-hidden="true" tabindex="-1">#</a>Ask for permission and ask questions</h2>
+<p>With <code>&quot;can&quot;: [&quot;ask&quot;]</code>. Your program waits for the person to answer.</p>
+<div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code><i class="p">const</i> answer = <i class="p">await</i> app.<i class="l">ask</i>(<i class="t">'1'</i>, { tool: <i class="t">'Bash'</i>, input: { command: <i class="t">'npm test'</i>, description: <i class="t">'Run the tests'</i> } })
+<i class="p">if</i> ([<i class="t">'once'</i>, <i class="t">'session'</i>, <i class="t">'always'</i>].<i class="l">includes</i>(answer?.action)) <i class="p">await</i> <i class="l">run</i>(<i class="t">'npm test'</i>)</code></pre></div>
+<p>The answer comes with an <code>action</code>: <code>once</code>, <code>session</code> or <code>always</code> if you’re allowed to; <code>deny</code> if you aren’t, sometimes with a <code>text</code>; and <code>app</code> if they want to answer in your agent instead. If you get <code>null</code>, it couldn’t be shown or was no longer needed: <strong>don’t do it</strong>.</p>
+<p>The command or the file is shown <strong>in full</strong>, because nobody should approve something without seeing it. To show a change, use <code>Edit</code> with <code>file_path</code>, <code>old_string</code> and <code>new_string</code>, or <code>Write</code> with <code>file_path</code> and <code>content</code>.</p>
+<p>You can also ask a question or propose a plan:</p>
+<div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code><i class="p">await</i> app.<i class="l">ask</i>(<i class="t">'1'</i>, { kind: <i class="t">'question'</i>, input: { questions: [{ question: <i class="t">'What do I do with the map?'</i>, options: [{ label: <i class="t">'Redo it'</i> }, { label: <i class="t">'Leave it'</i> }] }] } })
+<i class="n">// → { action: 'answer', answers: { 'What do I do with the map?': 'Redo it' } }</i>
+
+<i class="p">await</i> app.<i class="l">ask</i>(<i class="t">'1'</i>, { kind: <i class="t">'plan'</i>, input: { plan: <i class="t">'## The plan\n1. Read the map\n2. Move the icon'</i> } })</code></pre></div>
+<p>If it gets settled somewhere else, say so with <code>app.closed(id)</code>. The <code>id</code> is the third argument of <code>ask</code>.</p>
+<h2 id="screenshots-and-account-usage"><a class="ancla" href="#screenshots-and-account-usage" aria-hidden="true" tabindex="-1">#</a>Screenshots and account usage</h2>
+<div class="codigo"><div class="barra"><span>JavaScript</span><button type="button" class="copia">Copy</button></div><pre tabindex="0"><code>app.<i class="l">image</i>(<i class="t">'1'</i>, fs.<i class="l">readFileSync</i>(<i class="t">'screenshot.png'</i>), { tool: <i class="t">'Screenshot'</i> })
+app.<i class="l">usage</i>([{ kind: <i class="t">'five_hour'</i>, percentUsed: <i class="c">40</i>, resetsAt: <i class="t">'2027-01-01T10:00:00Z'</i> }])</code></pre></div>
+<p>Screenshots can be png, jpg, gif or webp. <code>kind</code> can be <code>five_hour</code> or <code>seven_day</code>.</p>
+</article>
+<nav class="juntos" aria-label="Previous and next page"><a class="antes" href="make-a-plugin.html"><span>Previous</span><strong>Make a plugin</strong></a><a class="despues" href="listen.html"><span>Next</span><strong>Something that listens</strong></a></nav>
+<footer><span>Steerbar 1.0.1 · No cookies, no trackers, and nothing loaded from other sites.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
+</main>
+<aside class="indice" aria-label="On this page"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>On this page</p><ul><li class="n2"><a href="#report-a-conversation">Report a conversation</a></li><li class="n2"><a href="#receive-messages">Receive messages</a></li><li class="n2"><a href="#ask-for-permission-and-ask-questions">Ask for permission and ask questions</a></li><li class="n2"><a href="#screenshots-and-account-usage">Screenshots and account usage</a></li></ul>
+<div class="tema" role="group" aria-label="Page colors"><button type="button" data-tema="claro" aria-label="Light" title="Light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button><button type="button" data-tema="" aria-label="Same as the system" title="Same as the system"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg></button><button type="button" data-tema="oscuro" aria-label="Dark" title="Dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.3 8.3 0 0 1 9.7 4a8.3 8.3 0 1 0 10.3 10.3Z"/></svg></button></div></aside>
+</div>
+<dialog id="buscador" aria-label="Search the documentation"><form method="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="que" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="hallado"><button aria-label="Close">Esc</button></form><ul id="hallado"></ul></dialog>
+<script type="text/markdown" id="md"># An agent
+
+Give yours an icon on the bar, with its plan, its messages and its permission requests.
+
+## Report a conversation
+
+Say how it’s going whenever it changes, or every so often. Repeating the same thing costs nothing: only what has changed gets sent.
+
+```js
+import { open } from './steerbar.mjs'
+
+const app = await open()
+app.session('1', { name: 'Fix the home page', project: 'my-game', status: 'busy' }, 'Let me take a look.')
+app.session('1', { status: 'idle' }, 'Done: a comma was missing.')
+app.bye('1')                 // it has closed
+```
+
+```python
+from steerbar import Steerbar
+
+app = Steerbar()
+app.session('1', {'name': 'Fix the home page', 'project': 'my-game', 'status': 'busy'}, 'Let me take a look.')
+app.session('1', {'status': 'idle'}, 'Done: a comma was missing.')
+app.run()                    # keeps listening
+```
+
+```rust
+use serde_json::json;
+use steerbar_kit::Steerbar;
+
+let (mut app, news) = Steerbar::open();
+app.session("1", json!({ "name": "Fix the home page", "status": "busy" }), "Let me take a look.");
+```
+
+The first argument is the ID you give the conversation. The last one is **everything your agent has written**: if it grows, it grows on the card; if it’s a different text, it’s added below. Markdown works.
+
+**Everything is optional, and what you don’t say is worked out.** Say that it’s working, what it writes and that it has finished, and the card already shows the time, the speed, the final reply and the notice that it’s done.
+
+| Field | What it is |
+| --- | --- |
+| `name` | The title |
+| `project`, `cwd` | What it’s working on, and in which folder |
+| `model` | The model |
+| `status` | `idle`, not doing anything; `busy`, working; `waiting`, waiting for you |
+| `tasks` | The plan: `[{ id, subject, active, status }]`. `status` is `pending`, `in_progress` or `completed`. `active` is how you say it while it’s happening (“Reading the map”) |
+| `tools` | What it’s doing: `[{ id, name, input, status }]`. `status` is `running`, `ok`, `error`, `denied` or `stopped`. The time is recorded for you |
+| `agents` | Its helpers: `[{ id, name, type, status }]`. `status` is `running`, `completed`, `failed` or `stopped` |
+| `context` | How full its memory is: `{ percent, tokens, window }` |
+| `pace` | The tokens it has written so far: `{ tokens }` |
+| `asking` | What it has asked in its own window, so it can be read here: `[{ question, options: [{ label }] }]` |
+| `turn` | Only if you know when the task started and ended: `{ id, at, end, reason }`, with the times in milliseconds. `reason` is `answer`, `aborted`, `error` or `refusal` |
+| `final` | Only if the final reply isn’t the last thing it wrote: `{ text, at }` |
+
+The card can describe these tools in a few words. The others appear under their own name.
+
+| Tool | `input` | It reads |
+| --- | --- | --- |
+| `Bash`, `PowerShell` | `command`, `description` | The description or, if there isn’t one, the command |
+| `Read`, `Write`, `Edit` | `file_path` | Read map.png |
+| `Grep`, `Glob` | `pattern` | Search for setIcon |
+| `WebSearch`, `WebFetch` | `query`, `url` | Search the web for … |
+| `Agent` | `description` | Subagent · … |
+| `Paso` | `description` | Whatever you say, word for word |
+
+## Receive messages
+
+With `"can": ["write"]` people can write to it, and with `"new"`, start conversations.
+
+```js
+app.on('message', async ({ session, text }) => {
+  app.session(session, { status: 'busy' })
+  const answer = await myAgent(text)
+  app.session(session, { status: 'idle' }, answer)
+})
+
+app.on('new', ({ text }) => {
+  const session = start(text)
+  return session             // so the card knows which one it is
+})
+```
+
+The message counts as delivered when your function finishes, or after a second and a half. If it fails before that, the card says it didn’t arrive and why: `throw new Error('No connection right now')`.
+
+## Ask for permission and ask questions
+
+With `"can": ["ask"]`. Your program waits for the person to answer.
+
+```js
+const answer = await app.ask('1', { tool: 'Bash', input: { command: 'npm test', description: 'Run the tests' } })
+if (['once', 'session', 'always'].includes(answer?.action)) await run('npm test')
+```
+
+The answer comes with an `action`: `once`, `session` or `always` if you’re allowed to; `deny` if you aren’t, sometimes with a `text`; and `app` if they want to answer in your agent instead. If you get `null`, it couldn’t be shown or was no longer needed: **don’t do it**.
+
+The command or the file is shown **in full**, because nobody should approve something without seeing it. To show a change, use `Edit` with `file_path`, `old_string` and `new_string`, or `Write` with `file_path` and `content`.
+
+You can also ask a question or propose a plan:
+
+```js
+await app.ask('1', { kind: 'question', input: { questions: [{ question: 'What do I do with the map?', options: [{ label: 'Redo it' }, { label: 'Leave it' }] }] } })
+// → { action: 'answer', answers: { 'What do I do with the map?': 'Redo it' } }
+
+await app.ask('1', { kind: 'plan', input: { plan: '## The plan\n1. Read the map\n2. Move the icon' } })
+```
+
+If it gets settled somewhere else, say so with `app.closed(id)`. The `id` is the third argument of `ask`.
+
+## Screenshots and account usage
+
+```js
+app.image('1', fs.readFileSync('screenshot.png'), { tool: 'Screenshot' })
+app.usage([{ kind: 'five_hour', percentUsed: 40, resetsAt: '2027-01-01T10:00:00Z' }])
+```
+
+Screenshots can be png, jpg, gif or webp. `kind` can be `five_hour` or `seven_day`.
+</script>
+<script src="../web.js" defer></script>
+</body>
+</html>

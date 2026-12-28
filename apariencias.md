@@ -32,7 +32,7 @@ Una carpeta con dos archivos:
 
 Copia la carpeta en la de los plugins (**＋ › Plugins › Abrir la carpeta de los plugins**) y elígela en **＋ › Apariencia**. No hay que encender nada, porque no abre ningún programa. Para ver un cambio, guarda el archivo y vuelve a elegirla.
 
-Un plugin puede traer varias apariencias: una por archivo.
+Un plugin puede traer varias apariencias: una por archivo. Su `name` y su `description` también se pueden traducir con `translations`, igual que [en `steerbar.json`](https://steer.bar/hacer-un-plugin.md).
 
 Steerbar trae dos sin instalar nada: la oscura, que es la de siempre, y una clara. La clara está hecha con estos mismos valores, en `app/nucleo/src/addons/clara.json`, y sirve de punto de partida.
 

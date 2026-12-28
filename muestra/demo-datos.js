@@ -26,6 +26,12 @@ const SAMPLE = {
    "version": "1.0.0",
    "author": "Mati",
    "description": "Las apariencias por aplicación que tenía Steerbar en la 0.9.18.",
+   "translations": {
+    "en": {
+     "name": "Mati’s themes",
+     "description": "The per-app themes Steerbar had in version 0.9.18."
+    }
+   },
    "homepage": "",
    "run": "",
    "agent": null,
@@ -36,6 +42,12 @@ const SAMPLE = {
      "id": "proveedores",
      "name": "Cada uno con su estilo",
      "description": "Papel cálido para Claude, grafito para ChatGPT y negro con espectro para Hermes. Los demás, como siempre.",
+     "translations": {
+      "en": {
+       "name": "One style each",
+       "description": "Warm paper for Claude, graphite for ChatGPT and black with a spectrum for Hermes. The rest, as usual."
+      }
+     },
      "sample": [
       "rgb(28 27 25 / 1.00)",
       "rgb(48 47 44 / 1.00)",
@@ -56,6 +68,12 @@ const SAMPLE = {
    "version": "1.0.0",
    "author": "Steerbar",
    "description": "Enseña en directo lo que hace Hermes en este ordenador, en todos sus perfiles. Solo lee sus conversaciones: no escribe en ellas.",
+   "translations": {
+    "en": {
+     "name": "",
+     "description": "Shows what Hermes is doing on this computer in real time, across all its profiles. It only reads its conversations: it doesn’t write in them."
+    }
+   },
    "homepage": "",
    "run": "hermes",
    "agent": {
@@ -77,6 +95,12 @@ const SAMPLE = {
    "version": "1.0.0",
    "author": "Steerbar",
    "description": "Una tarjeta clara, de papel, para quien trabaja con la luz encendida.",
+   "translations": {
+    "en": {
+     "name": "Light paper",
+     "description": "A light card, made of paper, for anyone who works with the lights on."
+    }
+   },
    "homepage": "",
    "run": "",
    "agent": null,
@@ -87,6 +111,12 @@ const SAMPLE = {
      "id": "papel",
      "name": "Papel claro",
      "description": "Fondo crema, tinta oscura y barro en los detalles.",
+     "translations": {
+      "en": {
+       "name": "Light paper",
+       "description": "Cream background, dark ink and clay for the details."
+      }
+     },
      "sample": [
       "rgb(251 247 239 / 1.00)",
       "rgb(239 232 218 / 1.00)",
@@ -107,6 +137,12 @@ const SAMPLE = {
    "version": "1.0.0",
    "author": "Steerbar",
    "description": "Enseña en directo lo que hace Pi en este ordenador. Solo lee sus conversaciones: no escribe en ellas.",
+   "translations": {
+    "en": {
+     "name": "",
+     "description": "Shows what Pi is doing on this computer in real time. It only reads its conversations: it doesn’t write in them."
+    }
+   },
    "homepage": "https://pi.dev",
    "run": "pi",
    "agent": {
