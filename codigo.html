@@ -32,12 +32,12 @@
 <div class="titulo"><h1>El código</h1><button type="button" class="copia" id="copia-pagina" title="Copia el texto de esta página, para dárselo a tu agente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>Copiar para tu agente</span></button></div>
 <p class="lead">Cómo está repartido, cómo se compila y qué piezas son de otros.</p>
 <details class="indice-movil"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>En esta página</summary><ul><li><a href="#los-plugins-que-vienen-con-steerbar">Los plugins que vienen con Steerbar</a></li><li><a href="#piezas-de-otros">Piezas de otros</a></li><li><a href="#licencia">Licencia</a></li></ul></details>
-<ul><li><code>plugin/</code>: el plugin que va dentro de Claude Code (JavaScript).</li><li><code>app/nucleo/</code>: recibe los datos, abre los plugins y lo sirve todo a la interfaz (Rust). <code>cargo run -p steerbar-nucleo</code> lo abre sin ventana, para verlo en un navegador.</li><li><code>app/ventana/</code>: la ventana de Windows (Rust y Tauri).</li><li><code>interfaz/</code>: la tarjeta. <code>index.html</code> abierto suelto trae un botón por cada estado, con datos de mentira. Cómo se ve está en <code>tarjeta.css</code> y en <code>skins.css</code>, y cómo se mueve, en <code>movimiento.js</code>.</li><li><code>plugins/</code>: los que vienen con Steerbar, los de ejemplo y las piezas para hacer otros.</li><li><code>pruebas/</code>: usan Claude Code y Codex de verdad con modelos simulados, así que no gastan tokens. Se pasan con <code>npm test</code>. La del dictado necesita el motor y el modelo: su carpeta se dice con <code>STEERBAR_VOZ</code>.</li></ul>
-<p>Para compilar en Windows hace falta Rust: dentro de <code>app</code>, <code>cargo build --release --locked -p steerbar</code>. <code>app/firmar.mjs</code> firma una versión para que se instale sola.</p>
+<ul><li><code>plugin/</code>: el plugin que va dentro de Claude Code (JavaScript).</li><li><code>app/nucleo/</code>: recibe los datos, abre los plugins y lo sirve todo a la interfaz (Rust). <code>cargo run -p steerbar-nucleo</code> lo abre sin ventana, para verlo en un navegador.</li><li><code>app/ventana/</code>: la ventana de Windows (Rust y Tauri).</li><li><code>app/idiomas/</code>: las traducciones. Para añadir un idioma, parte de <code>en.json</code> y sigue la guía de esa carpeta.</li><li><code>interfaz/</code>: la tarjeta. Cómo se ve está en <code>tarjeta.css</code> y en <code>skins.css</code>, y cómo se mueve, en <code>movimiento.js</code>.</li><li><code>plugins/</code>: los que vienen con Steerbar, los de ejemplo y las piezas para hacer otros.</li></ul>
+<p>Para compilar en Windows hacen falta Rust y las herramientas de C++ de Microsoft: dentro de <code>app</code>, <code>cargo build --release --locked -p steerbar</code>.</p>
 <h2 id="los-plugins-que-vienen-con-steerbar"><a class="ancla" href="#los-plugins-que-vienen-con-steerbar" aria-hidden="true" tabindex="-1">#</a>Los plugins que vienen con Steerbar</h2>
 <div class="codigo"><div class="barra"><span></span><button type="button" class="copia">Copiar</button></div><pre tabindex="0"><code>node plugins/montar.mjs              los compila y los deja en plugins/listos
 node plugins/montar.mjs --instalar   y además los pone en el Steerbar de este ordenador</code></pre></div>
-<p>Las pruebas: <code>cargo test</code> en esta carpeta y, en <code>pruebas</code>, <code>node repartir.mjs plugin</code>.</p>
+<p>Las pruebas: <code>cargo test</code> en esta carpeta.</p>
 <h2 id="piezas-de-otros"><a class="ancla" href="#piezas-de-otros" aria-hidden="true" tabindex="-1">#</a>Piezas de otros</h2>
 <p>El dictado usa el modelo Parakeet TDT 0.6B v3, de NVIDIA (licencia CC BY 4.0), y el motor sherpa-onnx (Apache 2.0) con ONNX Runtime (MIT).</p>
 <p>Claude es de Anthropic, y ChatGPT y Codex, de OpenAI. Steerbar no es de ninguna de las dos ni tiene relación con ellas.</p>
@@ -47,7 +47,7 @@ node plugins/montar.mjs --instalar   y además los pone en el Steerbar de este o
 <p>El nombre Steerbar, la cara y el logo no van en ninguna de las dos: una versión tuya tiene que llamarse de otra manera.</p>
 </article>
 <nav class="juntos" aria-label="Página anterior y siguiente"><a class="antes" href="como-funciona.html"><span>Anterior</span><strong>Cómo funciona</strong></a><span></span></nav>
-<footer><span>Steerbar 1.0.0 · Sin cookies ni rastreadores: esta web no carga nada de fuera.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
+<footer><span>Steerbar 1.0.1 · Sin cookies ni rastreadores: esta web no carga nada de fuera.</span><span><a class="fuera" href="https://github.com/steerbar/steerbar" rel="noopener">GitHub</a> <a class="fuera" href="https://ko-fi.com/steerbar" rel="noopener">Ko-fi</a> <a href="llms.txt">llms.txt</a></span></footer>
 </main>
 <aside class="indice" aria-label="En esta página"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h10M4 12h16M4 17.5h7"/></svg>En esta página</p><ul><li class="n2"><a href="#los-plugins-que-vienen-con-steerbar">Los plugins que vienen con Steerbar</a></li><li class="n2"><a href="#piezas-de-otros">Piezas de otros</a></li><li class="n2"><a href="#licencia">Licencia</a></li></ul>
 <div class="tema" role="group" aria-label="Colores de la página"><button type="button" data-tema="claro" aria-label="Claro" title="Claro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button><button type="button" data-tema="" aria-label="Como el sistema" title="Como el sistema"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg></button><button type="button" data-tema="oscuro" aria-label="Oscuro" title="Oscuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.3 8.3 0 0 1 9.7 4a8.3 8.3 0 1 0 10.3 10.3Z"/></svg></button></div></aside>
@@ -60,11 +60,11 @@ Cómo está repartido, cómo se compila y qué piezas son de otros.
 - `plugin/`: el plugin que va dentro de Claude Code (JavaScript).
 - `app/nucleo/`: recibe los datos, abre los plugins y lo sirve todo a la interfaz (Rust). `cargo run -p steerbar-nucleo` lo abre sin ventana, para verlo en un navegador.
 - `app/ventana/`: la ventana de Windows (Rust y Tauri).
-- `interfaz/`: la tarjeta. `index.html` abierto suelto trae un botón por cada estado, con datos de mentira. Cómo se ve está en `tarjeta.css` y en `skins.css`, y cómo se mueve, en `movimiento.js`.
+- `app/idiomas/`: las traducciones. Para añadir un idioma, parte de `en.json` y sigue la guía de esa carpeta.
+- `interfaz/`: la tarjeta. Cómo se ve está en `tarjeta.css` y en `skins.css`, y cómo se mueve, en `movimiento.js`.
 - `plugins/`: los que vienen con Steerbar, los de ejemplo y las piezas para hacer otros.
-- `pruebas/`: usan Claude Code y Codex de verdad con modelos simulados, así que no gastan tokens. Se pasan con `npm test`. La del dictado necesita el motor y el modelo: su carpeta se dice con `STEERBAR_VOZ`.
 
-Para compilar en Windows hace falta Rust: dentro de `app`, `cargo build --release --locked -p steerbar`. `app/firmar.mjs` firma una versión para que se instale sola.
+Para compilar en Windows hacen falta Rust y las herramientas de C++ de Microsoft: dentro de `app`, `cargo build --release --locked -p steerbar`.
 
 ## Los plugins que vienen con Steerbar
 
@@ -73,7 +73,7 @@ node plugins/montar.mjs              los compila y los deja en plugins/listos
 node plugins/montar.mjs --instalar   y además los pone en el Steerbar de este ordenador
 ```
 
-Las pruebas: `cargo test` en esta carpeta y, en `pruebas`, `node repartir.mjs plugin`.
+Las pruebas: `cargo test` en esta carpeta.
 
 ## Piezas de otros
 

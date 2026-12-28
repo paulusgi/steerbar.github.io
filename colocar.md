@@ -34,6 +34,10 @@ En **＋ › Apariencia**. Los plugins pueden traer más.
 
 Clic derecho en la cara, o en **＋**. Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.
 
+## Idioma
+
+En **Primeros pasos** o **Opciones**, elige **Automático**, **Español** o **English**. Automático usa el primer idioma de Windows que tenga traducción. Si ninguno está disponible, usa inglés. La elección se guarda en este equipo y se aplica al momento.
+
 ## Tus capturas de pantalla
 
 Steerbar no sale en ninguna. Si quieres que salga en las tuyas, marca **Que salga en mis capturas de pantalla** en el menú del icono junto al reloj. En las que hace un agente no sale nunca.
