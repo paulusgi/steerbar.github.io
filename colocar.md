@@ -1,6 +1,6 @@
 # Colocarla a tu gusto
 
-Dónde está, qué tamaño tiene y cuándo se recoge.
+Dónde está, qué tamaño tiene, cómo se recoge y todos los ajustes.
 
 ## Mover
 
@@ -8,7 +8,7 @@ Arrastra cualquier parte de la tarjeta. Al moverla se recogen la barra y el cuad
 
 ## Mover desde cualquier sitio
 
-Mantén Mayús y arrastra con el botón derecho, incluso sobre otra aplicación o en otra pantalla. Suelta despacio para colocarla con precisión o dale un empujón para que se deslice y frene sola. Este atajo reserva Mayús + botón derecho aunque no arrastres. Para liberarlo, desmarca **Mover desde cualquier sitio con Mayús + botón derecho** en el menú del icono junto al reloj.
+Mantén Mayús y arrastra con el botón derecho, incluso sobre otra aplicación o en otra pantalla. Suelta despacio para colocarla con precisión o dale un empujón para que se deslice y frene sola. Este atajo reserva Mayús + botón derecho aunque no arrastres. Para liberarlo, apaga **Mover con Mayús + botón derecho** en **Ajustes › General**.
 
 ## Dejarla quieta
 
@@ -16,32 +16,40 @@ La chincheta, arriba a la derecha, fija la tarjeta donde está, y así sigue la 
 
 ## Tamaño
 
-Arrastra una esquina para ajustar el ancho, entre 294 y 400 píxeles.
+Arrastra una esquina para ajustar el ancho, entre 294 y 400 píxeles, o elige uno de los tres tamaños en **Ajustes › Aspecto**.
 
 ## Recogerla
 
-La **×** de la barra la deja en la cara. La de un panel cierra el panel. La de una pestaña, o el clic central, la oculta sin cerrar la conversación: para recuperarla, búscala en la lista. Los permisos pendientes sí se enseñan. Tras unos minutos sin nada se recoge sola: uno, cinco, diez, quince o nunca.
+Para dejarla en la cara, pulsa la **×** de la barra o la propia cara. Otro clic en la cara la abre por el último agente que usaste. La **×** de un panel cierra el panel. La de una pestaña, o el clic central, la oculta sin cerrar la conversación: para recuperarla, elígela en la lista de **＋**. Si las has cerrado todas, enciende **Automático** en esa lista y vuelven. Los permisos pendientes sí se enseñan.
 
 ## Pestañas a tu manera
 
-Clic derecho en una para cambiarle el nombre, fijarla o incluirla en tu selección. Clic derecho en el icono de un agente para filtrar; en Claude puedes quedarte con un proyecto. **Todas** recupera la vista de antes.
+Clic derecho en una para cambiarle el nombre o para abrir otra conversación en una pestaña nueva. Clic derecho en el icono de un agente para ir a **Ajustes › Agentes**.
 
 ## Clara u oscura
 
-En **＋ › Apariencia**. Los plugins pueden traer más.
+En **Ajustes › Aspecto**. Los plugins pueden traer más.
 
-## Opciones
+## Ajustes
 
-Clic derecho en la cara, o en **＋**. Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.
+Todo lo que se puede cambiar está en un solo sitio. Se abre con el botón de los deslizadores de la barra, con el clic derecho en la cara o desde el icono junto al reloj.
+
+- **Agentes.** Enciende los que quieras seguir. Al apagar uno, Steerbar deja de leer sus conversaciones, quita lo que le puso y esconde su icono. Pulsa su nombre para ver qué puedes hacer con él desde aquí, porque no todos dejan lo mismo: ver lo que hace, escribirle, empezar conversaciones, contestar sus permisos y ver su plan. Lo que es opcional tiene su interruptor.
+- **Plugins.** Se añaden, se encienden, se apagan y se quitan.
+- **Aspecto.** La apariencia y el tamaño.
+- **Voz.** Los idiomas en los que dictas. El clic derecho en el micrófono también lleva ahí.
+- **General.** El idioma, tus capturas, moverla con Mayús + botón derecho, las versiones nuevas y los primeros pasos.
+
+Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.
 
 ## Idioma
 
-En **Primeros pasos** o **Opciones**, elige **Automático**, **Español** o **English**. Automático usa el primer idioma de Windows que tenga traducción. Si ninguno está disponible, usa inglés. La elección se guarda en este equipo y se aplica al momento.
+En **Primeros pasos** o en **Ajustes › General**, elige **Automático**, **Español** o **English**. Automático usa el primer idioma de Windows que tenga traducción. Si ninguno está disponible, usa inglés. La elección se guarda en este equipo y se aplica al momento.
 
 ## Tus capturas de pantalla
 
-Steerbar no sale en ninguna. Si quieres que salga en las tuyas, marca **Que salga en mis capturas de pantalla** en el menú del icono junto al reloj. En las que hace un agente no sale nunca.
+Steerbar no sale en ninguna. Si quieres que salga en las tuyas, enciende **Salir en mis capturas de pantalla** en **Ajustes › General**. En las que hace un agente no sale nunca.
 
 ## Salir
 
-Botón derecho en ese mismo icono, y **Salir**.
+Clic derecho en el icono junto al reloj, y **Salir**.

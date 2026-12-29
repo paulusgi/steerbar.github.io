@@ -11,7 +11,7 @@
 - [Watch](https://steer.bar/en/watch.md): What the agent is doing, how long it has taken and what’s left. At a glance, without switching windows.
 - [Answer](https://steer.bar/en/answer.md): The whole command in front of you, and two buttons. Nothing gets approved just because time passes.
 - [Write and dictate](https://steer.bar/en/write.md): With the keyboard or with your voice, without leaving what you’re doing.
-- [Arrange it your way](https://steer.bar/en/arrange.md): Where it goes, how big it is and when it tucks itself away.
+- [Arrange it your way](https://steer.bar/en/arrange.md): Where it goes, how big it is, how to put it away and all the settings.
 
 ## What it works with
 

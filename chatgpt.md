@@ -9,4 +9,4 @@ Lo que se ve y lo que se contesta desde la tarjeta, en el chat normal y en Codex
 - Los permisos de Codex se permiten o se deniegan de uno en uno: no hay **Siempre**. Si tienes ChatGPT delante, o pulsas **Contestar en ChatGPT**, te los pide él. También mientras maneja el ratón o el teclado, para que no pueda pulsar él mismo tu respuesta.
 - Si en ChatGPT has elegido que los permisos los revise él solo, Steerbar no se mete. Esas revisiones salen agrupadas en **Subagentes**.
 - Algunas preguntas lo dejan parado hasta que contestes en su ventana. Steerbar te las enseña enteras, pero esas no las puede contestar.
-- No apunta su plan si no se lo activas. En **＋**, pulsa **Activar su plan**: Steerbar cambia solo ese ajuste de ChatGPT, y vale para las conversaciones que empieces después.
+- No apunta su plan si no se lo activas. En **Ajustes › Agentes › ChatGPT**, enciende **Ver su plan**: Steerbar cambia solo ese ajuste de ChatGPT, y vale para las conversaciones que empieces después.

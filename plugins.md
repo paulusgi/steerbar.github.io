@@ -2,14 +2,14 @@
 
 Dentro va lo justo. Lo demás se añade, y puede hacerlo cualquiera.
 
-En **＋ › Plugins** se ven los que hay, se encienden y se apagan. Para poner uno, pulsa **Abrir la carpeta de los plugins**, copia dentro la suya y saldrá en la lista.
+En **Ajustes › Plugins** se ven los que tienes. Para poner uno de los de Steerbar, pulsa **Añadir plugin** y luego **Añadir** junto a su nombre. Si es de otra gente, pulsa ahí mismo **Abrir la carpeta de los plugins**, copia dentro la suya y saldrá en la lista. Para quitar uno, pulsa su nombre y **Quitar este plugin**: su carpeta y lo que guarda van a la papelera.
 
 - **Uno nuevo sale apagado.** Antes de encenderlo se ve qué programa abre y qué podrás hacer con él. Un plugin puede hacer en tu ordenador lo mismo que tú: enciéndelo solo si te fías de quien lo hace.
 - **Si su carpeta cambia**, Steerbar te pide que lo des por bueno otra vez. Mira lo que hay dentro de cada archivo, no solo su fecha, y lo comprueba cada vez que lo abre.
 - **Un plugin no aprueba permisos ni manda mensajes** a Claude ni a ChatGPT. Si trae un agente, tú le escribes y le contestas a él desde la tarjeta, si él lo admite. Si escucha a los demás, se dice claramente antes de encenderlo.
-- **Las apariencias** se eligen en **＋ › Apariencia**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
+- **Las apariencias** se eligen en **Ajustes › Aspecto**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
 
-Hay tres hechos por Steerbar. Van aparte, en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip): descomprímelo y copia las que quieras en la carpeta de los plugins.
+Hay tres hechos por Steerbar. **Añadir** los descarga de GitHub, y Steerbar solo los acepta si son exactamente los que salieron con su versión. También están en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), por si prefieres copiarlos tú.
 
 | Plugin | Qué hace |
 | --- | --- |

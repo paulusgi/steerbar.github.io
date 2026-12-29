@@ -17,7 +17,7 @@ El programa puede estar hecho en lo que quieras. Para JavaScript, Python y Rust 
 ## El primero, en dos minutos
 
 1. Copia `ejemplos/eco` donde quieras y mete dentro `kit/steerbar.mjs`. También lo hace solo `node plugins/montar.mjs --ejemplos`, que los deja en `plugins/listos`.
-2. En Steerbar, entra en **＋ › Plugins › Abrir la carpeta de los plugins** y copia ahí tu carpeta `eco`.
+2. En Steerbar, entra en **Ajustes › Plugins › Añadir plugin › Abrir la carpeta de los plugins** y copia ahí tu carpeta `eco`.
 3. Vuelve a **Plugins**, pulsa **Eco** y luego **Encender**.
 4. Eco ya está en la barra. Escríbele algo: te enseña un plan, te pide permiso y te contesta.
 

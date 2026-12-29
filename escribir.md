@@ -4,7 +4,7 @@ Con el teclado o con la voz, sin salir de lo que estés haciendo.
 
 ## Un mensaje
 
-Pasa el ratón por encima, pulsa en el cuadro de texto, escribe y pulsa Enter. Al enviar, el foco vuelve a lo que estabas usando. Escape también te devuelve.
+Pasa el ratón por la tarjeta, pulsa en el cuadro de texto, escribe y pulsa Enter. Al enviar, el foco vuelve a lo que estabas usando. Escape también te devuelve.
 
 ## Una conversación nueva
 
@@ -12,7 +12,7 @@ Pulsa **＋**, elige **Sesión nueva de Claude** o **Chat nuevo de ChatGPT** y e
 
 ## Dictado
 
-La primera vez, el micrófono te ofrece descargarlo. Son 522 MB, de GitHub, y ocupa unos 700. Después:
+La primera vez, el micrófono te pregunta en qué idioma hablas y te ofrece descargarlo: unos 35 MB, de GitHub. Hay 77 idiomas, y algunos van juntos: el mismo archivo sirve para español, inglés, italiano y portugués. Con clic derecho en el micrófono cambias de idioma o descargas el modelo de 522 MB, que es más preciso y reconoce solo 25 idiomas. Después:
 
 - **Mantén Ctrl + º** (la tecla a la izquierda del 1) y habla, aunque estés en un juego. Al soltarla termina, y un toque manda el mensaje.
 - **Un toque sin nada escrito**, o el micrófono, te deja las manos libres. Termina solo cuando te callas.

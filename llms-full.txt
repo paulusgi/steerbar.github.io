@@ -9,11 +9,11 @@ Las piezas para hacer un plugin: https://steer.bar/kit/steerbar.mjs y https://st
 Un instalador y cinco pasos. Sin cuentas ni claves.
 
 1. Descarga [Steerbar-instalador.exe](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-instalador.exe) y ábrelo. Se instala solo para ti y no pide permisos de administrador. Windows avisará de que no reconoce el programa, porque su firma es de pago y todavía no la tiene: pulsa **Más información** y **Ejecutar de todas formas**.
-2. Al abrirla salen los **Primeros pasos**: conectar Claude, ChatGPT, cómo se ve y cómo la usas. Puedes saltarlos y repetirlos cuando quieras desde **Opciones**. Después, Steerbar se recoge en una cara flotante: pasa el ratón por ella para abrirla.
-3. Pulsa **Conectar Claude**. Esto copia un plugin en `.claude\skills\steerbar`, dentro de tu carpeta de usuario. No cambia nada más.
+2. Al abrirla salen los **Primeros pasos**: con qué trabajas, cómo se ve y cómo la usas. Steerbar no lee nada hasta que enciendes un agente. Puedes saltarlos y repetirlos cuando quieras desde **Ajustes › General**. Después, Steerbar se recoge en una cara flotante. Haz clic en ella para abrirla; si sigues a más de un agente, pasa el ratón por encima para elegir cuál.
+3. Enciende **Claude**. Esto copia un plugin en `.claude\skills\steerbar`, dentro de tu carpeta de usuario. No cambia nada más.
 4. Abre una conversación nueva en la pestaña **Code** de Claude. Aparecerá sola en Steerbar. De las que ya estaban abiertas verás qué hacen y su plan mientras las tengas en la ventana de Claude. Para contestar aquí también sus permisos, cierra Claude del todo, desde su icono junto al reloj, y vuelve a abrirlo. Solo pasa esta primera vez: cuando Steerbar se actualiza, siguen como si nada.
 5. **En una terminal**, sin la aplicación, abre `claude` como siempre y sale sola. Si ya estaba abierta verás cómo se llama, qué va haciendo y lo último que ha contestado; para escribirle y contestar aquí sus permisos, escribe `/reload-plugins` en ella: no hace falta cerrarla. Si aun así no conecta, ciérrala y vuelve a abrirla con `claude --continue`.
-6. El chat normal de **ChatGPT**, como Instant, y el de **Claude** salen en su pestaña cuando abres su ventana. Las conversaciones de Codex que corren en tu ordenador salen solas. Para contestar aquí los permisos de Codex, pulsa **＋** y **Contestar aquí sus permisos**. Después, en los ajustes de ChatGPT, entra en **Hooks** y da por bueno el de Steerbar: hasta entonces, ChatGPT te los pide él.
+6. El chat normal de **ChatGPT**, como Instant, y el de **Claude** salen en su pestaña cuando abres su ventana. Las conversaciones de Codex que corren en tu ordenador salen solas. Para ver cualquiera de ellas, enciende **ChatGPT**. Para contestar aquí los permisos de Codex, entra en **Ajustes › Agentes › ChatGPT** y enciende **Contestar sus permisos**. Después, en los ajustes de ChatGPT, entra en **Hooks** y da por bueno el de Steerbar: hasta entonces, ChatGPT te los pide él.
 
 ## Quitarlo
 
@@ -27,15 +27,15 @@ Qué hace el agente, cuánto lleva y qué le queda. De reojo, sin cambiar de ven
 
 ## Siempre a la vista
 
-Qué hace el agente ahora y cuánto lleva, el plan con sus puntos, el título de la conversación y tu uso de las 5 horas, o el de la semana si es el que está a punto de acabarse.
+Qué hace el agente ahora y cuánto lleva, el plan con sus puntos, el título de la conversación y tu uso de las 5 horas, o el de la semana si es el que está a punto de acabarse. Si Claude Code o Codex trabajan con subagentes, un recuadro encima del plan dice cuántos son y cuánto llevan, con un punto por cada uno: lleno si ha terminado, vacío si sigue y rojo si ha fallado. Púlsalo para abrir **Subagentes**.
 
 ## Los mensajes en curso y las capturas
 
-Agrandan la tarjeta un rato. Con el ratón encima puedes leerlos sin que se recojan. El botón de la foto recupera las capturas.
+Agrandan la tarjeta un rato. Con el ratón encima puedes leerlos sin que se recojan. El botón de la foto recupera las capturas, también después de cerrar y abrir Steerbar.
 
 ## Cuando termina
 
-El resultado se abre en un panel de lectura. Puedes copiarlo, responder o dejar que se recoja solo. Si tienes un borrador o un permiso pendiente, el resultado espera. Si acaban varias, salen de una en una.
+El resultado se abre en un panel, con lo último que ha hecho el agente, y se queda hasta que lo cierras. Puedes copiarlo o abrir la conversación en su aplicación o en su terminal. Si es largo, sigue leyendo con la rueda del ratón o pulsa **Ver entera**. Para contestar, usa el cuadro de escribir; si la tarjeta está recogida o el resultado es de otra conversación, pulsa antes el título del resultado. Si acaban varias, arriba pone cuántas más hay: púlsalo para pasar a la siguiente. Los errores salen igual, en rojo. Si tienes un borrador o un permiso pendiente, el resultado espera.
 
 ## Los iconos de la barra
 
@@ -43,7 +43,7 @@ Son los agentes: Claude, ChatGPT y los que añadan tus plugins. Pulsa uno para v
 
 ## Las pestañas
 
-Son las conversaciones abiertas. Mientras no elijas ninguna, la tarjeta va sola a la que esté trabajando. Si otra te necesita, pasa a ella; si te vuelves a la tuya, la deja para luego. Cada una guarda lo que estabas escribiendo, y la del chat normal de ChatGPT lleva un rayo. Se llaman como en Claude y, mientras no tengan nombre, como tu primer mensaje. Las que lanza un programa con `claude -p` no tienen pestaña: están en la lista, y salen si te piden algo.
+Son las conversaciones abiertas y las que abras tú desde la lista, aunque ya estén cerradas. Las que abres tú, y las nuevas sin empezar, se quedan hasta que las cierras o cierras Steerbar. Con doble clic se abre la conversación en su aplicación o en su terminal; en ChatGPT y Codex, solo la aplicación. Mientras no elijas ninguna, la tarjeta va sola a la que esté trabajando. Si otra te necesita, pasa a ella; si te vuelves a la tuya, la deja para luego. Cada una guarda lo que estabas escribiendo, y la del chat normal de ChatGPT lleva un rayo. Se llaman como en Claude y, mientras no tengan nombre, como tu primer mensaje. Las que lanza un programa con `claude -p` no tienen pestaña si no la abres tú: están en la lista, y salen si te piden algo.
 
 ## Las marcas
 
@@ -51,11 +51,11 @@ Dicen qué pasa donde no miras: coral si trabaja, amarilla si te espera y verde 
 
 ## Todas las conversaciones
 
-Pulsa en el título de la tarjeta, o en la flecha que sale cuando hay más de cinco. En esa lista también se vuelve a **Automático**.
+Pulsa **＋**, el título de la tarjeta o la flecha que sale cuando hay más de cinco. En la lista están las abiertas, se empieza una nueva y siguen las cerradas durante 12 horas. Cada conversación abierta tiene su pestaña, menos las que lanza un programa, que solo salen en la lista. Con **Automático** encendido, la tarjeta va sola a la que te necesita o a la que está trabajando. Si eliges una tú, se apaga, y la tarjeta se queda en esa salvo que otra te necesite.
 
 ## El anillo de contexto
 
-Abre **Rendimiento**: el ritmo, el contexto, los límites y la **Partida**, el marcador de toda la conversación (tiempo trabajado, acciones, tokens, mejor racha sin fallos, archivos, permisos y subagentes). Pasa el ratón por encima para ver **Subagentes** y **Respuesta completa**.
+Abre **Rendimiento**: el ritmo, el contexto, los límites y la **Partida**, el marcador de toda la conversación (tiempo trabajado, acciones, tokens, mejor racha sin fallos, archivos, permisos y subagentes). En Claude Code trae también el gasto estimado, a precio de API: con una suscripción no es lo que pagas. Pasa el ratón por encima para ver **Subagentes** y **Respuesta completa**.
 
 ---
 
@@ -83,7 +83,7 @@ Con el teclado o con la voz, sin salir de lo que estés haciendo.
 
 ## Un mensaje
 
-Pasa el ratón por encima, pulsa en el cuadro de texto, escribe y pulsa Enter. Al enviar, el foco vuelve a lo que estabas usando. Escape también te devuelve.
+Pasa el ratón por la tarjeta, pulsa en el cuadro de texto, escribe y pulsa Enter. Al enviar, el foco vuelve a lo que estabas usando. Escape también te devuelve.
 
 ## Una conversación nueva
 
@@ -91,7 +91,7 @@ Pulsa **＋**, elige **Sesión nueva de Claude** o **Chat nuevo de ChatGPT** y e
 
 ## Dictado
 
-La primera vez, el micrófono te ofrece descargarlo. Son 522 MB, de GitHub, y ocupa unos 700. Después:
+La primera vez, el micrófono te pregunta en qué idioma hablas y te ofrece descargarlo: unos 35 MB, de GitHub. Hay 77 idiomas, y algunos van juntos: el mismo archivo sirve para español, inglés, italiano y portugués. Con clic derecho en el micrófono cambias de idioma o descargas el modelo de 522 MB, que es más preciso y reconoce solo 25 idiomas. Después:
 
 - **Mantén Ctrl + º** (la tecla a la izquierda del 1) y habla, aunque estés en un juego. Al soltarla termina, y un toque manda el mensaje.
 - **Un toque sin nada escrito**, o el micrófono, te deja las manos libres. Termina solo cuando te callas.
@@ -105,7 +105,7 @@ Botón derecho en el botón de la foto, y arrastra. Se copia al soltar; Escape o
 
 # Colocarla a tu gusto
 
-Dónde está, qué tamaño tiene y cuándo se recoge.
+Dónde está, qué tamaño tiene, cómo se recoge y todos los ajustes.
 
 ## Mover
 
@@ -113,7 +113,7 @@ Arrastra cualquier parte de la tarjeta. Al moverla se recogen la barra y el cuad
 
 ## Mover desde cualquier sitio
 
-Mantén Mayús y arrastra con el botón derecho, incluso sobre otra aplicación o en otra pantalla. Suelta despacio para colocarla con precisión o dale un empujón para que se deslice y frene sola. Este atajo reserva Mayús + botón derecho aunque no arrastres. Para liberarlo, desmarca **Mover desde cualquier sitio con Mayús + botón derecho** en el menú del icono junto al reloj.
+Mantén Mayús y arrastra con el botón derecho, incluso sobre otra aplicación o en otra pantalla. Suelta despacio para colocarla con precisión o dale un empujón para que se deslice y frene sola. Este atajo reserva Mayús + botón derecho aunque no arrastres. Para liberarlo, apaga **Mover con Mayús + botón derecho** en **Ajustes › General**.
 
 ## Dejarla quieta
 
@@ -121,35 +121,43 @@ La chincheta, arriba a la derecha, fija la tarjeta donde está, y así sigue la 
 
 ## Tamaño
 
-Arrastra una esquina para ajustar el ancho, entre 294 y 400 píxeles.
+Arrastra una esquina para ajustar el ancho, entre 294 y 400 píxeles, o elige uno de los tres tamaños en **Ajustes › Aspecto**.
 
 ## Recogerla
 
-La **×** de la barra la deja en la cara. La de un panel cierra el panel. La de una pestaña, o el clic central, la oculta sin cerrar la conversación: para recuperarla, búscala en la lista. Los permisos pendientes sí se enseñan. Tras unos minutos sin nada se recoge sola: uno, cinco, diez, quince o nunca.
+Para dejarla en la cara, pulsa la **×** de la barra o la propia cara. Otro clic en la cara la abre por el último agente que usaste. La **×** de un panel cierra el panel. La de una pestaña, o el clic central, la oculta sin cerrar la conversación: para recuperarla, elígela en la lista de **＋**. Si las has cerrado todas, enciende **Automático** en esa lista y vuelven. Los permisos pendientes sí se enseñan.
 
 ## Pestañas a tu manera
 
-Clic derecho en una para cambiarle el nombre, fijarla o incluirla en tu selección. Clic derecho en el icono de un agente para filtrar; en Claude puedes quedarte con un proyecto. **Todas** recupera la vista de antes.
+Clic derecho en una para cambiarle el nombre o para abrir otra conversación en una pestaña nueva. Clic derecho en el icono de un agente para ir a **Ajustes › Agentes**.
 
 ## Clara u oscura
 
-En **＋ › Apariencia**. Los plugins pueden traer más.
+En **Ajustes › Aspecto**. Los plugins pueden traer más.
 
-## Opciones
+## Ajustes
 
-Clic derecho en la cara, o en **＋**. Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.
+Todo lo que se puede cambiar está en un solo sitio. Se abre con el botón de los deslizadores de la barra, con el clic derecho en la cara o desde el icono junto al reloj.
+
+- **Agentes.** Enciende los que quieras seguir. Al apagar uno, Steerbar deja de leer sus conversaciones, quita lo que le puso y esconde su icono. Pulsa su nombre para ver qué puedes hacer con él desde aquí, porque no todos dejan lo mismo: ver lo que hace, escribirle, empezar conversaciones, contestar sus permisos y ver su plan. Lo que es opcional tiene su interruptor.
+- **Plugins.** Se añaden, se encienden, se apagan y se quitan.
+- **Aspecto.** La apariencia y el tamaño.
+- **Voz.** Los idiomas en los que dictas. El clic derecho en el micrófono también lleva ahí.
+- **General.** El idioma, tus capturas, moverla con Mayús + botón derecho, las versiones nuevas y los primeros pasos.
+
+Las animaciones se quedan quietas si Windows tiene puesto el movimiento reducido.
 
 ## Idioma
 
-En **Primeros pasos** o **Opciones**, elige **Automático**, **Español** o **English**. Automático usa el primer idioma de Windows que tenga traducción. Si ninguno está disponible, usa inglés. La elección se guarda en este equipo y se aplica al momento.
+En **Primeros pasos** o en **Ajustes › General**, elige **Automático**, **Español** o **English**. Automático usa el primer idioma de Windows que tenga traducción. Si ninguno está disponible, usa inglés. La elección se guarda en este equipo y se aplica al momento.
 
 ## Tus capturas de pantalla
 
-Steerbar no sale en ninguna. Si quieres que salga en las tuyas, marca **Que salga en mis capturas de pantalla** en el menú del icono junto al reloj. En las que hace un agente no sale nunca.
+Steerbar no sale en ninguna. Si quieres que salga en las tuyas, enciende **Salir en mis capturas de pantalla** en **Ajustes › General**. En las que hace un agente no sale nunca.
 
 ## Salir
 
-Botón derecho en ese mismo icono, y **Salir**.
+Clic derecho en el icono junto al reloj, y **Salir**.
 
 ---
 
@@ -164,7 +172,7 @@ Lo que se ve y lo que se contesta desde la tarjeta, en el chat normal y en Codex
 - Los permisos de Codex se permiten o se deniegan de uno en uno: no hay **Siempre**. Si tienes ChatGPT delante, o pulsas **Contestar en ChatGPT**, te los pide él. También mientras maneja el ratón o el teclado, para que no pueda pulsar él mismo tu respuesta.
 - Si en ChatGPT has elegido que los permisos los revise él solo, Steerbar no se mete. Esas revisiones salen agrupadas en **Subagentes**.
 - Algunas preguntas lo dejan parado hasta que contestes en su ventana. Steerbar te las enseña enteras, pero esas no las puede contestar.
-- No apunta su plan si no se lo activas. En **＋**, pulsa **Activar su plan**: Steerbar cambia solo ese ajuste de ChatGPT, y vale para las conversaciones que empieces después.
+- No apunta su plan si no se lo activas. En **Ajustes › Agentes › ChatGPT**, enciende **Ver su plan**: Steerbar cambia solo ese ajuste de ChatGPT, y vale para las conversaciones que empieces después.
 
 ---
 
@@ -200,14 +208,14 @@ Lo que todavía no hace, y con qué hay que tener cuidado.
 
 Dentro va lo justo. Lo demás se añade, y puede hacerlo cualquiera.
 
-En **＋ › Plugins** se ven los que hay, se encienden y se apagan. Para poner uno, pulsa **Abrir la carpeta de los plugins**, copia dentro la suya y saldrá en la lista.
+En **Ajustes › Plugins** se ven los que tienes. Para poner uno de los de Steerbar, pulsa **Añadir plugin** y luego **Añadir** junto a su nombre. Si es de otra gente, pulsa ahí mismo **Abrir la carpeta de los plugins**, copia dentro la suya y saldrá en la lista. Para quitar uno, pulsa su nombre y **Quitar este plugin**: su carpeta y lo que guarda van a la papelera.
 
 - **Uno nuevo sale apagado.** Antes de encenderlo se ve qué programa abre y qué podrás hacer con él. Un plugin puede hacer en tu ordenador lo mismo que tú: enciéndelo solo si te fías de quien lo hace.
 - **Si su carpeta cambia**, Steerbar te pide que lo des por bueno otra vez. Mira lo que hay dentro de cada archivo, no solo su fecha, y lo comprueba cada vez que lo abre.
 - **Un plugin no aprueba permisos ni manda mensajes** a Claude ni a ChatGPT. Si trae un agente, tú le escribes y le contestas a él desde la tarjeta, si él lo admite. Si escucha a los demás, se dice claramente antes de encenderlo.
-- **Las apariencias** se eligen en **＋ › Apariencia**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
+- **Las apariencias** se eligen en **Ajustes › Aspecto**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
 
-Hay tres hechos por Steerbar. Van aparte, en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip): descomprímelo y copia las que quieras en la carpeta de los plugins.
+Hay tres hechos por Steerbar. **Añadir** los descarga de GitHub, y Steerbar solo los acepta si son exactamente los que salieron con su versión. También están en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), por si prefieres copiarlos tú.
 
 | Plugin | Qué hace |
 | --- | --- |
@@ -238,7 +246,7 @@ El programa puede estar hecho en lo que quieras. Para JavaScript, Python y Rust 
 ## El primero, en dos minutos
 
 1. Copia `ejemplos/eco` donde quieras y mete dentro `kit/steerbar.mjs`. También lo hace solo `node plugins/montar.mjs --ejemplos`, que los deja en `plugins/listos`.
-2. En Steerbar, entra en **＋ › Plugins › Abrir la carpeta de los plugins** y copia ahí tu carpeta `eco`.
+2. En Steerbar, entra en **Ajustes › Plugins › Añadir plugin › Abrir la carpeta de los plugins** y copia ahí tu carpeta `eco`.
 3. Vuelve a **Plugins**, pulsa **Eco** y luego **Encender**.
 4. Eco ya está en la barra. Escríbele algo: te enseña un plan, te pide permiso y te contesta.
 
@@ -452,7 +460,7 @@ Lo que hay que mirar para que no moleste a nadie.
 
 ## En el idioma de la tarjeta
 
-Lo que cuenta tu plugin se lee en la tarjeta, al lado de todo lo demás. `app.language` dice en qué idioma está: el que la persona ha elegido en **Opciones** o, si lo tiene en automático, el de Windows. El nombre y la descripción del plugin se traducen aparte, en `translations`, dentro de `steerbar.json`.
+Lo que cuenta tu plugin se lee en la tarjeta, al lado de todo lo demás. `app.language` dice en qué idioma está: el que la persona ha elegido en **Ajustes** o, si lo tiene en automático, el de Windows. El nombre y la descripción del plugin se traducen aparte, en `translations`, dentro de `steerbar.json`.
 
 ```js
 const texts = { es: 'Nada pendiente', en: 'Nothing to do' }
@@ -548,7 +556,7 @@ Una carpeta con dos archivos:
 }
 ```
 
-Copia la carpeta en la de los plugins (**＋ › Plugins › Abrir la carpeta de los plugins**) y elígela en **＋ › Apariencia**. No hay que encender nada, porque no abre ningún programa. Para ver un cambio, guarda el archivo y vuelve a elegirla.
+Copia la carpeta en la de los plugins (**Ajustes › Plugins › Añadir plugin › Abrir la carpeta de los plugins**) y elígela en **Ajustes › Aspecto**. No hay que encender nada, porque no abre ningún programa. Para ver un cambio, guarda el archivo y vuelve a elegirla.
 
 Un plugin puede traer varias apariencias: una por archivo. Su `name` y su `description` también se pueden traducir con `translations`, igual que [en `steerbar.json`](https://steer.bar/hacer-un-plugin.md).
 
@@ -699,16 +707,16 @@ Hay colores que no cambian con ninguna apariencia, para que signifiquen siempre 
 De dónde sale lo que ves, qué se guarda y quién puede aprobar.
 
 - **Todo se queda en tu ordenador.** No usa ninguna API de IA y no gasta tokens: solo se gastan los de los mensajes que tú envías.
-- **Claude Code:** un plugin dentro de él manda lo que pasa en cada sesión a Steerbar, por `127.0.0.1`. Antes comprueba que quien escucha es Steerbar. Y en Windows, por una sesión que Claude Code tiene apuntada como abierta solo puede hablar él. Qué terminales hay lo mira en `.claude\sessions`, donde Claude Code lo apunta; de las que no están conectadas lee también su conversación, en `.claude\projects`.
+- **Claude Code:** un plugin dentro de él manda lo que pasa en cada sesión a Steerbar, por `127.0.0.1`. Antes comprueba que quien escucha es Steerbar. Y en Windows, por una sesión que Claude Code tiene apuntada como abierta solo puede hablar él. Qué terminales hay lo mira en `.claude\sessions`, donde Claude Code lo apunta. Las conversaciones, en `.claude\projects`, las lee para seguir las que no están conectadas, contar la **Partida** y recuperar las capturas al reabrirse, porque no las guarda en el disco.
 - **Los chats normales** de ChatGPT y de Claude no guardan nada en el ordenador. Steerbar lee su ventana como lo haría un lector de pantalla, y por la misma vía escribe en su cuadro y pulsa enviar. No la pone delante ni te quita el foco. Los proyectos y las sesiones en la nube de Claude, y las de Codex en la nube, igual.
 - **Codex en tu ordenador:** lee los archivos donde él apunta cada conversación, en `.codex`. Tus mensajes los deja en su cola, la misma que usa su programa de terminal. Si una versión nueva la cambia, Steerbar no escribe nada y te lo dice.
 - **Los plugins** son programas aparte, atados a Steerbar: si se cierra, se cierran. Hablan con ella por su entrada y su salida, sin puertos ni claves.
 - **Solo la ventana de Steerbar aprueba permisos.** Su clave vive en la memoria. La del plugin de Claude, que está en el disco, no sirve para eso. Tampoco para cambiar un permiso que ya estás viendo.
 - No hace fotos de la pantalla ni cambia nada en las aplicaciones. Mientras un agente mira tu pantalla o mueve el ratón, no sale en su captura, sus clics la atraviesan y lo que teclea no entra en ella.
-- El dictado pasa la voz a texto en tu ordenador, sin internet. Ocupa casi 1 GB de memoria mientras lo usas y la suelta a los tres minutos.
+- El dictado pasa la voz a texto en tu ordenador, sin internet. Mientras lo usas ocupa poco más de 100 MB de memoria, o casi 1 GB con el modelo grande, y la suelta a los tres minutos.
 - En `.steerbar`, en tu carpeta de usuario, guarda la posición de la ventana, tus ajustes, los plugins y `registro.txt`, un registro técnico sin mensajes, comandos ni títulos.
 - Si una ventana enseña algo que Steerbar no entiende, apunta en `.steerbar`, en un archivo que empieza por `ventana-`, qué cajas y botones tiene y cuánto miden los textos, nunca lo que dicen. Sirve para arreglarlo si la aplicación cambia. Con un archivo `mirar.txt` en esa carpeta, lo apunta siempre.
-- **Las versiones nuevas** las busca en GitHub cada seis horas, sin mandar nada tuyo. Si hay una, la descarga, comprueba que la ha firmado quien hace Steerbar y se cambia sola cuando no hay nada esperándote. La anterior se guarda en la carpeta `version-anterior`, al lado del programa, por si quieres volver. Si abres otro Steerbar con este en marcha, solo le deja el sitio sin preguntarte si lleva la firma de una versión posterior. Para que no las busque, desmarca **Buscar versiones nuevas** en **Opciones**.
+- **Las versiones nuevas** las busca en GitHub cada seis horas, sin mandar nada tuyo. Si hay una, la descarga, comprueba que la ha firmado quien hace Steerbar y se cambia sola cuando no hay nada esperándote. La anterior se guarda en la carpeta `version-anterior`, al lado del programa, por si quieres volver. Si abres otro Steerbar con este en marcha, solo le deja el sitio sin preguntarte si lleva la firma de una versión posterior. Para que no las busque, apaga **Buscar versiones nuevas** en **Ajustes › General**.
 
 ---
 
@@ -736,7 +744,7 @@ Las pruebas: `cargo test` en esta carpeta.
 
 ## Piezas de otros
 
-El dictado usa el modelo Parakeet TDT 0.6B v3, de NVIDIA (licencia CC BY 4.0), y el motor sherpa-onnx (Apache 2.0) con ONNX Runtime (MIT).
+El dictado usa TinyASR, de Telegram (licencia GPL 3.0), con Silero VAD (MIT). El modelo grande es Parakeet TDT 0.6B v3, de NVIDIA (CC BY 4.0), y va con el motor sherpa-onnx (Apache 2.0) y ONNX Runtime (MIT).
 
 Claude es de Anthropic, y ChatGPT y Codex, de OpenAI. Steerbar no es de ninguna de las dos ni tiene relación con ellas.
 

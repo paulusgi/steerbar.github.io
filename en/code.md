@@ -22,7 +22,7 @@ The tests: `cargo test` in this folder.
 
 ## Parts made by others
 
-Dictation uses the Parakeet TDT 0.6B v3 model, by NVIDIA (CC BY 4.0 license), and the sherpa-onnx engine (Apache 2.0) with ONNX Runtime (MIT).
+Dictation uses TinyASR, by Telegram (GPL 3.0 license), with Silero VAD (MIT). The large model is Parakeet TDT 0.6B v3, by NVIDIA (CC BY 4.0), and runs on the sherpa-onnx engine (Apache 2.0) with ONNX Runtime (MIT).
 
 Claude belongs to Anthropic, and ChatGPT and Codex belong to OpenAI. Steerbar doesn’t belong to either company and isn’t affiliated with them.
 

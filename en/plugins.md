@@ -2,14 +2,14 @@
 
 It comes with just the essentials. The rest you add, and anyone can make it.
 
-**＋ › Plugins** shows the ones you have, and lets you turn them on and off. To add one, click **Open plugins folder**, copy its folder there and it’ll appear in the list.
+**Settings › Plugins** shows the ones you have. To add one of Steerbar’s, click **Add plugin** and then **Add** next to its name. For one made by someone else, click **Open plugins folder** in that same place, copy its folder there and it’ll appear in the list. To remove one, click its name and then **Remove this plugin**: its folder and what it saved go to the Recycle Bin.
 
 - **A new one starts turned off.** Before you turn it on, you see which program it runs and what you’ll be able to do with it. A plugin can do anything on your computer that you can: only turn it on if you trust whoever made it.
 - **If its folder changes**, Steerbar asks you to approve it again. It looks at what’s inside each file, not just its date, and checks every time it opens the plugin.
 - **A plugin can’t approve permission requests or send messages** to Claude or ChatGPT. If it brings an agent, you can write to that agent and answer it from the card, if it allows that. If it listens to the others, that’s made clear before you turn it on.
-- **Themes** are chosen under **＋ › Appearance**. They only change colors, fonts, sizes and backgrounds: they don’t run anything.
+- **Themes** are chosen under **Settings › Look**. They only change colors, fonts, sizes and backgrounds: they don’t run anything.
 
-Steerbar makes three. They come separately, in [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip): unzip it and copy the ones you want into the plugins folder.
+Steerbar makes three. **Add** downloads them from GitHub, and Steerbar only accepts them if they’re exactly the ones it was released with. They’re also in [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), in case you’d rather copy them yourself.
 
 | Plugin | What it does |
 | --- | --- |

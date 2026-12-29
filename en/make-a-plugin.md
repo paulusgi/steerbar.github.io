@@ -17,7 +17,7 @@ The program can be written in anything you like. For JavaScript, Python and Rust
 ## Your first one, in two minutes
 
 1. Copy `ejemplos/eco` wherever you like and put `kit/steerbar.mjs` inside. `node plugins/montar.mjs --ejemplos` does it for you too, and leaves the examples in `plugins/listos`.
-2. In Steerbar, go to **＋ › Plugins › Open plugins folder** and copy your `eco` folder there.
+2. In Steerbar, go to **Settings › Plugins › Add plugin › Open plugins folder** and copy your `eco` folder there.
 3. Go back to **Plugins**, click **Eco** and then **Turn on**.
 4. Eco is on the bar now. Write something to it: it shows you a plan, asks for your permission and answers. It speaks Spanish, so that’s a good first thing to change.
 

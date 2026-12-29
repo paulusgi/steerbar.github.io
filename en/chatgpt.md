@@ -9,4 +9,4 @@ What you can see and answer from the card, in regular chats and in Codex.
 - Codex permission requests are allowed or denied one at a time: there’s no **Always**. If you have ChatGPT in front of you, or click **Answer in ChatGPT**, it asks you itself. The same goes while it’s controlling the mouse or the keyboard, so that it can’t click your answer itself.
 - If you’ve set ChatGPT to review permission requests on its own, Steerbar stays out of it. Those reviews appear grouped under **Subagents**.
 - Some questions keep it waiting until you answer in its window. Steerbar shows them in full, but you can’t answer those from here.
-- It doesn’t write down its plan unless you turn that on. Under **＋**, click **Enable plan tracking**: Steerbar changes only that ChatGPT setting, and it applies to the conversations you start from then on.
+- It doesn’t write down its plan unless you turn that on. In **Settings › Agents › ChatGPT**, turn on **See its plan**: Steerbar changes only that ChatGPT setting, and it applies to the conversations you start from then on.

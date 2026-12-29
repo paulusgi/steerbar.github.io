@@ -12,7 +12,7 @@ What to check so that it doesn’t bother anyone.
 
 ## In the card’s language
 
-What your plugin reports is read on the card, next to everything else. `app.language` tells you which language the card is in: the one the person has chosen in **Options** or, if it’s set to automatic, the one Windows uses. The plugin’s own name and description are translated separately, in `translations`, inside `steerbar.json`.
+What your plugin reports is read on the card, next to everything else. `app.language` tells you which language the card is in: the one the person has chosen in **Settings** or, if it’s set to automatic, the one Windows uses. The plugin’s own name and description are translated separately, in `translations`, inside `steerbar.json`.
 
 ```js
 const texts = { en: 'Nothing to do', es: 'Nada pendiente' }
