@@ -11,4 +11,4 @@ Un instalador y cinco pasos. Sin cuentas ni claves.
 
 ## Quitarlo
 
-En Windows, entra en **Configuración › Aplicaciones › Aplicaciones instaladas**, busca **Steerbar** y pulsa **Desinstalar**. Antes de irse se desconecta de Claude y de ChatGPT. Para borrar también tus ajustes, tus plugins y el dictado, marca la casilla que sale al desinstalar.
+En Windows, entra en **Configuración › Aplicaciones › Aplicaciones instaladas**, busca **Steerbar** y pulsa **Desinstalar**. Antes de irse se desconecta de Claude y de ChatGPT. Para borrar también tus ajustes, tus plugins y las voces, marca la casilla que sale al desinstalar.

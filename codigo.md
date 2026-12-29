@@ -26,6 +26,8 @@ Las pruebas: `cargo test` en esta carpeta.
 
 El dictado usa [TinyASR](https://github.com/dkaraush/tinyasr), de Telegram (licencia GPL 3.0), con Silero VAD (MIT). El modelo grande es Parakeet TDT 0.6B v3, de NVIDIA (CC BY 4.0), y va con el motor sherpa-onnx (Apache 2.0) y ONNX Runtime (MIT).
 
+La voz que te lee es [Pokka Mini](https://github.com/bgub/pokka), de Ben Gubler (Apache 2.0). Sus voces salen de grabaciones de CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN y Czech Speech Combined (CC BY 4.0), de OpenTTS Ukrainian (Apache 2.0) y de Kyutai, Voice-Zero y Mana-TTS (CC0). Reconoce el idioma de cada texto con lo aprendido de las frases de [Tatoeba](https://tatoeba.org) (CC BY 2.0). Los títulos cortos los hace [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), de Paul Richez (MIT).
+
 Claude es de Anthropic, y ChatGPT y Codex, de OpenAI. Steerbar no es de ninguna de las dos ni tiene relación con ellas.
 
 ## Licencia

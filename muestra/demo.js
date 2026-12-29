@@ -96,7 +96,7 @@ if (!key) {
     drawFace = realFace
     listed = drawn.tasks = ''      // las filas, de nuevas
     linked = { plugin, chatgpt: { hooks: 'missing', plan: false } }
-    receive({ type: 'hello', shell: false, agents: follow, ...linked, addons: addonsNow(), requests: [], voice: voiceNow(), sessions: Object.entries(list).map(([id, change]) => ({ id, online: true, text: { turn: 'a', from: 0, at: 0, add: '' }, set: { ...SESSION[id](), ...change } })) })
+    receive({ type: 'hello', shell: false, agents: follow, ...linked, addons: addonsNow(), requests: [], voice: voiceNow(), reader: readerNow(), sessions: Object.entries(list).map(([id, change]) => ({ id, online: true, text: { turn: 'a', from: 0, at: 0, add: '' }, set: { ...SESSION[id](), ...change } })) })
   }
   /* Espera un poco para que se vea el cambio desde el estado normal */
   const later = (fn, ms = 450) => { const mine = run; setTimeout(() => { if (mine === run) fn() }, ms) }
@@ -203,14 +203,53 @@ if (!key) {
     stop() { clearInterval(talking); setTimeout(() => { spoken = SPEECH.length; words(true) }, 400) },
     cancel() { clearInterval(talking) },
   }
+
+  /* Una voz que no suena: solo mueve la boca, el rato que tardaría en leerlo */
+  const READERS = 'en-us-m2 en en-US,en-us-f en en-US w,en-gb-m2 en en-GB,en-gb-f en en-GB w,es-m es,es es w,fr fr w,de de,it it w,pt pt,ru ru,ru-f ru w,uk uk w,cs cs w,ar ar w,fa fa w,hi hi w,hi-m hi,ko-f ko w,ko ko'.split(',').map(row => {
+    const [id, language, ...more] = row.split(' ')
+    return { id, language, variety: more.find(x => x.length > 1) ?? null, woman: more.includes('w'), sample: 'Hola. Cuando un agente termine, te leeré su respuesta con esta voz.' }
+  })
+  let readable = 'missing', heardNow = null, fetching = 0, lipTimer = 0
+  const readerNow = () => ({ state: heardNow ? 'reading' : readable, reading: heardNow, size: 160e6, voices: READERS })
+  const tellReader = more => receive({ type: 'reader', ...readerNow(), ...more })
+  const reciting = {
+    install() {
+      let done = 0
+      const step = () => {
+        done += 0.03
+        if (done >= 1) return reciting.set()
+        receive({ type: 'reader', state: 'installing', done })
+        fetching = setTimeout(step, 80)
+      }
+      readable = 'installing'
+      tellReader()
+      step()
+    },
+    set() { readable = 'ready'; tellReader() },
+    pause() { clearTimeout(fetching); readable = 'missing'; tellReader() },
+    remove() { reciting.stop(); readable = 'missing'; tellReader() },
+    read({ id, text }) {
+      clearInterval(lipTimer)
+      heardNow = id
+      tellReader()
+      let left = Math.min(400, text.length * 1.3)
+      lipTimer = setInterval(() => {
+        if (--left <= 0) return reciting.stop()
+        const word = Math.floor(left / 7), pause = word % 9 === 8
+        receive({ type: 'mouth', shape: pause ? 'rest' : left % 7 < 1 ? 'closed' : ['aa', 'ee', 'oo', 'ii', 'small'][Math.floor(Math.random() * 5)] })
+      }, 90)
+    },
+    stop() { clearInterval(lipTimer); if (heardNow) { heardNow = null; tellReader() } },
+  }
   const SCORE = { turns: 23, working: 8040000, longest: 4320000, tokens: 184300, tools: { Bash: 140, Read: 61, Grep: 22, Edit: 48, Write: 9, 'mcp__computer-use__screenshot': 25, 'mcp__computer-use__left_click': 12, WebSearch: 6, Agent: 5, TaskUpdate: 40 }, failed: 7, streak: 87, allowed: 14, denied: 2, files: 18, added: 1240, removed: 310, agents: { count: 5, actions: 120, tokens: 61200 } }
 
   api = async (path, body) => {
     await pause(60)
     if (path === '/ui/voice') dictation[body.do](body)
+    if (path === '/ui/read') reciting[body.do](body)
     if (path === '/ui/score') return { ok: true, ...SCORE }
     if (path === '/ui/addons') { ORDERS[body.action]?.(body.id); return { ok: true, ...addonsNow() } }
-    if (path === '/ui/shell' && body.action === 'options') return { ok: true, captured: false, gesture: true, updates: true, version: '1.1.0', ...body }
+    if (path === '/ui/shell' && body.action === 'options') return { ok: true, captured: false, gesture: true, updates: true, version: '1.2.0', ...body }
     if (path === '/ui/answer') setTimeout(close, 80, body.request, 'steerbar', body.answer.action)
     if (path === '/ui/agent') {
       follow = { ...follow, [body.id]: body.on }
@@ -275,18 +314,39 @@ if (!key) {
     return { w, h, pixels, width: 1056, height: 600, readyMs: 41, copyMs: 23 }
   }
 
-  /* La cara sola, repitiendo un gesto. En la app los elige lo que esté pasando (drawFace) */
+  /* La cara sola, con cada gesto y cada dibujo. En la app los elige lo que esté pasando (drawFace) */
   const realFace = drawFace
   /* Freshly installed: nothing turned on yet */
   const NEW_HERE = { twist: { hermes: { on: false }, pi: { on: false } }, follow: { claude: false, chatgpt: false } }
-  const GESTURES = { 'En reposo': 'idle', 'Empezando': 'loading', 'Trabajando': 'working', 'Pensando': 'thinking', 'Pide permiso': 'permission', 'Pregunta': 'question', 'Terminado': 'done', 'Error': 'error' }
-  function gesture(name) {
+  const GESTURES = {
+    'En reposo': ['idle'], 'Empezando': ['loading'], 'Trabajando': ['working'], 'Pensando': ['thinking'], 'Pide permiso': ['permission'], 'Pregunta': ['question'],
+    'Terminado': ['done'], 'Plan entero': ['done', { face: 'plan' }], 'Error': ['error'], 'Dormida': ['idle', { face: 'asleep' }], 'Sorpresa': ['done', { first: 'surprise' }],
+    'Te escucha': ['idle', { face: 'listening' }], 'Habla': ['idle', { says: 'aa ee closed oo ii aa closed rest rest small ee aa closed ii oo aa small rest rest rest rest' }], 'Guiño': ['idle', { face: 'hover' }],
+  }
+  const DRAWN = {
+    'Busca': ['working', { drawing: 'search' }], 'Cambia un archivo': ['working', { drawing: 'edit' }], 'Ejecuta un comando': ['working', { drawing: 'command' }], 'Abre una web': ['working', { drawing: 'web' }],
+    'Usa el ratón': ['working', { drawing: 'click' }], 'Otra herramienta': ['working', { drawing: 'other' }], 'Escribe': ['working', { drawing: 'write' }], 'Piensa': ['thinking', { drawing: 'think' }],
+    'Espera a sus subagentes': ['working', { drawing: 'team' }], 'Resume la conversación': ['working', { drawing: 'fold' }],
+    'Permiso': ['permission', { drawing: 'lock' }], 'Terminado': ['done', { drawing: 'check' }], 'Error': ['error', { drawing: 'cross' }], 'Sin uso': ['error', { face: 'asleep', drawing: 'clock' }],
+  }
+  function gesture(mood, { says = '', ...act } = {}) {
     open({ tienda: {} })
     $('hide').click()
-    drawFace = () => { $('face').dataset.mood = name; $('face').classList.toggle('waiting', name === 'permission' || name === 'question') }
-    drawFace()
-    const mine = run, again = () => { if (mine !== run) return; FaceMotion.show(''); FaceMotion.show(name); setTimeout(again, 3200) }
+    const mine = run
+    // Desde el reposo: si no, el dibujo de antes esperaría su turno
+    FaceMotion.show('idle')
+    let about = ''
+    drawFace = () => {
+      $('face').dataset.mood = mood
+      $('face').classList.toggle('waiting', mood === 'permission' || mood === 'question')
+      FaceMotion.show(act.face ?? mood, { ...act, about: [about] })
+    }
+    // Las que se quedan quietas se repiten cada poco, para poder mirarlas. En la app no.
+    const again = () => { if (mine !== run) return; about = 'muestra' + ++n; drawFace(); setTimeout(again, 6000) }
     again()
+    const shapes = says.split(' ')
+    const speaking = i => { if (mine !== run) return FaceMotion.speak(); FaceMotion.speak(shapes[i % shapes.length]); setTimeout(speaking, 120, i + 1) }
+    if (says) speaking(0)
   }
 
   const finish = (id, reason, text = FINAL) => set(id, { status: 'idle', agents: [], turn: { ...sessions.get(id).turn, end: now(), reason }, final: { text }, tools: sessions.get(id).tools.map(t => (t.end ? t : { ...t, end: now(), status: reason === 'aborted' ? 'stopped' : 'ok' })) })
@@ -318,7 +378,8 @@ if (!key) {
       [3, 'El título', { 'Largo': () => open(), 'Corto': () => open({ taller: { name: 'Vestuario' } }) }],
       [4, 'El uso', { '64 %': () => open(), '82 %': () => { open(); later(() => set('taller', { limits: limitsAt(82) })) }, '97 %': () => { open(); later(() => set('taller', { limits: limitsAt(97) })) } }],
       [5, 'Últimas acciones', { 'Van saliendo': () => steps(false), 'Una falla': () => steps(true) }],
-      [26, 'La cara', Object.fromEntries(Object.entries(GESTURES).map(([label, name]) => [label, () => gesture(name)]))],
+      [26, 'La cara', Object.fromEntries(Object.entries(GESTURES).map(([label, what]) => [label, () => gesture(...what)]))],
+      [28, 'Los dibujos', Object.fromEntries(Object.entries(DRAWN).map(([label, what]) => [label, () => gesture(...what)]))],
     ],
     'Lo que va saliendo': [
       [6, 'Lo que acaba de decir', { 'Una línea': () => { open(); later(() => say('taller', 'Ya tengo las dos primeras fotos.')) }, 'Ocho líneas': () => { open(); later(() => say('taller', 'He terminado de comprobar los mapas de textura. Las gafas usaban el mapa de rugosidad de la rueda, y por eso brillaban tanto.\n\nAhora preparo los materiales y repito las fotos de los otros cinco tableros con la misma luz, para que se puedan comparar.')) }, 'Más larga': () => { open(); later(() => say('taller', FINAL, 3)) } }],
@@ -340,9 +401,10 @@ if (!key) {
       [16, 'Sin nada que enseñar', { 'Sin conexión': () => { open(); offline = 'Reintentando…'; refresh() }, 'Sin conectar': () => open({}, 'missing'), 'Sin sesiones': () => open({}) }],
     ],
     'Lo que añade la app': [
-      [17, 'Dictado', { 'Sin descargar': () => { open(); dictation.remove({ model: 'en-es-it-pt' }); openSettings('voice') }, 'Descargarlo': () => { open(); openSettings('voice'); dictation.install() }, 'Listo': () => { open(); dictation.set(); openSettings('voice') }, 'Hablar': () => { open(); dictation.set(); later(() => speak(true)) }, 'Falla': () => { open(); dictation.set(); tell('ready', { error: 'No encuentro ningún micrófono.' }) } }],
+      [17, 'Dictado', { 'Sin descargar': () => { open(); dictation.remove({ model: 'en-es-it-pt' }); openSettings('voice', 'dictate') }, 'Descargarlo': () => { open(); openSettings('voice', 'dictate'); dictation.install() }, 'Listo': () => { open(); dictation.set(); openSettings('voice', 'dictate') }, 'Hablar': () => { open(); dictation.set(); later(() => speak(true)) }, 'Falla': () => { open(); dictation.set(); tell('ready', { error: 'No encuentro ningún micrófono.' }) } }],
+      [27, 'Leer en voz alta', { 'Sin descargar': () => { open(); reciting.remove(); openSettings('voice', 'read') }, 'Descargarla': () => { open(); openSettings('voice', 'read'); reciting.install() }, 'Lista': () => { open(); reciting.set(); openSettings('voice', 'read') }, 'Elegir voz': () => { open(); reciting.set(); openSettings('voice', 'read', 'reader') }, 'Mientras trabaja': () => { open(); reciting.set(); later(() => say('taller', 'Ya tengo las dos primeras fotos. Ahora preparo los otros cinco tableros.')) }, 'Una respuesta': () => { open(); reciting.set(); later(() => finish('taller', 'answer')) }, 'Con un permiso delante': () => { open({ taller: {}, juego: {} }); reciting.set(); later(() => { finish('taller', 'answer'); later(() => ask('juego', 'permission', 'Bash', { command: 'npm run build', description: 'Compila el proyecto' }, BUILD), 1600) }) }, 'Falla': () => { open(); reciting.set(); openSettings('voice', 'read'); tellReader({ error: 'No hay ningún altavoz conectado.' }) } }],
       [18, 'Partida', { 'Toda la conversación': () => { open(); openPanel('score') } }],
-      [19, 'Ajustes', { 'Agentes': () => { open(BOTH); openSettings('agents') }, 'Qué deja hacer cada uno': () => { open(BOTH); openSettings('agents', 'chatgpt') }, 'Uno apagado': () => { open({ taller: {} }, 'ok', { follow: { claude: true, chatgpt: false } }); openSettings('agents') }, 'Aspecto': () => { open(); openSettings('look') }, 'General': () => { open(); inApp(() => openSettings('general')) }, 'Sin pestañas abiertas': () => { open({ taller: {}, juego: {}, tienda: {} }); for (const s of ofApp(app)) hiddenTabs.add(app + keyOf(s)); refresh() }, 'Cambiarle el nombre': () => { open(); editSession(sessions.get('taller')) }, 'Fijada en su sitio': () => { open(); showPin(true) } }],
+      [19, 'Ajustes', { 'Agentes': () => { open(BOTH); openSettings('agents') }, 'Qué deja hacer cada uno': () => { open(BOTH); openSettings('agents', 'chatgpt') }, 'Uno apagado': () => { open({ taller: {} }, 'ok', { follow: { claude: true, chatgpt: false } }); openSettings('agents') }, 'Aspecto': () => { open(); openSettings('look') }, 'Voz': () => { open(); dictation.set(); reciting.set(); openSettings('voice') }, 'Voz, sin nada descargado': () => { open(); dictation.remove({ model: 'en-es-it-pt' }); reciting.remove(); openSettings('voice') }, 'General': () => { open(); inApp(() => openSettings('general')) }, 'Sin pestañas abiertas': () => { open({ taller: {}, juego: {}, tienda: {} }); for (const s of ofApp(app)) hiddenTabs.add(app + keyOf(s)); refresh() }, 'Cambiarle el nombre': () => { open(); editSession(sessions.get('taller')) }, 'Fijada en su sitio': () => { open(); showPin(true) } }],
       [20, 'Recortar la pantalla', { 'Copiado': () => { open(); inApp(() => { cropProvider = 0; previewCrop(cut()) }) }, 'No se ha podido': () => { open(); previewCrop({ error: 'Windows no ha dejado copiar el recorte. Vuelve a probar.' }) } }],
       [21, 'Permisos de subagentes', { 'Uno': () => { open({ taller: {}, codex: { agents: HELPERS() } }); receive({ type: 'request', request: child('npm run build', 'Compila el proyecto') }); openPanel('approvals') }, 'Varios': () => { open({ taller: {}, codex: { agents: HELPERS() } }); for (const c of ['npm run build', 'npm test', 'git status']) receive({ type: 'request', request: child(c, 'Lo necesita para seguir') }); openPanel('approvals') } }],
       [22, 'Al abrir', { 'Empezando': () => { open({}); awaitingSnapshot = true; refresh() }, 'Sin ningún agente': () => { open({}, 'missing', NEW_HERE); refresh() }, 'Primeros pasos': () => { open({}, 'missing', NEW_HERE); devices = { claude: true, chatgpt: true }; inApp(startSetup) }, 'Cómo se ve': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(1) }, 'Y cómo la usas': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(2) } }],

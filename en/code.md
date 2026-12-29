@@ -26,6 +26,8 @@ The tests: `cargo test` in this folder.
 
 Dictation uses [TinyASR](https://github.com/dkaraush/tinyasr), by Telegram (GPL 3.0 license), with Silero VAD (MIT). The large model is Parakeet TDT 0.6B v3, by NVIDIA (CC BY 4.0), and runs on the sherpa-onnx engine (Apache 2.0) with ONNX Runtime (MIT).
 
+The voice that reads to you is [Pokka Mini](https://github.com/bgub/pokka), by Ben Gubler (Apache 2.0). Its voices come from recordings by CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN and Czech Speech Combined (CC BY 4.0), OpenTTS Ukrainian (Apache 2.0) and Kyutai, Voice-Zero and Mana-TTS (CC0). It tells which language a text is in from sentences by [Tatoeba](https://tatoeba.org) contributors (CC BY 2.0). The short titles come from [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), by Paul Richez (MIT).
+
 Claude belongs to Anthropic, and ChatGPT and Codex belong to OpenAI. Steerbar doesn’t belong to either company and isn’t affiliated with them.
 
 ## License

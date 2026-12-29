@@ -17,7 +17,7 @@ An installer and five steps. No accounts, no keys.
 
 ## Uninstall it
 
-In Windows, go to **Settings › Apps › Installed apps**, find **Steerbar** and click **Uninstall**. Before leaving, it disconnects from Claude and ChatGPT. To delete your settings, your plugins and dictation too, check the box that appears when you uninstall.
+In Windows, go to **Settings › Apps › Installed apps**, find **Steerbar** and click **Uninstall**. Before leaving, it disconnects from Claude and ChatGPT. To delete your settings, your plugins and the voices too, check the box that appears when you uninstall.
 
 ---
 
@@ -37,17 +37,25 @@ They make the card bigger for a while. Keep the mouse over it to read them befor
 
 The result opens in a panel, along with the last things the agent did, and stays there until you close it. You can copy it, or open the conversation in its app or its terminal. If it’s long, keep reading with the mouse wheel or click **View full reply**. To reply, use the text box; if the card is collapsed or the result is from another conversation, click the result’s title first. If several finish, the top of the panel says how many more there are: click that to go to the next one. Errors appear the same way, in red. If you have a draft or a pending permission request, the result waits.
 
+## Read aloud
+
+With **Settings › Voice › Read aloud** turned on, you hear what the agent says as it works and, when it finishes, its reply, without any code they have inside. The first time, you need to download the voice: about 160 MB, from Hugging Face. It speaks 13 languages, and if a text is in a different one from the voice you chose, a voice in that language reads it. You only hear the conversation you see on the card and, while it talks, the face moves its mouth. To silence it, use the button that appears on the bar: it says nothing more until the reply. Closing the reply stops it too, and its speaker lets you hear it again.
+
 ## The icons on the bar
 
 These are the agents: Claude, ChatGPT and the ones your plugins add. Click one to see its conversations; click it again to open the list. Double-clicking tries to bring its app to the front, or the terminal it’s in. Each one has its own color, which you can see before you open it.
 
 ## Tabs
 
-These are the open conversations, plus any you open from the list, even if they’ve already closed. The ones you open, and new ones you haven’t started yet, stay until you close them or close Steerbar. Double-click a tab to open its conversation in its app or its terminal; with ChatGPT and Codex, it only brings up the app. Until you choose one, the card goes to whichever is working. If another one needs you, the card switches to it; if you go back to yours, it leaves the other for later. Each tab keeps what you were writing, and the one for regular ChatGPT chats has a lightning bolt. Tabs have the same names as in Claude and, until a conversation has a name, they show your first message. The ones a program starts with `claude -p` don’t have a tab unless you open it: they’re in the list, and they appear if they ask you for something.
+These are the open conversations, plus any you open from the list, even if they’ve already closed. The ones you open, and new ones you haven’t started yet, stay until you close them or close Steerbar. Double-click a tab to open its conversation in its app or its terminal; with ChatGPT and Codex, it only brings up the app. Until you choose one, the card goes to whichever is working. If another one needs you, the card switches to it; if you go back to yours, it leaves the other for later. Each tab keeps what you were writing, and the one for regular ChatGPT chats has a lightning bolt. Tabs have the same names as in Claude and, until a conversation has a name, they show your first message. If the name doesn’t fit, the tab keeps the words that say the most: the full one is on the card and appears when you hover. The ones a program starts with `claude -p` don’t have a tab unless you open it: they’re in the list, and they appear if they ask you for something.
 
 ## Marks
 
 They tell you what’s happening where you aren’t looking: coral means it’s working, yellow means it’s waiting for you and green means it has finished and you haven’t seen it yet. The face and its colored dot say the same at a glance.
+
+## The face
+
+It shows what the agent is doing. Its eyes read, think or work, and every so often its three strokes turn into a drawing: a magnifying glass when it searches, a line that changes when it edits a file, a prompt when it runs a command, Wi-Fi when it opens a web page, an arrow when it uses the mouse, three dots when it thinks. For a permission it closes a padlock, for a question it raises an eyebrow, and it stays that way until you answer. When it finishes it draws a check mark, and if it completed the whole plan, it smiles. If nothing happens for five minutes, it falls asleep.
 
 ## All conversations
 
@@ -111,8 +119,8 @@ Everything you can change is in one place. Open it with the sliders button on th
 
 - **Agents.** Turn on the ones you want to follow. When you turn one off, Steerbar stops reading its conversations, removes what it added to it and hides its icon. Click its name to see what you can do with it from here, because it isn’t the same for all of them: see what it’s doing, send it messages, start conversations, answer its permission requests and see its plan. What’s optional has a switch.
 - **Plugins.** Add, turn on, turn off and remove them.
-- **Look.** The theme and the size.
-- **Voice.** The languages you dictate in. Right-clicking the microphone takes you there too.
+- **Look.** The theme, the short titles on the tabs and the size.
+- **Voice.** Dictation and reading aloud, each with its own switch. Turning one off hides its button, and frees the dictation key. Click its name to see its options: for dictation, the language, which right-clicking the microphone also opens; for reading, which voice it is, whether it reads what the agent says along the way (**Read while it works**), whether it reads the reply (**Read when finished**) and whether it has the **Core effect**, which makes it sound like a machine that’s almost singing.
 - **General.** The language, your screenshots, moving it with Shift + right-click, updates and the first steps.
 
 ---
@@ -197,6 +205,7 @@ What it doesn’t do yet, and what to be careful with.
 - In regular ChatGPT chats it doesn’t see images, and the tokens are an estimate.
 - You can’t write to Hermes or Pi from here yet.
 - The plan appears when the agent makes one. If there isn’t one, you see the latest actions instead.
+- The voice that reads to you doesn’t speak Chinese or Japanese, and may say a name, an acronym or a stray word in another language in an odd way.
 - Some games with anti-cheat (Vanguard, EasyAntiCheat…) may be suspicious of any window placed on top. With those, close Steerbar before you play.
 - With a game running as administrator, Windows may not notice that you’ve released the dictation key. Tap it instead: once to start, once to finish and once to send.
 - With a game in exclusive fullscreen, nothing shows on top. Use borderless window mode.
@@ -217,13 +226,16 @@ It comes with just the essentials. The rest you add, and anyone can make it.
 - **A plugin can’t approve permission requests or send messages** to Claude or ChatGPT. If it brings an agent, you can write to that agent and answer it from the card, if it allows that. If it listens to the others, that’s made clear before you turn it on.
 - **Themes** are chosen under **Settings › Look**. They only change colors, fonts, sizes and backgrounds: they don’t run anything.
 
-Steerbar makes three. **Add** downloads them from GitHub, and Steerbar only accepts them if they’re exactly the ones it was released with. They’re also in [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), in case you’d rather copy them yourself.
+Steerbar makes four. **Add** downloads them from GitHub, and Steerbar only accepts them if they’re exactly the ones it was released with. They’re also in [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), in case you’d rather copy them yourself.
 
 | Plugin | What it does |
 | --- | --- |
 | **Hermes** | Shows the Hermes conversations on this computer in real time, across all its profiles. View only |
 | **Pi** | The same for Pi. View only |
 | **Mati’s themes** | Warm paper for Claude, graphite for ChatGPT and black with a spectrum for Hermes |
+| **HyperGlass Live** | Turns the card into glass: it refracts whatever is behind it in real time. It’s the glass from [RustyFiles](https://github.com/gelenmedya/rustyfiles) |
+
+To get the glass, turn on **HyperGlass Live** and choose **Smoke** or **Ice** under **Settings › Look**. Smoke is dark, and gets darker if there’s something light behind it; Ice is light. Permission requests and questions always show on their own color, so they’re easy to read. The plugin looks at your screen to refract it, but it doesn’t save or send anything, and it stops looking when you hide the card, change themes or turn it off. It shows up in your screenshots whenever the card does. That takes Windows 11 24H2 or later: on anything older, there’s no glass while **General › Include Steerbar in my screenshots** is on, because it would reflect itself.
 
 Want to make one? The [guide](https://steer.bar/en/make-a-plugin.md) starts with a complete agent in 40 lines, and the one for [themes](https://steer.bar/en/make-a-theme.md), with two files.
 
@@ -242,6 +254,7 @@ A plugin is **a folder with a `steerbar.json` file**. It can bring one of these 
 | **An agent** | Another icon on the bar, with its conversations, its plan, its permission requests and its messages | Yes |
 | **Something that listens** | Finding out what the other agents are doing: write it down, notify you somewhere else, turn on a light | Yes |
 | **Themes** | The card’s colors, fonts, sizes and backgrounds | No |
+| **A backdrop** | Paint behind the card: glass, a scene, anything you like. On Windows | Yes |
 
 The program can be written in anything you like. For JavaScript, Python and Rust there’s a kit file that takes care of talking to Steerbar.
 
@@ -286,6 +299,7 @@ Now open `eco.mjs` and change what it does. Every time you change something, Ste
 | `agent.can` | What you’ll be able to do with it from the card: `write`, send it messages; `new`, start conversations; `ask`, have it ask for permission and ask questions. With none of them, it’s view only |
 | `listens` | `true` if it wants to know what the other agents are doing |
 | `skins` | The files of its themes |
+| `backdrop` | `true` if it paints behind the card while one of its themes is on. Up to version 1.1.0, Steerbar only applies the theme |
 
 If something is wrong, Steerbar doesn’t open the plugin and says what it is in **Settings › Plugins**.
 
@@ -295,9 +309,11 @@ If something is wrong, Steerbar doesn’t open the plugin and says what it is in
 | --- | --- |
 | `hermes`, `pi` | The agents that used to be built into the app. They’re programs in Rust |
 | `apariencias` | Mati’s themes: a style for each agent. Made by Steerbar |
+| `hyperglass-live` | A backdrop in Rust: glass that refracts whatever is on the screen, with the [RustyFiles](https://github.com/gelenmedya/rustyfiles) engine |
 | `ejemplos/eco` | A complete agent in 40 lines of JavaScript. **It’s the best template to start from** |
 | `ejemplos/diario` | One that listens, in Python: it keeps one file per day with what your agents finish |
 | `ejemplos/papel-claro` | A light theme |
+| `ejemplos/aurora` | A moving backdrop, in Python and with nothing to install. **The template for making your own** |
 | `kit` | The files for talking to Steerbar: `steerbar.mjs`, `steerbar.py` and `rust` |
 
 To make a theme, go straight to [THEMES.md](https://steer.bar/en/make-a-theme.md).
@@ -448,6 +464,61 @@ A conversation brings the same things an agent reports, plus `id`, `app` (whose 
 
 ---
 
+# A backdrop
+
+Paint whatever you like behind the card: glass, a video or a scene.
+
+With `"backdrop": true`, your program paints whatever you like behind the card: glass, a video, a 3D scene. Steerbar has no graphics engine inside. It tells you where the card is, you put your window there, and the card turns see-through to show it. It only works on Windows.
+
+The plugin also brings [a theme](https://steer.bar/en/make-a-theme.md), in `skins`: the one the card wears when the backdrop isn’t there. Its `veil` says how see-through the card gets.
+
+The best template is [`ejemplos/aurora`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/aurora): a complete backdrop in Python, using only what comes with Windows. Copy its folder, put `kit/steerbar.py` inside it and change `draw`.
+
+## Find out where the card is
+
+While the person has your theme on and your plugin is turned on, you get the `backdrop` event:
+
+```python
+@app.on('backdrop')
+def backdrop(frame):
+    if not frame['pieces']:
+        remove()             # the card is hidden, or has another theme on
+        return False
+    return place(frame['hwnd'], frame['pieces'])
+```
+
+| Field | What it is |
+| --- | --- |
+| `hwnd`, `pid` | Steerbar’s window, and its process. Yours goes right behind it |
+| `skin` | The `id` of the theme it has on |
+| `captured` | `true` if the card shows up in screenshots right now. Your window has to do the same |
+| `pieces` | The parts of the card you can see right now, front to back and 12 at most: `[{ part, x, y, width, height, radius, opacity }]` |
+
+`part` is `card`, the card itself; `rail`, the bar with the agents; `panel`, the panel beside the card; `bar`, the bar at the bottom; or `tab`, a tab. Measurements are in screen pixels, from the corner of Steerbar’s window. `radius` is how round the corners are, and `opacity`, from 0 to 1, is how visible the part is while it appears or goes away.
+
+When it’s still, the card talks to you twice a second; while something is moving, on every frame. If yours moves, paint it at your own pace and only use the event to know where.
+
+In JavaScript it has the same name. In Rust it arrives in `News::Heard`, and you answer with `app.backdrop(true, captured)`.
+
+## Say when it can be seen
+
+**Return `true` only once yours can be seen.** The card stays see-through for as long as you say so. If you say no, if your program fails or if it goes two seconds without answering, the card goes back to its own color and can still be read. After five seconds without an answer, Steerbar closes it and opens it again.
+
+## Stay out of the way
+
+Your window is on the screen of someone who’s working or playing:
+
+- **No focus, no clicks.** Give it `WS_EX_NOACTIVATE`, `WS_EX_TRANSPARENT` and `WS_EX_LAYERED`, and move it with `SWP_NOACTIVATE`. With `WS_EX_TOOLWINDOW` it stays off the taskbar.
+- **Right behind the card.** Use `WS_EX_TOPMOST`, and pass the `hwnd` you get as the second argument of `SetWindowPos`.
+- **In screenshots, do what the card does.** While `captured` is `false`, your window can’t appear in any: take it out with `SetWindowDisplayAffinity` and `WDA_EXCLUDEFROMCAPTURE` **before you answer**, because an agent may be about to look at the screen. When it’s `true`, put it back with `WDA_NONE`.
+- **Don’t look at yourself.** If you look at the screen, keep your window and the card out of your picture. From Windows 11 24H2 on, `SetWindowExclusionList` does that, and they still show up in every other screenshot.
+- **In real pixels.** Your program has to be `PER_MONITOR_AWARE_V2`, or Windows will change its measurements.
+- **Stuck to it.** Dragging the card moves its window, and the measurements don’t change: check where it is with `ClientToScreen`, or have `SetWinEventHook` tell you.
+- **Never left behind.** Remove everything if `pieces` arrives empty, if the input closes or if three seconds go by with no news. The JavaScript and Python kits already tell you about that last one, with an empty `backdrop`.
+- **Idle when it can’t be seen.** While the card is hidden, don’t paint or look at the screen.
+
+---
+
 # Before you share it
 
 What to check so that it doesn’t bother anyone.
@@ -510,6 +581,7 @@ What your program says:
 | `{"type":"result","session":"1","id":"m1","status":"delivered"}` | What happened to a message: `queued`, `delivered` or `refused`, with a `reason` |
 | `{"type":"image","session":"1","id":"i1","mime":"image/png","tool":"…","data":"…"}` | A screenshot, in base64 |
 | `{"type":"usage","limits":[…]}` | How much of the account has been used |
+| `{"type":"backdrop","ready":true,"captured":true}` | Whether what you paint behind the card can be seen yet, and whether it shows up in screenshots. One for each `backdrop` you get. If you can’t paint while the card shows up in screenshots, say no to both: the card explains it |
 
 What Steerbar says to it:
 
@@ -521,6 +593,7 @@ What Steerbar says to it:
 | `{"type":"new","id":"m2","text":"…"}` | Someone wants to start a conversation. It answers with `result` and the `session` you’ve given it |
 | `{"type":"answer","session":"1","request":"p1","answer":{…}}` | The answer to what it asked for. It confirms with `closed` |
 | `now`, `session`, `text`, `gone`, `request`, `closed` | What the others are doing, if it listens. `now` brings the current state; the others, each change |
+| `{"type":"backdrop","hwnd":1,"pid":1,"skin":"…","captured":true,"pieces":[…]}` | Where the card is, if it paints behind it. With `hwnd` at zero and no `pieces`, it has to remove everything |
 
 New kinds of lines may arrive over time. **Skip the ones you don’t know.**
 
@@ -684,6 +757,18 @@ A CSS gradient or an image from your folder: `"top": "image:background.webp"`. I
 | `filament` | The strip of color at the foot of the bar and under the panel’s title | `none` |
 | `used` | The usage bar | `none` |
 
+## With a backdrop
+
+If the plugin also [paints behind the card](https://steer.bar/en/make-a-plugin.md#a-backdrop), each theme can say how much of its color stays while the backdrop is visible, with `veil`. It goes on its own, next to `name`:
+
+```json
+{ "id": "night", "name": "Aurora", "veil": 0.4, "values": { "surface": "#0a1020" } }
+```
+
+At 0, the backdrop is completely clear; at 1, it can’t be seen. If you don’t set it, it’s 0.2. The tabs and the panel, where the reply shows, get half as much again. Permission requests and questions always keep their full color, and so does the card if the agent has finished and you haven’t looked at it yet.
+
+You still need the colors: with the plugin turned off, the card shows them as they are. Steerbar only measures those. Whether it can also be read over the backdrop depends on what you paint: nothing light behind light text, nothing dark behind dark text.
+
 ## Always readable
 
 If two colors aren’t different enough, Steerbar doesn’t apply the theme and says which ones they are: for example, that `quiet` couldn’t be read on `surface`, because their contrast is 2.1 and it needs 3.0. It’s measured from 1 to 21, as in the accessibility standard.
@@ -716,6 +801,7 @@ Where everything you see comes from, what’s stored and who can approve.
 - **Only the Steerbar window approves permission requests.** Its key lives in memory. The one for the Claude plugin, which is on disk, can’t do that. Nor can it change a request you’re already looking at.
 - It doesn’t take pictures of the screen or change anything in the apps. While an agent is looking at your screen or moving the mouse, Steerbar isn’t in its screenshot, its clicks go right through and what it types doesn’t end up in the card.
 - Dictation turns speech into text on your computer, without the internet. It takes up a little over 100 MB of memory while you use it, or almost 1 GB with the large model, and frees it after three minutes.
+- The voice that reads to you works on your computer too, without the internet, and doesn’t keep what it says. It takes up about 180 MB of memory while you use it, and frees it a minute after it stops talking. The short titles come from a tiny model inside Steerbar: it only picks words from the name, it never makes any up.
 - In `.steerbar`, in your user folder, it keeps the window’s position, your settings, the plugins and `registro.txt`, a technical log with no messages, commands or titles.
 - If a window shows something Steerbar doesn’t understand, it writes down in `.steerbar`, in a file that starts with `ventana-`, which boxes and buttons the window has and how long the texts are, never what they say. It helps fix things if the app changes. With a file called `mirar.txt` in that folder, it always does this.
 - **New versions.** Steerbar checks GitHub every six hours, without sending anything of yours. If there’s one, it downloads it, checks that it’s signed by the developer and switches to it on its own when nothing is waiting for you. The previous one is kept in the `version-anterior` folder, next to the program, in case you want to go back. If you open another Steerbar while this one is running, it only steps aside without asking you if the other one is signed and newer. To stop looking for them, turn off **Check for updates** in **Settings › General**.
@@ -749,6 +835,8 @@ The tests: `cargo test` in this folder.
 ## Parts made by others
 
 Dictation uses [TinyASR](https://github.com/dkaraush/tinyasr), by Telegram (GPL 3.0 license), with Silero VAD (MIT). The large model is Parakeet TDT 0.6B v3, by NVIDIA (CC BY 4.0), and runs on the sherpa-onnx engine (Apache 2.0) with ONNX Runtime (MIT).
+
+The voice that reads to you is [Pokka Mini](https://github.com/bgub/pokka), by Ben Gubler (Apache 2.0). Its voices come from recordings by CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN and Czech Speech Combined (CC BY 4.0), OpenTTS Ukrainian (Apache 2.0) and Kyutai, Voice-Zero and Mana-TTS (CC0). It tells which language a text is in from sentences by [Tatoeba](https://tatoeba.org) contributors (CC BY 2.0). The short titles come from [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), by Paul Richez (MIT).
 
 Claude belongs to Anthropic, and ChatGPT and Codex belong to OpenAI. Steerbar doesn’t belong to either company and isn’t affiliated with them.
 

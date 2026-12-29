@@ -12,7 +12,7 @@
   const byName = new Map()
   for (const rows of Object.values(STATES)) for (const [, row, cases] of rows) for (const [label, act] of Object.entries(cases)) if (typeof act === 'function') byName.set(`${row} · ${label}`, act)
   // En estos la tarjeta va recogida: solo se ve la cara, o la cara y un botón
-  const small = name => name.startsWith('La cara ·') || name === 'Ocultar y barra · Ocultar'
+  const small = name => /^(La cara|Los dibujos) ·/.test(name) || name === 'Ocultar y barra · Ocultar'
 
   /* Cada día es un solo encargo, y los estados de la muestra son de conversaciones distintas. Estos siguen
      el hilo de una escena a la siguiente. El primer día, «Haz el salto más alto» */

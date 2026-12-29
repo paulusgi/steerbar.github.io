@@ -11,4 +11,4 @@ An installer and five steps. No accounts, no keys.
 
 ## Uninstall it
 
-In Windows, go to **Settings › Apps › Installed apps**, find **Steerbar** and click **Uninstall**. Before leaving, it disconnects from Claude and ChatGPT. To delete your settings, your plugins and dictation too, check the box that appears when you uninstall.
+In Windows, go to **Settings › Apps › Installed apps**, find **Steerbar** and click **Uninstall**. Before leaving, it disconnects from Claude and ChatGPT. To delete your settings, your plugins and the voices too, check the box that appears when you uninstall.

@@ -11,6 +11,7 @@ Un plugin es **una carpeta con un archivo `steerbar.json`**. Puede traer una de 
 | **Un agente** | Otro icono en la barra, con sus conversaciones, su plan, sus permisos y sus mensajes | Sí |
 | **Algo que escucha** | Enterarse de lo que hacen los demás agentes: apuntarlo, avisar en otro sitio, encender una luz | Sí |
 | **Apariencias** | Los colores, la letra, los tamaños y los fondos de la tarjeta | No |
+| **Un fondo** | Pintar detrás de la tarjeta: cristal, una escena, lo que quieras. En Windows | Sí |
 
 El programa puede estar hecho en lo que quieras. Para JavaScript, Python y Rust hay una pieza que se encarga de hablar con Steerbar.
 
@@ -55,6 +56,7 @@ Ahora abre `eco.mjs` y cambia lo que hace. Cada vez que cambies algo, Steerbar t
 | `agent.can` | Lo que se podrá hacer con él desde la tarjeta: `write`, escribirle; `new`, empezar conversaciones; `ask`, que pida permisos y pregunte. Sin nada, solo se mira |
 | `listens` | `true` si quiere enterarse de lo que hacen los demás agentes |
 | `skins` | Los archivos de sus apariencias |
+| `backdrop` | `true` si pinta detrás de la tarjeta mientras lleva puesta una de sus apariencias. Hasta la 1.1.0, Steerbar solo pone la apariencia |
 
 Si algo está mal, Steerbar no lo abre y dice qué es en **Ajustes › Plugins**.
 
@@ -64,9 +66,11 @@ Si algo está mal, Steerbar no lo abre y dice qué es en **Ajustes › Plugins**
 | --- | --- |
 | `hermes`, `pi` | Los agentes que antes iban dentro de la app. Son programas en Rust |
 | `apariencias` | Un estilo para cada agente. Hecho por Steerbar |
+| `hyperglass-live` | Un fondo en Rust: cristal que refracta lo que haya en la pantalla, con el motor de [RustyFiles](https://github.com/gelenmedya/rustyfiles) |
 | `ejemplos/eco` | Un agente entero en 40 líneas de JavaScript. **Es la mejor plantilla para empezar** |
 | `ejemplos/diario` | Uno que escucha, en Python: apunta en un archivo por día lo que terminan tus agentes |
 | `ejemplos/papel-claro` | Una apariencia clara |
+| `ejemplos/aurora` | Un fondo que se mueve, en Python y sin instalar nada. **La plantilla para hacer el tuyo** |
 | `kit` | Las piezas para hablar con Steerbar: `steerbar.mjs`, `steerbar.py` y `rust` |
 
 Para hacer una apariencia, ve directamente a [APARIENCIAS.md](https://steer.bar/apariencias.md).

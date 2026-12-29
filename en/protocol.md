@@ -15,6 +15,7 @@ What your program says:
 | `{"type":"result","session":"1","id":"m1","status":"delivered"}` | What happened to a message: `queued`, `delivered` or `refused`, with a `reason` |
 | `{"type":"image","session":"1","id":"i1","mime":"image/png","tool":"…","data":"…"}` | A screenshot, in base64 |
 | `{"type":"usage","limits":[…]}` | How much of the account has been used |
+| `{"type":"backdrop","ready":true,"captured":true}` | Whether what you paint behind the card can be seen yet, and whether it shows up in screenshots. One for each `backdrop` you get. If you can’t paint while the card shows up in screenshots, say no to both: the card explains it |
 
 What Steerbar says to it:
 
@@ -26,5 +27,6 @@ What Steerbar says to it:
 | `{"type":"new","id":"m2","text":"…"}` | Someone wants to start a conversation. It answers with `result` and the `session` you’ve given it |
 | `{"type":"answer","session":"1","request":"p1","answer":{…}}` | The answer to what it asked for. It confirms with `closed` |
 | `now`, `session`, `text`, `gone`, `request`, `closed` | What the others are doing, if it listens. `now` brings the current state; the others, each change |
+| `{"type":"backdrop","hwnd":1,"pid":1,"skin":"…","captured":true,"pieces":[…]}` | Where the card is, if it paints behind it. With `hwnd` at zero and no `pieces`, it has to remove everything |
 
 New kinds of lines may arrive over time. **Skip the ones you don’t know.**

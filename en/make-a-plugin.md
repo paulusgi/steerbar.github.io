@@ -11,6 +11,7 @@ A plugin is **a folder with a `steerbar.json` file**. It can bring one of these 
 | **An agent** | Another icon on the bar, with its conversations, its plan, its permission requests and its messages | Yes |
 | **Something that listens** | Finding out what the other agents are doing: write it down, notify you somewhere else, turn on a light | Yes |
 | **Themes** | The card’s colors, fonts, sizes and backgrounds | No |
+| **A backdrop** | Paint behind the card: glass, a scene, anything you like. On Windows | Yes |
 
 The program can be written in anything you like. For JavaScript, Python and Rust there’s a kit file that takes care of talking to Steerbar.
 
@@ -55,6 +56,7 @@ Now open `eco.mjs` and change what it does. Every time you change something, Ste
 | `agent.can` | What you’ll be able to do with it from the card: `write`, send it messages; `new`, start conversations; `ask`, have it ask for permission and ask questions. With none of them, it’s view only |
 | `listens` | `true` if it wants to know what the other agents are doing |
 | `skins` | The files of its themes |
+| `backdrop` | `true` if it paints behind the card while one of its themes is on. Up to version 1.1.0, Steerbar only applies the theme |
 
 If something is wrong, Steerbar doesn’t open the plugin and says what it is in **Settings › Plugins**.
 
@@ -64,9 +66,11 @@ If something is wrong, Steerbar doesn’t open the plugin and says what it is in
 | --- | --- |
 | `hermes`, `pi` | The agents that used to be built into the app. They’re programs in Rust |
 | `apariencias` | Mati’s themes: a style for each agent. Made by Steerbar |
+| `hyperglass-live` | A backdrop in Rust: glass that refracts whatever is on the screen, with the [RustyFiles](https://github.com/gelenmedya/rustyfiles) engine |
 | `ejemplos/eco` | A complete agent in 40 lines of JavaScript. **It’s the best template to start from** |
 | `ejemplos/diario` | One that listens, in Python: it keeps one file per day with what your agents finish |
 | `ejemplos/papel-claro` | A light theme |
+| `ejemplos/aurora` | A moving backdrop, in Python and with nothing to install. **The template for making your own** |
 | `kit` | The files for talking to Steerbar: `steerbar.mjs`, `steerbar.py` and `rust` |
 
 To make a theme, go straight to [THEMES.md](https://steer.bar/en/make-a-theme.md).

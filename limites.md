@@ -7,6 +7,7 @@ Lo que todavía no hace, y con qué hay que tener cuidado.
 - Del chat normal de ChatGPT no ve las imágenes, y sus tokens son una estimación.
 - A Hermes y a Pi todavía no se les escribe desde aquí.
 - El plan sale cuando el agente hace uno. Si no lo hay, en su lugar salen las últimas acciones.
+- La voz que te lee no sabe chino ni japonés, y puede decir raro un nombre, unas siglas o una palabra suelta en otro idioma.
 - Algunos juegos con antitrampas (Vanguard, EasyAntiCheat…) pueden sospechar de cualquier ventana puesta encima. Con esos, cierra Steerbar antes de jugar.
 - Con un juego abierto como administrador, Windows puede no avisar de que has soltado la tecla del dictado. Úsala a toques: uno para empezar, otro para terminar y otro para mandar.
 - Con un juego en pantalla completa exclusiva no se ve nada encima. Usa el modo ventana sin bordes.

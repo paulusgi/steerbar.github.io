@@ -7,6 +7,7 @@ What it doesn’t do yet, and what to be careful with.
 - In regular ChatGPT chats it doesn’t see images, and the tokens are an estimate.
 - You can’t write to Hermes or Pi from here yet.
 - The plan appears when the agent makes one. If there isn’t one, you see the latest actions instead.
+- The voice that reads to you doesn’t speak Chinese or Japanese, and may say a name, an acronym or a stray word in another language in an odd way.
 - Some games with anti-cheat (Vanguard, EasyAntiCheat…) may be suspicious of any window placed on top. With those, close Steerbar before you play.
 - With a game running as administrator, Windows may not notice that you’ve released the dictation key. Tap it instead: once to start, once to finish and once to send.
 - With a game in exclusive fullscreen, nothing shows on top. Use borderless window mode.

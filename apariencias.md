@@ -156,6 +156,18 @@ Un degradado de CSS o una imagen de tu carpeta: `"top": "image:fondo.webp"`. Las
 | `filament` | La raya de color al pie de la barra y bajo el título de la isla | `none` |
 | `used` | La barra de lo gastado | `none` |
 
+## Con un fondo detrás
+
+Si el plugin también [pinta detrás de la tarjeta](https://steer.bar/hacer-un-plugin.md#un-fondo), cada apariencia puede decir cuánto de su color se queda mientras se ve el fondo, con `veil`. Va suelto, al lado de `name`:
+
+```json
+{ "id": "noche", "name": "Aurora", "veil": 0.4, "values": { "surface": "#0a1020" } }
+```
+
+Con 0, el fondo se ve limpio; con 1, no se ve. Si no lo dices, 0,2. Las pestañas y la isla, donde sale la respuesta, llevan la mitad más. Un permiso o una pregunta salen siempre con su color entero, y la tarjeta también si el agente ha terminado y aún no la has mirado.
+
+Los colores hacen falta igual: con el plugin apagado, la tarjeta sale tal cual. Steerbar solo mide esos. Que se lea también con el fondo depende de lo que pintes: nada claro detrás de una letra clara, ni oscuro detrás de una oscura.
+
 ## Que se lea siempre
 
 Si dos colores no se distinguen lo bastante, Steerbar no pone la apariencia y dice cuáles son: «no se leería «quiet» sobre «surface»: se distinguen 2.1 y hacen falta 3.0». Se mide de 1 a 21, como en la norma de accesibilidad.

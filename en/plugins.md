@@ -9,12 +9,15 @@ It comes with just the essentials. The rest you add, and anyone can make it.
 - **A plugin can’t approve permission requests or send messages** to Claude or ChatGPT. If it brings an agent, you can write to that agent and answer it from the card, if it allows that. If it listens to the others, that’s made clear before you turn it on.
 - **Themes** are chosen under **Settings › Look**. They only change colors, fonts, sizes and backgrounds: they don’t run anything.
 
-Steerbar makes three. **Add** downloads them from GitHub, and Steerbar only accepts them if they’re exactly the ones it was released with. They’re also in [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), in case you’d rather copy them yourself.
+Steerbar makes four. **Add** downloads them from GitHub, and Steerbar only accepts them if they’re exactly the ones it was released with. They’re also in [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), in case you’d rather copy them yourself.
 
 | Plugin | What it does |
 | --- | --- |
 | **Hermes** | Shows the Hermes conversations on this computer in real time, across all its profiles. View only |
 | **Pi** | The same for Pi. View only |
 | **Mati’s themes** | Warm paper for Claude, graphite for ChatGPT and black with a spectrum for Hermes |
+| **HyperGlass Live** | Turns the card into glass: it refracts whatever is behind it in real time. It’s the glass from [RustyFiles](https://github.com/gelenmedya/rustyfiles) |
+
+To get the glass, turn on **HyperGlass Live** and choose **Smoke** or **Ice** under **Settings › Look**. Smoke is dark, and gets darker if there’s something light behind it; Ice is light. Permission requests and questions always show on their own color, so they’re easy to read. The plugin looks at your screen to refract it, but it doesn’t save or send anything, and it stops looking when you hide the card, change themes or turn it off. It shows up in your screenshots whenever the card does. That takes Windows 11 24H2 or later: on anything older, there’s no glass while **General › Include Steerbar in my screenshots** is on, because it would reflect itself.
 
 Want to make one? The [guide](https://steer.bar/en/make-a-plugin.md) starts with a complete agent in 40 lines, and the one for [themes](https://steer.bar/en/make-a-theme.md), with two files.
