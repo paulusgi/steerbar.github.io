@@ -17,7 +17,7 @@ El programa puede estar hecho en lo que quieras. Para JavaScript, Python y Rust 
 ## El primero, en dos minutos
 
 1. Copia `ejemplos/eco` donde quieras y mete dentro `kit/steerbar.mjs`. También lo hace solo `node plugins/montar.mjs --ejemplos`, que los deja en `plugins/listos`.
-2. En Steerbar, entra en **＋ › Plugins › Abrir la carpeta de los plugins** y copia ahí tu carpeta `eco`.
+2. En Steerbar, entra en **Ajustes › Plugins › Añadir plugin › Abrir la carpeta de los plugins** y copia ahí tu carpeta `eco`.
 3. Vuelve a **Plugins**, pulsa **Eco** y luego **Encender**.
 4. Eco ya está en la barra. Escríbele algo: te enseña un plan, te pide permiso y te contesta.
 
@@ -48,7 +48,7 @@ Ahora abre `eco.mjs` y cambia lo que hace. Cada vez que cambies algo, Steerbar t
 | `id` | Su nombre por dentro: de 2 a 32 letras minúsculas, números o guiones, y empieza por una letra. No valen `claude`, `chatgpt`, `codex`, `nueva`, `ventana` ni `steerbar`. Obligatorio |
 | `name` | Cómo se llama. Obligatorio |
 | `version`, `author`, `description`, `homepage` | Lo que se enseña antes de encenderlo. La página tiene que empezar por `https://` |
-| `translations` | El `name` y la `description` en otros idiomas, por su código: `{ "en": { "name": "…", "description": "…" } }`. El panel de plugins usa los del idioma de Steerbar y, si falta alguno, los de arriba. En la barra, un agente se llama siempre como dice `name`. Hasta la 1.0.1, Steerbar usa siempre los de arriba |
+| `translations` | El `name` y la `description` en otros idiomas, por su código: `{ "en": { "name": "…", "description": "…" } }`. **Ajustes** usa los del idioma de Steerbar y, si falta alguno, los de arriba. En la barra, un agente se llama siempre como dice `name`. Hasta la 1.0.1, Steerbar usa siempre los de arriba |
 | `run` | El programa y lo que se le pasa. Se busca primero en la carpeta del plugin y luego en el ordenador: `["node", "eco.mjs"]`, `["py", "-3", "diario.py"]` o `["mi-programa"]` |
 | `agent.icon` | Una imagen svg, png, jpg o webp de hasta 128 KB. Un svg dibujado con `currentColor` sale del color del agente |
 | `agent.color` | El color del agente. Tiene que verse sobre una tarjeta oscura |
@@ -56,7 +56,7 @@ Ahora abre `eco.mjs` y cambia lo que hace. Cada vez que cambies algo, Steerbar t
 | `listens` | `true` si quiere enterarse de lo que hacen los demás agentes |
 | `skins` | Los archivos de sus apariencias |
 
-Si algo está mal, Steerbar no lo abre y dice qué es en el panel de plugins.
+Si algo está mal, Steerbar no lo abre y dice qué es en **Ajustes › Plugins**.
 
 ## Qué hay en la carpeta plugins
 

@@ -12,7 +12,7 @@ Click **＋**, choose **New Claude session** or **New ChatGPT chat** and write t
 
 ## Dictation
 
-The first time, the microphone offers to download it. It’s 522 MB, from GitHub, and takes up about 700. After that:
+The first time, the microphone asks what language you speak and offers to download it: about 35 MB, from GitHub. There are more than 70 languages, and some come together: the same file works for Spanish, English, Italian and Portuguese. Right-click the microphone to change the language, or to get the 522 MB model, which is more accurate and detects 25 languages on its own. After that:
 
 - **Hold Ctrl and the key to the left of 1** (the backtick, on a US keyboard) and talk, even while you’re in a game. Release it to finish, and tap it to send the message.
 - **Tap it with nothing written**, or click the microphone, to go hands-free. It stops on its own when you stop talking.

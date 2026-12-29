@@ -30,7 +30,7 @@ Una carpeta con dos archivos:
 }
 ```
 
-Copia la carpeta en la de los plugins (**＋ › Plugins › Abrir la carpeta de los plugins**) y elígela en **＋ › Apariencia**. No hay que encender nada, porque no abre ningún programa. Para ver un cambio, guarda el archivo y vuelve a elegirla.
+Copia la carpeta en la de los plugins (**Ajustes › Plugins › Añadir plugin › Abrir la carpeta de los plugins**) y elígela en **Ajustes › Aspecto**. No hay que encender nada, porque no abre ningún programa. Para ver un cambio, guarda el archivo y vuelve a elegirla.
 
 Un plugin puede traer varias apariencias: una por archivo. Su `name` y su `description` también se pueden traducir con `translations`, igual que [en `steerbar.json`](https://steer.bar/hacer-un-plugin.md).
 

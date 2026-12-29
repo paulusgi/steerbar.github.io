@@ -12,7 +12,7 @@ What to check so that it doesn’t bother anyone.
 
 ## In the card’s language
 
-What your plugin reports is read on the card, next to everything else. `app.language` tells you which language the card is in: the one the person has chosen in **Options** or, if it’s set to automatic, the one Windows uses. The plugin’s own name and description are translated separately, in `translations`, inside `steerbar.json`.
+What your plugin reports is read on the card, next to everything else. `app.language` tells you which language the card is in: the one the person has chosen in **Settings** or, if it’s set to automatic, the one Windows uses. The plugin’s own name and description are translated separately, in `translations`, inside `steerbar.json`.
 
 ```js
 const texts = { en: 'Nothing to do', es: 'Nada pendiente' }
@@ -30,7 +30,7 @@ In Python they have the same names. In Rust it’s `app.language()`, and the cha
 
 ## When something doesn’t work
 
-- **The plugins panel** says what’s wrong: what fails in its `steerbar.json`, or the error it closed with.
+- **Settings › Plugins** says what’s wrong: what fails in its `steerbar.json`, or the error it closed with.
 - **`~/.steerbar/plugins-datos/<id>/registro.txt`** keeps what your program prints and its errors.
 - If it closes on its own, Steerbar opens it again after 1, 5, 15 and 30 seconds. After that it stops trying, and it can be reopened by hand.
 

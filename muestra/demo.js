@@ -59,20 +59,24 @@ if (!key) {
   /* Los de casa salen de demo-datos.js, con lo que cuenta el núcleo de verdad. Este es de otra persona. */
   const LAMP = { id: 'lampara', name: 'Lámpara', version: '0.3.0', author: 'Ana', description: 'Enciende la luz de tu mesa cuando un agente te necesita.', homepage: '', run: 'node lampara.mjs', agent: null, listens: true, can: null, skins: [], state: 'off', problem: '', on: false, changed: false }
   const BAD = { id: '.mi-plugin', name: 'mi-plugin', state: 'wrong', problem: 'Su steerbar.json tiene un error en la línea 5: expected `,` or `}` at line 5 column 3', on: false, skins: [] }
-  let extras = [LAMP], twist = {}, dressed = ''
+  let extras = [LAMP], twist = {}, dressed = '', gone = new Set(), follow = {}
   function addonsNow() {
-    const all = [...SAMPLE.all, ...extras].map(x => ({ ...x, ...twist[x.id] })).sort((x, y) => x.id < y.id ? -1 : 1)
-    return { all, agents: SAMPLE.agents.filter(({ id }) => all.find(x => x.id === id).on), skin: SAMPLE.skins[dressed] ?? null, chosen: dressed }
+    const have = [...SAMPLE.all, ...extras], all = have.filter(x => !gone.has(x.id)).map(x => ({ ...x, ...twist[x.id] })).sort((x, y) => x.id < y.id ? -1 : 1)
+    const offers = have.filter(x => gone.has(x.id)).map(x => ({ id: x.id, name: x.name, description: x.description, agent: !!x.agent }))
+    return { all, offers, agents: SAMPLE.agents.filter(({ id }) => all.find(x => x.id === id)?.on), skin: SAMPLE.skins[dressed] ?? null, chosen: dressed }
   }
   downloadArt = async (plugin, file) => new Blob([SAMPLE.art[plugin + '/' + file]], { type: 'image/svg+xml' })
   const ORDERS = {
     on: id => { twist[id] = { on: true, state: 'on', problem: '', changed: false } },
     off: id => { twist[id] = { on: false, state: 'off', problem: '', changed: false } },
     skin: id => { dressed = id },
+    add: id => { gone.delete(id); ORDERS.off(id) },
+    remove: id => { gone.add(id) },
   }
 
   /* ---------- El núcleo, de mentira ---------- */
 
+  let linked = {}
   const set = (id, change) => receive({ type: 'session', session: id, online: true, set: change })
   /* Empieza de cero con estas sesiones: { taller: { …cambios } } */
   function open(list = { taller: {} }, plugin = 'ok', more = {}) {
@@ -80,17 +84,19 @@ if (!key) {
     state.forEach((_, i) => { state[i] = newState() })
     panel = input.value = offline = pluginError = addonError = ''
     glow = expected = crop = devices = null
-    resting = false
-    lastActivity = now()
-    ;({ extras = [LAMP], twist = {}, dressed = dressed } = more)
+    ;({ extras = [LAMP], twist = {}, dressed = dressed, gone = new Set(), follow = { claude: true, chatgpt: true } } = more)
+    setting.sheet = setting.page = setting.sure = ''
     showPin(false)
     drafts.clear()
+    myTabs.clear()
+    hiddenTabs.clear()
     unseen.clear()
     stage.hidden = false
     app = 0
     drawFace = realFace
     listed = drawn.tasks = ''      // las filas, de nuevas
-    receive({ type: 'hello', shell: false, plugin, chatgpt: { hooks: 'ask', plan: false }, addons: addonsNow(), requests: [], voice: { state: voiced, size: 522e6 }, sessions: Object.entries(list).map(([id, change]) => ({ id, online: true, text: { turn: 'a', from: 0, at: 0, add: '' }, set: { ...SESSION[id](), ...change } })) })
+    linked = { plugin, chatgpt: { hooks: 'missing', plan: false } }
+    receive({ type: 'hello', shell: false, agents: follow, ...linked, addons: addonsNow(), requests: [], voice: voiceNow(), sessions: Object.entries(list).map(([id, change]) => ({ id, online: true, text: { turn: 'a', from: 0, at: 0, add: '' }, set: { ...SESSION[id](), ...change } })) })
   }
   /* Espera un poco para que se vea el cambio desde el estado normal */
   const later = (fn, ms = 450) => { const mine = run; setTimeout(() => { if (mine === run) fn() }, ms) }
@@ -116,22 +122,77 @@ if (!key) {
 
   /* Un dictado que dice siempre lo mismo */
   const SPEECH = 'Vale, me gusta, pero quiero que salga arriba a la derecha y que no me quite el foco del juego.'.split(' ')
-  const tell = (state, more) => receive({ type: 'voice', state: voiced = state, size: 522e6, ...more })
+  /* File, MB to download, MB it takes up and languages */
+  const VOICES = [
+    'en-es-it-pt 34 39 en,es,it,pt',
+    'fr-de 34 39 fr,de',
+    'en-ru-uk 35 40 ru,uk',
+    'pl-cs-sk 34 42 pl,cs,sk',
+    'nl-sv-no-da-is-af 40 45 nl,sv,no,da,is,af',
+    'ro-sq 39 43 ro,sq',
+    'el 38 42 el',
+    'hu-fi-et 40 44 hu,fi,et',
+    'lt-lv 39 43 lt,lv',
+    'bg-sr-hr-bs-sl-mk 39 43 bg,sr,sr-Latn,hr,bs,sl,mk',
+    'be 39 43 be',
+    'tr-az 33 39 tr,az',
+    'zh 39 52 zh-Hans,zh-Hant',
+    'yue 42 46 yue',
+    'ja 41 45 ja',
+    'ko 40 44 ko',
+    'vi 39 43 vi',
+    'th-lo 39 43 th,lo',
+    'id-ms 33 39 id,ms',
+    'my 38 42 my',
+    'en-km 32 37 km',
+    'hi-mr-ur 34 45 hi,mr,ur',
+    'bn 38 42 bn',
+    'gu-bn-pa-si-or-as 40 45 gu,pa,si,or,as',
+    'ta-te-kn-ml 41 45 ta,te,kn,ml',
+    'ar 33 50 ar',
+    'fa 38 42 fa',
+    'he 40 44 he',
+    'ku 39 43 ku,ku-Sorani',
+    'am 39 43 am',
+    'ka-hy 39 43 ka,hy',
+    'kk-ky 40 44 kk,ky',
+    'uz 36 41 uz-Latn,uz-Cyrl',
+    'tg 39 43 tg',
+    'tk 39 43 tk',
+    'tt-ba 40 44 tt,ba',
+    'mn 39 43 mn',
+    'parakeet-v3 522 695 bg,cs,da,de,el,en,es,et,fi,fr,hr,hu,it,lt,lv,mt,nl,pl,pt,ro,ru,sk,sl,sv,uk',
+  ].map(row => {
+    const [id, size, disk, languages] = row.split(' '), any = id === 'parakeet-v3'
+    const [name, author, license] = any ? ['Parakeet TDT 0.6B v3', 'NVIDIA', 'CC BY 4.0'] : ['TinyASR', 'Telegram', 'GPL 3.0']
+    return { id, size: size * 1e6, disk: disk * 1e6, languages: languages.split(','), any, name, author, license, ready: false }
+  })
+  let inUse = {}
+  const voiceNow = () => ({ state: voiced, models: VOICES, model: inUse.model ?? null, language: inUse.language ?? null })
+  const tell = (state, more) => { voiced = state; receive({ type: 'voice', ...voiceNow(), ...more }) }
   let spoken = 0, talking = 0
   const words = final => receive({ type: 'heard', text: SPEECH.slice(0, spoken).join(' '), final })
   const dictation = {
-    install() {
+    install({ model, language } = { model: 'en-es-it-pt', language: locale.startsWith('es') ? 'es' : 'en' }) {
+      const file = VOICES.find(v => v.id === model)
       let done = 0
       const step = () => {
         done += 0.04
-        if (done >= 2) return tell('ready')
-        tell('installing', { done: done % 1, unpacking: done >= 1 })
+        if (done >= 2) return dictation.set(model, language)
+        tell('installing', { size: file.size, done: done % 1, unpacking: done >= 1 })
         talking = setTimeout(step, 80)
       }
       step()
     },
-    pause() { clearTimeout(talking); tell('missing') },
-    remove() { tell('missing') },
+    set(model = 'en-es-it-pt', language = locale.startsWith('es') ? 'es' : 'en') { VOICES.find(v => v.id === model).ready = true; dictation.use({ model, language }) },
+    use(choice) { inUse = { model: choice.model, language: choice.language }; tell('ready') },
+    pause() { clearTimeout(talking); tell(inUse.model ? 'ready' : 'missing') },
+    remove({ model }) {
+      VOICES.find(v => v.id === model).ready = false
+      const left = VOICES.find(v => v.ready)
+      if (inUse.model === model) inUse = left ? { model: left.id, language: left.languages[0] } : {}
+      tell(left ? 'ready' : 'missing')
+    },
     start() {
       spoken = 0
       talking = setInterval(() => {
@@ -146,12 +207,24 @@ if (!key) {
 
   api = async (path, body) => {
     await pause(60)
-    if (path === '/ui/voice') dictation[body.do]()
+    if (path === '/ui/voice') dictation[body.do](body)
     if (path === '/ui/score') return { ok: true, ...SCORE }
     if (path === '/ui/addons') { ORDERS[body.action]?.(body.id); return { ok: true, ...addonsNow() } }
-    if (path === '/ui/shell' && body.action === 'options') return { ok: true, captured: false, gesture: true, updates: true, version: '1.0.0', ...body }
+    if (path === '/ui/shell' && body.action === 'options') return { ok: true, captured: false, gesture: true, updates: true, version: '1.1.0', ...body }
     if (path === '/ui/answer') setTimeout(close, 80, body.request, 'steerbar', body.answer.action)
-    if (path === '/ui/plugin') { later(refresh, 0); return { ok: true, plugin: body.install ? 'ok' : 'missing' } }
+    if (path === '/ui/agent') {
+      follow = { ...follow, [body.id]: body.on }
+      if (body.id === 'claude') linked = { ...linked, plugin: body.on ? 'ok' : 'missing' }
+      else if (!body.on) linked = { ...linked, chatgpt: { hooks: 'missing', plan: false } }
+      return { ok: true, agents: follow, ...linked }
+    }
+    if (path === '/ui/plugin') {
+      if (body.app === 'chatgpt-plan') linked = { ...linked, chatgpt: { ...linked.chatgpt, plan: body.install } }
+      else if (body.app === 'chatgpt') linked = { ...linked, chatgpt: { ...linked.chatgpt, hooks: body.install ? 'review' : 'missing' } }
+      else linked = { ...linked, plugin: body.install ? 'ok' : 'missing' }
+      later(refresh, 0)
+      return { ok: true, ...linked }
+    }
     if (path === '/ui/send') {
       const bad = fail
       fail = false
@@ -204,12 +277,13 @@ if (!key) {
 
   /* La cara sola, repitiendo un gesto. En la app los elige lo que esté pasando (drawFace) */
   const realFace = drawFace
-  const GESTURES = { 'En reposo': 'idle', 'Empezando': 'loading', 'Trabajando': 'working', 'Pensando': 'thinking', 'Pide permiso': 'permission', 'Pregunta': 'question', 'Terminado': 'done', 'Error': 'error', 'Lista para crear': 'ready' }
+  /* Freshly installed: nothing turned on yet */
+  const NEW_HERE = { twist: { hermes: { on: false }, pi: { on: false } }, follow: { claude: false, chatgpt: false } }
+  const GESTURES = { 'En reposo': 'idle', 'Empezando': 'loading', 'Trabajando': 'working', 'Pensando': 'thinking', 'Pide permiso': 'permission', 'Pregunta': 'question', 'Terminado': 'done', 'Error': 'error' }
   function gesture(name) {
     open({ tienda: {} })
     $('hide').click()
-    // «Lista para crear» es la cara en reposo con otro gesto: tampoco lleva punto
-    drawFace = () => { $('face').dataset.mood = name === 'ready' ? 'idle' : name; $('face').classList.toggle('waiting', name === 'permission' || name === 'question') }
+    drawFace = () => { $('face').dataset.mood = name; $('face').classList.toggle('waiting', name === 'permission' || name === 'question') }
     drawFace()
     const mine = run, again = () => { if (mine !== run) return; FaceMotion.show(''); FaceMotion.show(name); setTimeout(again, 3200) }
     again()
@@ -259,24 +333,24 @@ if (!key) {
     'Al pasar el ratón': [
       [12, 'Escribirle', { 'Enviar': () => write('Haz el salto más alto'), 'No le llega': () => write('Haz el salto más alto', true) }],
       [13, 'Paneles', { 'Sesiones': () => { open({ taller: {}, juego: {}, tienda: {} }); openPanel('sessions') }, 'Subagentes': () => { open(); openPanel('agents') }, 'Capturas': () => { open(); openPanel('shots') }, 'Respuesta': () => { open({ tienda: {} }); openPanel('final') }, 'Rendimiento': () => { open(); openPanel('usage') } }],
-      [14, 'Ocultar y barra', { 'Ocultar': () => setTimeout(() => $('hide').click()), 'Volver': () => { stage.hidden = false; refresh() }, 'ChatGPT': () => { open(BOTH); visit(1) }, 'Claude': () => { open(BOTH); visit(1); later(() => visit(0)) }, 'ChatGPT te espera': () => { open(BOTH); later(() => ask('codex', 'permission', 'Bash', { command: 'npm run build', description: 'Compila el proyecto' })) }, 'Conexiones': () => { open(); openPanel('add') } }],
+      [14, 'Ocultar y barra', { 'Ocultar': () => setTimeout(() => $('hide').click()), 'Volver': () => { stage.hidden = false; refresh() }, 'ChatGPT': () => { open(BOTH); visit(1) }, 'Claude': () => { open(BOTH); visit(1); later(() => visit(0)) }, 'ChatGPT te espera': () => { open(BOTH); later(() => ask('codex', 'permission', 'Bash', { command: 'npm run build', description: 'Compila el proyecto' })) }, 'Conversaciones': () => { open(BOTH); openPanel('sessions') } }],
     ],
     'Otros': [
       [15, 'Pestañas', { 'Dos': () => open({ taller: {}, juego: {} }), 'Tres': () => open({ taller: {}, juego: {}, tienda: {} }), 'Cinco': () => open({ taller: {}, juego: {}, tienda: {}, notas: {}, viaje: {} }), 'Siete': () => open({ taller: {}, juego: {}, tienda: {}, notas: {}, viaje: {}, musica: {}, fotos: {} }), 'Llega otra': () => { open({ taller: {}, tienda: {} }); later(() => set('juego', SESSION.juego()), 900) }, 'Se cierra la que ves': () => { open({ taller: {}, tienda: {} }); go(0, 'tienda'); later(() => receive({ type: 'session', session: 'tienda', online: false, set: {} }), 900) }, 'Una nueva': () => { open({ taller: {}, juego: {} }); fresh(0) }, 'Otra termina': () => { open({ taller: {}, juego: {} }); later(() => { finish('juego', 'answer'); later(() => { for (const n of state[0].notices) n.far = true; refresh() }, 2500) }) }, 'Otra pide permiso': () => { open({ taller: {}, juego: {}, tienda: {} }); later(() => ask('juego', 'permission', 'Bash', { command: 'npm run build', description: 'Compila el proyecto' }, BUILD), 900) } }],
       [16, 'Sin nada que enseñar', { 'Sin conexión': () => { open(); offline = 'Reintentando…'; refresh() }, 'Sin conectar': () => open({}, 'missing'), 'Sin sesiones': () => open({}) }],
     ],
     'Lo que añade la app': [
-      [17, 'Dictado', { 'Sin descargar': () => { open(); tell('missing'); openPanel('dictate') }, 'Descargarlo': () => { open(); openPanel('dictate'); dictation.install() }, 'Listo': () => { open(); tell('ready'); openPanel('dictate') }, 'Hablar': () => { open(); tell('ready'); later(() => speak(true)) }, 'Falla': () => { open(); tell('ready', { error: 'No encuentro ningún micrófono.' }) } }],
+      [17, 'Dictado', { 'Sin descargar': () => { open(); dictation.remove({ model: 'en-es-it-pt' }); openSettings('voice') }, 'Descargarlo': () => { open(); openSettings('voice'); dictation.install() }, 'Listo': () => { open(); dictation.set(); openSettings('voice') }, 'Hablar': () => { open(); dictation.set(); later(() => speak(true)) }, 'Falla': () => { open(); dictation.set(); tell('ready', { error: 'No encuentro ningún micrófono.' }) } }],
       [18, 'Partida', { 'Toda la conversación': () => { open(); openPanel('score') } }],
-      [19, 'Preferencias', { 'Opciones': () => { open(); inApp(() => openPanel('options')) }, 'Qué pestañas se ven': () => { open({ taller: {}, juego: {}, tienda: {} }); openPanel('filters') }, 'Título y favoritos': () => { open(); editSession(sessions.get('taller')) }, 'Fijada en su sitio': () => { open(); showPin(true) } }],
+      [19, 'Ajustes', { 'Agentes': () => { open(BOTH); openSettings('agents') }, 'Qué deja hacer cada uno': () => { open(BOTH); openSettings('agents', 'chatgpt') }, 'Uno apagado': () => { open({ taller: {} }, 'ok', { follow: { claude: true, chatgpt: false } }); openSettings('agents') }, 'Aspecto': () => { open(); openSettings('look') }, 'General': () => { open(); inApp(() => openSettings('general')) }, 'Sin pestañas abiertas': () => { open({ taller: {}, juego: {}, tienda: {} }); for (const s of ofApp(app)) hiddenTabs.add(app + keyOf(s)); refresh() }, 'Cambiarle el nombre': () => { open(); editSession(sessions.get('taller')) }, 'Fijada en su sitio': () => { open(); showPin(true) } }],
       [20, 'Recortar la pantalla', { 'Copiado': () => { open(); inApp(() => { cropProvider = 0; previewCrop(cut()) }) }, 'No se ha podido': () => { open(); previewCrop({ error: 'Windows no ha dejado copiar el recorte. Vuelve a probar.' }) } }],
       [21, 'Permisos de subagentes', { 'Uno': () => { open({ taller: {}, codex: { agents: HELPERS() } }); receive({ type: 'request', request: child('npm run build', 'Compila el proyecto') }); openPanel('approvals') }, 'Varios': () => { open({ taller: {}, codex: { agents: HELPERS() } }); for (const c of ['npm run build', 'npm test', 'git status']) receive({ type: 'request', request: child(c, 'Lo necesita para seguir') }); openPanel('approvals') } }],
-      [22, 'Al abrir', { 'Empezando': () => { open({}); awaitingSnapshot = true; refresh() }, 'Bienvenida': () => { open({}, 'missing', { twist: { hermes: { on: false }, pi: { on: false } } }); gpt = { hooks: 'none' }; devices = { claude: false, chatgpt: false }; refresh() }, 'Primeros pasos': () => { open({}, 'missing'); devices = { claude: true, chatgpt: true }; inApp(startSetup) }, 'Los de ChatGPT': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(1) }, 'Cómo se ve': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(2) }, 'Y cómo la usas': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(3) }, 'Lista para crear': () => { open({ tienda: {} }); lastActivity = 0; refresh() } }],
+      [22, 'Al abrir', { 'Empezando': () => { open({}); awaitingSnapshot = true; refresh() }, 'Sin ningún agente': () => { open({}, 'missing', NEW_HERE); refresh() }, 'Primeros pasos': () => { open({}, 'missing', NEW_HERE); devices = { claude: true, chatgpt: true }; inApp(startSetup) }, 'Cómo se ve': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(1) }, 'Y cómo la usas': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(2) } }],
     ],
     'Plugins': [
       [23, 'Agentes que añaden', { 'Hermes trabaja': () => { open({ taller: {}, hermes: {} }); look('hermes') }, 'Pi trabaja': () => { open({ taller: {}, pi: {} }); look('pi') }, 'Pi ha terminado': () => { open({ taller: {}, pi: {} }); look('pi'); later(() => finish('pi', 'answer')) }, 'Hermes te pregunta': () => { open({ taller: {}, hermes: {} }); look('hermes'); later(() => set('hermes', { status: 'waiting', waitingFor: 'input needed', asking: [JUMP] }), 100) }, 'Sin conversaciones': () => { open(); visit(seat('pi')) }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { pi: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); visit(seat('pi')) } }],
-      [24, 'Panel', { 'Los que hay': () => { open(); openPanel('plugins') }, 'Antes de encenderlo': () => { open(); showPlugin('lampara') }, 'Encendido': () => { open(); showPlugin('hermes') }, 'Ha cambiado': () => { open({ taller: {} }, 'ok', { twist: { hermes: { changed: true } } }); showPlugin('hermes') }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { pi: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); showPlugin('pi') }, 'Mal hecho': () => { open({ taller: {} }, 'ok', { extras: [LAMP, BAD] }); showPlugin(BAD.id) } }],
-      [25, 'Apariencia', { 'Elegir': () => { open(); openPanel('skins') }, 'Oscura': () => open({ taller: {} }, 'ok', { dressed: '' }), 'Clara': () => open({ taller: {}, juego: {}, codex: {} }, 'ok', { dressed: 'steerbar/clara' }), 'Clara · ChatGPT': () => { open({ taller: {}, juego: {}, codex: {} }, 'ok', { dressed: 'steerbar/clara' }); look('codex') }, ...Object.fromEntries(Object.keys(SAMPLE.skins).filter(id => !id.startsWith('steerbar/')).flatMap(id => ['taller', 'codex', 'hermes'].map(who => [SAMPLE.all.find(x => id.startsWith(x.id + '/')).skins.find(s => id.endsWith('/' + s.id)).name + ' · ' + APPS[seat(SESSION[who]().app)].name, () => { open({ taller: {}, juego: {}, codex: {}, hermes: {} }, 'ok', { dressed: id }); look(who) }]))) }],
+      [24, 'Panel', { 'Los que hay': () => { open(); openSettings('plugins') }, 'Añadir uno': () => { open({ taller: {} }, 'ok', { gone: new Set(['hermes', 'pi']) }); openSettings('plugins', '', 'store') }, 'Antes de encenderlo': () => { open(); showPlugin('lampara') }, 'Encendido': () => { open(); showPlugin('hermes') }, 'Ha cambiado': () => { open({ taller: {} }, 'ok', { twist: { hermes: { changed: true } } }); showPlugin('hermes') }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { pi: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); showPlugin('pi') }, 'Mal hecho': () => { open({ taller: {} }, 'ok', { extras: [LAMP, BAD] }); showPlugin(BAD.id) } }],
+      [25, 'Apariencia', { 'Elegir': () => { open(); openSettings('look') }, 'Oscura': () => open({ taller: {} }, 'ok', { dressed: '' }), 'Clara': () => open({ taller: {}, juego: {}, codex: {} }, 'ok', { dressed: 'steerbar/clara' }), 'Clara · ChatGPT': () => { open({ taller: {}, juego: {}, codex: {} }, 'ok', { dressed: 'steerbar/clara' }); look('codex') }, ...Object.fromEntries(Object.keys(SAMPLE.skins).filter(id => !id.startsWith('steerbar/')).flatMap(id => ['taller', 'codex', 'hermes'].map(who => [SAMPLE.all.find(x => id.startsWith(x.id + '/')).skins.find(s => id.endsWith('/' + s.id)).name + ' · ' + APPS[seat(SESSION[who]().app)].name, () => { open({ taller: {}, juego: {}, codex: {}, hermes: {} }, 'ok', { dressed: id }); look(who) }]))) }],
     ],
     'Dónde está la tarjeta': [
       ['', 'Las barras', { 'Arriba': 'arriba', 'A la izquierda': 'izquierda' }],

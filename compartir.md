@@ -12,7 +12,7 @@ Lo que hay que mirar para que no moleste a nadie.
 
 ## En el idioma de la tarjeta
 
-Lo que cuenta tu plugin se lee en la tarjeta, al lado de todo lo demás. `app.language` dice en qué idioma está: el que la persona ha elegido en **Opciones** o, si lo tiene en automático, el de Windows. El nombre y la descripción del plugin se traducen aparte, en `translations`, dentro de `steerbar.json`.
+Lo que cuenta tu plugin se lee en la tarjeta, al lado de todo lo demás. `app.language` dice en qué idioma está: el que la persona ha elegido en **Ajustes** o, si lo tiene en automático, el de Windows. El nombre y la descripción del plugin se traducen aparte, en `translations`, dentro de `steerbar.json`.
 
 ```js
 const texts = { es: 'Nada pendiente', en: 'Nothing to do' }
@@ -30,7 +30,7 @@ En Python se llaman igual. En Rust es `app.language()`, y el cambio llega con la
 
 ## Cuando algo no va
 
-- **El panel de plugins** dice qué le pasa: qué falla en su ficha o con qué error se ha cerrado.
+- **Ajustes › Plugins** dice qué le pasa: qué falla en su ficha o con qué error se ha cerrado.
 - **`~/.steerbar/plugins-datos/<id>/registro.txt`** guarda lo que imprime tu programa y sus errores.
 - Si se cierra solo, Steerbar lo vuelve a abrir al cabo de 1, 5, 15 y 30 segundos. Después lo deja, y se puede abrir a mano.
 

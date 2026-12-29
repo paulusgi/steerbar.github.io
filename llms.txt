@@ -11,7 +11,8 @@
 - [Mirar](https://steer.bar/mirar.md): Qué hace el agente, cuánto lleva y qué le queda. De reojo, sin cambiar de ventana.
 - [Contestar](https://steer.bar/contestar.md): El comando entero delante y dos botones. Nada se aprueba porque pase el tiempo.
 - [Escribir y dictar](https://steer.bar/escribir.md): Con el teclado o con la voz, sin salir de lo que estés haciendo.
-- [Colocarla a tu gusto](https://steer.bar/colocar.md): Dónde está, qué tamaño tiene y cuándo se recoge.
+- [Ajustes](https://steer.bar/ajustes.md): Qué agentes sigue, qué plugins lleva, cómo se ve, cómo dictas y lo demás.
+- [Colocarla a tu gusto](https://steer.bar/colocar.md): Dónde está, qué tamaño tiene y cómo se recoge.
 
 ## Con qué funciona
 
