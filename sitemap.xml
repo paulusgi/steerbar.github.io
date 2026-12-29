@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://steer.bar/</loc></url>
+<url><loc>https://steer.bar/documentacion.html</loc></url>
 <url><loc>https://steer.bar/instalar.html</loc></url>
 <url><loc>https://steer.bar/mirar.html</loc></url>
 <url><loc>https://steer.bar/contestar.html</loc></url>
@@ -19,6 +20,7 @@
 <url><loc>https://steer.bar/como-funciona.html</loc></url>
 <url><loc>https://steer.bar/codigo.html</loc></url>
 <url><loc>https://steer.bar/en/</loc></url>
+<url><loc>https://steer.bar/en/docs.html</loc></url>
 <url><loc>https://steer.bar/en/install.html</loc></url>
 <url><loc>https://steer.bar/en/watch.html</loc></url>
 <url><loc>https://steer.bar/en/answer.html</loc></url>

@@ -1,0 +1,1 @@
+var e=(e,t)=>{let n=e.querySelector(`.mural`),r=()=>t.moments.find(t=>t.root===e).rest,i=0;return new ResizeObserver(()=>{i=n.offsetHeight}).observe(n),{update({t:e,height:t,tall:a}){let o=r(),s=a?84:Math.max(56,t*.11),c=Math.max((t-s)/(o-.05),(i+s)/(.95-o));n.style.transform=`translate3d(0,${(s-(e-o)*c).toFixed(1)}px,0)`}}};export{e as mural};

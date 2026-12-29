@@ -1,7 +1,8 @@
 'use strict'
 /* Steerbar · la muestra, en inglés. Con la dirección acabada en ?en
    Los datos de mentira de la app están en español (interfaz/demo.js). Aquí se cambian por el camino: todo lo
-   que le llega a la tarjeta pasa por receive() y por api(). Está lo que sale en la portada y en las fotos. */
+   que le llega a la tarjeta pasa por receive() y por api(). Está lo que sale en la portada, en la entrada
+   a la documentación y en las fotos. */
 if (location.search === '?en') {
   const DICE = new Map(Object.entries({
     // Las conversaciones

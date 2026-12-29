@@ -1,0 +1,1 @@
+import{o as e}from"./pista.DNF92NGz.js";var t=t=>{let n=t.querySelector(`.promesas ol`),r=t.querySelector(`.promesas`);return{update({t}){let i=e(t,.24,.86);n.style.transform=`translate3d(0,${(r.clientHeight-i*(n.offsetHeight+r.clientHeight)).toFixed(1)}px,0)`}}};export{t as promesas};

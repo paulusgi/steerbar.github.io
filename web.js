@@ -1,5 +1,5 @@
 'use strict'
-/* La web de Steerbar: idioma, colores, menú, índice, copiar, buscador y el juego de la portada */
+/* La documentación de Steerbar: idioma, colores, menú, índice, copiar, buscador y el juego de su entrada */
 
 const $ = id => document.getElementById(id), todos = (que, donde = document) => [...donde.querySelectorAll(que)]
 const quieto = matchMedia('(prefers-reduced-motion:reduce)')
@@ -144,7 +144,7 @@ que.onkeydown = e => {
 hallado.onclick = e => { if (e.target.closest('a')) buscador.close() }
 buscador.onclick = e => { if (e.target === buscador) buscador.close() }
 
-/* ---------- El juego de la portada ---------- */
+/* ---------- El juego de la entrada ---------- */
 
 const juego = $('juego')
 if (juego) {

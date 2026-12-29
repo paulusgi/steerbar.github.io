@@ -1,0 +1,9 @@
+/* La tarjeta suelta, sin la lista de estados ni el fondo de la muestra. Este archivo y actor.js son lo
+   único nuestro: lo demás es la carpeta interfaz/ tal cual. */
+html{scrollbar-width:none}
+body{background:transparent!important;overflow:hidden}
+#demo{display:none!important}
+body #window{inset:0;width:100%;height:100vh;overflow:visible;background:none!important}
+body #window .stage{max-height:calc(100vh - 52px)}
+/* Sin ventana de Windows detrás, el cursor de arrastrar no viene a cuento */
+.core{cursor:default!important}

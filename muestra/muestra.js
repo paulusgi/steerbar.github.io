@@ -1,5 +1,5 @@
 'use strict'
-/* Steerbar · la tarjeta de la portada
+/* Steerbar · la tarjeta de la entrada a la documentación
    Es la de la app, con un encargo inventado: subir el salto de un juego. La página que la lleva le
    dice qué enseñar, y ella le cuenta cómo está la cara y qué se le ha contestado. */
 {

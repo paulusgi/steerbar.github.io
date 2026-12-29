@@ -1,4 +1,4 @@
-/* La web de Steerbar: la portada y la documentación. Mismo negro, misma letra y mismo coral que la
+/* La documentación de Steerbar. La portada tiene la suya, en landing/. Mismo negro, misma letra y mismo coral que la
    tarjeta. Los colores tienen nombre aquí arriba, en oscuro y en claro. */
 :root{
   color-scheme:dark;
@@ -155,7 +155,7 @@ footer a{margin-left:14px;color:inherit;text-underline-offset:3px;text-decoratio
 footer a:hover{color:var(--tinta)}
 .indice-movil{display:none}
 
-/* ---------- La portada ---------- */
+/* ---------- La entrada: la primera página ---------- */
 .estado{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--coral)}
 .lema{font-size:clamp(40px,6.2vw,68px);line-height:1;letter-spacing:-.05em}
 .lema span{color:var(--tenue)}
